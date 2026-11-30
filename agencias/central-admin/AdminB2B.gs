@@ -47,11 +47,12 @@ function b2bAdminLoad(query){
  const filter=String(query.search||'').toLowerCase().slice(0,150),section=String(query.section||''),status=String(query.status||''),match=(...v)=>!filter||v.join(' ').toLowerCase().includes(filter),desc=(a,b)=>String(b.created).localeCompare(String(a.created)),inRange=d=>d>=result.range[0]&&d<=result.range[1];
  const ar=agencies.filter(a=>match(a.name,a.email,a.country)&&(!status||section!=='agencies'||b2bStatus_(a.status)===status)).sort(desc);
  const or=orders.filter(o=>match(o.code,o.agency)&&(!status||section!=='orders'||o.status===status)).sort(desc);
+ const pendingOrders=orders.filter(o=>o.status==='pendiente'&&match(o.code,o.agency)).sort((a,b)=>a.created.localeCompare(b.created));
  const rr=result.reservations.filter(i=>match(i.name,i.lead,i.agency,i.code)&&(!status||section!=='reservations'||i.payment===status)&&(!query.onlyPeriod||inRange(i.date))).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
  const pr=orders.filter(o=>o.status==='pagado'&&inRange(o.paidDate)&&match(o.code,o.agency)).sort((a,b)=>b.paidDate.localeCompare(a.paidDate));
  const latestReservations=result.reservations.slice().sort(desc).slice(0,8);
  delete result.reservations;
- return {...result,today,agencies:ar.slice(0,300),orders:or.slice(0,300),reservations:rr.slice(0,300),payments:pr.slice(0,300),totals:{agencies:ar.length,orders:or.length,reservations:rr.length,payments:pr.length},latest:{reservations:latestReservations,agencies:agencies.slice().sort(desc).slice(0,8),orders:orders.slice().sort(desc).slice(0,8),payments:orders.filter(o=>o.status==='pagado').sort((a,b)=>b.paidDate.localeCompare(a.paidDate)).slice(0,8)}};
+ return {...result,today,agencies:ar.slice(0,300),orders:or.slice(0,300),pendingOrders:pendingOrders.slice(0,300),reservations:rr.slice(0,300),payments:pr.slice(0,300),totals:{agencies:ar.length,orders:or.length,pendingOrders:pendingOrders.length,reservations:rr.length,payments:pr.length},latest:{reservations:latestReservations,agencies:agencies.slice().sort(desc).slice(0,8),orders:orders.slice().sort(desc).slice(0,8),payments:orders.filter(o=>o.status==='pagado').sort((a,b)=>b.paidDate.localeCompare(a.paidDate)).slice(0,8)}};
 }
 function b2bAudit_(actor,action,code,detail){
  const sh=getSheet_(B2B_AUDIT_SHEET,['fecha','usuario','accion','referencia','detalle']);appendObjectRow_(sh,{fecha:new Date(),usuario:actor,accion:action,referencia:code,detalle:detail});
