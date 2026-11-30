@@ -1,0 +1,41 @@
+
+/* My Cusco Trip — custom form controls, scoped to the Full Day landing. */
+#mptPassengerModal .mpt-styled-select { position:relative; min-width:0; width:100%; }
+#mptPassengerModal .mpt-native-select { position:absolute!important; width:1px!important; min-width:0!important; height:1px!important; min-height:0!important; padding:0!important; opacity:0!important; pointer-events:none; }
+#mptPassengerModal .mpt-select-trigger {
+  width:100%; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  border:1px solid rgba(23,43,39,.20); border-radius:12px; background:#fff; padding:10px 12px;
+  color:var(--mct-ink,#172b27); font:600 .92rem/1.2 "Open Sans",sans-serif; text-align:left; cursor:pointer;
+}
+#mptPassengerModal .mpt-select-trigger span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#mptPassengerModal .mpt-select-trigger i { color:var(--mct-primary,#062803); font-size:.75rem; }
+#mptPassengerModal .mpt-select-trigger.is-placeholder { color:var(--mct-muted,#6c7a76); }
+#mptPassengerModal .mpt-select-trigger:focus-visible, #mptPassengerModal .mpt-select-option:focus-visible { outline:2px solid var(--mct-primary,#062803); outline-offset:2px; }
+#mptPassengerModal .mpt-select-trigger:disabled { cursor:not-allowed; opacity:.55; }
+#mptPassengerModal .mpt-select-panel[hidden], #mptPassengerModal .mpt-select-search[hidden] { display:none!important; }
+#mptPassengerModal .mpt-select-panel { margin-top:5px; padding:6px; background:#fff; border:1px solid var(--mct-border); border-radius:12px; box-shadow:0 8px 24px rgba(6,40,3,.12); }
+#mptPassengerModal .mpt-select-search { margin-bottom:5px; min-height:40px; font-size:.92rem; }
+#mptPassengerModal .mpt-select-options { max-height:220px; overflow:auto; overscroll-behavior:contain; }
+#mptPassengerModal .mpt-select-option { display:block; width:100%; border:0; border-radius:8px; min-height:40px; padding:9px; text-align:left; background:white; color:var(--mct-ink); font:600 .86rem/1.3 "Open Sans",sans-serif; cursor:pointer; }
+#mptPassengerModal .mpt-select-option:is(:hover,.is-selected) { background:#e8f4ec; color:var(--mct-primary,#062803); }
+#mptPassengerModal .mpt-select-empty { display:block; padding:10px; color:var(--mct-muted); }
+#mptPassengerModal .passenger-phone-row:has(.mpt-styled-select) { position:relative; }
+#mptPassengerModal .mpt-styled-select--phone .mpt-select-trigger { padding:10px 7px; }
+#mptPassengerModal .mpt-styled-select--phone .mpt-select-panel { position:absolute; z-index:5; top:100%; left:0; width:min(280px,75vw); }
+.flatpickr-calendar.mpt-brand-calendar {
+  font-family:"Open Sans",sans-serif; border-radius:16px; border:1px solid rgba(23,43,39,.15);
+  box-shadow:0 12px 30px rgba(6,40,3,.18); overflow:hidden; padding-bottom:5px; z-index:2147483400!important;
+}
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-months { background:#062803; color:#fff; padding:5px 0; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-month { color:#fff; fill:#fff; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-current-month { color:#fff; font:600 1rem "Montserrat",sans-serif; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-current-month input.cur-year { color:#fff; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-prev-month, .flatpickr-calendar.mpt-brand-calendar .flatpickr-next-month { top:5px; color:#fff; fill:#fff; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-prev-month svg, .flatpickr-calendar.mpt-brand-calendar .flatpickr-next-month svg { fill:#fff; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-weekday { color:#50665a; font-weight:700; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-day.selected:not([class*="mpt-demand-"]) { background:#0a3a26; border-color:#0a3a26; color:#fff; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-day.today:not(.selected):not([class*="mpt-demand-"]) { border-color:#0a3a26; }
+@media(max-width:480px) {
+  #mptPassengerModal .mpt-select-trigger, #mptPassengerModal .mpt-select-option, #mptPassengerModal .mpt-select-search { font-size:16px; }
+  #mptPassengerModal .mpt-select-options { max-height:190px; }
+}

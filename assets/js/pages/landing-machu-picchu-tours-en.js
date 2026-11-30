@@ -1061,6 +1061,9 @@
 
     const dateInput = document.getElementById(dateInputId(p.id));
     state.pickers[p.id] = window.flatpickr(dateInput, {
+      disableMobile: true,
+      monthSelectorType: "static",
+      onReady(_, __, instance) { window.MCTLandingControls.styleCalendar(instance); },
       minDate: getMinimumBookingDate(),
       dateFormat: "Y-m-d",
       altInput: true,
@@ -1154,6 +1157,9 @@
       const sel = state.addons[addon.id];
       const dateInput = document.getElementById(dateInputId(addon.id));
       state.pickers[addon.id] = window.flatpickr(dateInput, {
+        disableMobile: true,
+        monthSelectorType: "static",
+        onReady(_, __, instance) { window.MCTLandingControls.styleCalendar(instance); },
         minDate: getMinimumBookingDate(),
         dateFormat: "Y-m-d",
         altInput: true,
@@ -1298,7 +1304,7 @@
   }
 
   function trapFocus(e, modalEl) {
-    const focusables = Array.from(modalEl.querySelectorAll('input,button,select,textarea,[href]')).filter((el) => !el.disabled && el.offsetParent !== null);
+    const focusables = Array.from(modalEl.querySelectorAll('input,button,select,textarea,[href]')).filter((el) => !el.disabled && el.tabIndex >= 0 && el.offsetParent !== null);
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
@@ -1472,6 +1478,7 @@
     const field = form?.elements?.namedItem(name);
     if (!field || value == null) return;
     field.value = String(value);
+    window.MCTLandingControls.syncField(field);
   }
 
   async function populatePassengerFormFromReservation(reservation) {
@@ -1618,6 +1625,7 @@
       }
       compactPhoneCodeSelect(select);
     });
+    window.MCTLandingControls.enhance(scope);
   }
 
 
@@ -1627,6 +1635,7 @@
     const totalPax = getTotalTravelerCount();
     const startNumber = holderTravels ? 2 : 1;
     const slots = holderTravels ? Math.max(totalPax - 1, 0) : totalPax;
+    window.MCTLandingControls.destroy(target);
     if (!slots) {
       target.innerHTML = "";
       return;
@@ -1652,6 +1661,7 @@
           </div>
         </details>`;
     }).join("");
+    window.MCTLandingControls.enhance(target);
     populateCheckoutCountrySelects(target);
     target.querySelectorAll("[data-passenger-later]").forEach((checkbox) => {
       checkbox.addEventListener("change", () => toggleAdditionalPassengerFields(checkbox));
@@ -1663,15 +1673,17 @@
     const fields = document.querySelector(`[data-passenger-fields="${number}"]`);
     if (!fields) return;
     fields.classList.toggle("is-disabled", checkbox.checked);
-    fields.querySelectorAll("input,select").forEach((field) => {
+    fields.querySelectorAll("input[name],select[name]").forEach((field) => {
       field.disabled = checkbox.checked;
       field.required = !checkbox.checked;
     });
+    window.MCTLandingControls.sync(fields);
   }
 
   function renderPassengerFields() {
     const container = document.getElementById("mptPassengerFields");
     if (!container) return;
+    window.MCTLandingControls.destroy(container);
     container.innerHTML = `
       <section class="passenger-modal__section passenger-modal__section--holder">
         <div class="passenger-modal__section-title">
@@ -1702,6 +1714,7 @@
         </div>
         <div class="passenger-modal__additional" id="mptAdditionalPassengers"></div>
       </section>`;
+    window.MCTLandingControls.enhance(container);
     populateCheckoutCountrySelects(container);
     renderAdditionalPassengerFields(true);
     document.getElementById("mptHolderTravels")?.addEventListener("change", (event) => {
@@ -1715,7 +1728,7 @@
   function collectPassengerForm() {
     const form = document.getElementById("mptPassengerForm");
     if (!form) return null;
-    if (!form.checkValidity()) {
+    if (!window.MCTLandingControls.validBirthDates(form) || !form.checkValidity()) {
       form.reportValidity();
       setPassengerMessage(CHECKOUT_I18N.formRequired, true);
       return null;
@@ -1986,6 +1999,7 @@
   function closePassengerModal() {
     const modal = document.getElementById("mptPassengerModal");
     if (!modal) return;
+    window.MCTLandingControls.closeCalendars(modal);
     modal.hidden = true;
     modal.classList.remove("passenger-modal--review");
     state.activeModal = null;
