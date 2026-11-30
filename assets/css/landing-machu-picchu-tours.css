@@ -2624,3 +2624,22 @@ button:focus-visible {
     margin-left: 0;
   }
 }
+
+/* Full Day seasonal calendar: muted circles, unchanged typography and day dimensions. */
+.flatpickr-day.mpt-demand-green { --mpt-demand-bg: #e4f4e8; --mpt-demand-fg: #276c3b; }
+.flatpickr-day.mpt-demand-amber { --mpt-demand-bg: #fff1d5; --mpt-demand-fg: #986619; }
+.flatpickr-day.mpt-demand-red { --mpt-demand-bg: #fce3e3; --mpt-demand-fg: #b94343; }
+.flatpickr-day:is(.mpt-demand-green,.mpt-demand-amber,.mpt-demand-red) {
+  background: var(--mpt-demand-bg) !important;
+  color: var(--mpt-demand-fg) !important;
+  border-color: transparent !important;
+  border-radius: 50%;
+}
+.flatpickr-day:is(.mpt-demand-green,.mpt-demand-amber,.mpt-demand-red):is(:hover,:focus-visible,.selected,.today) {
+  border-color: var(--mpt-demand-fg) !important;
+}
+.flatpickr-day:is(.mpt-demand-green,.mpt-demand-amber,.mpt-demand-red).selected {
+  box-shadow: inset 0 0 0 1px var(--mpt-demand-fg);
+}
+#mptMainDateHelp.mpt-date-help--amber { color: #986619; }
+#mptMainDateHelp.mpt-date-help--red { color: #b94343; }

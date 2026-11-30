@@ -426,6 +426,37 @@
     dayElement.appendChild(badge);
   }
 
+  // Full Day seasonal calendar styling only. Dates are not a live inventory feed.
+  function getMainDateDemand(dateStr) {
+    if (!dateStr) return "";
+    if (dateStr >= "2026-12-29" && dateStr <= "2027-01-03") return "red";
+    if ((dateStr >= "2026-12-08" && dateStr <= "2026-12-10") ||
+        (dateStr >= "2026-12-21" && dateStr <= "2026-12-28") ||
+        (dateStr >= "2027-01-04" && dateStr <= "2027-01-07")) return "amber";
+    return "green";
+  }
+
+  function decorateMainDemandDay(dayElement) {
+    if (!dayElement.dateObj || dayElement.classList.contains("mpt-date-occupied") ||
+        dayElement.classList.contains("flatpickr-disabled") ||
+        dayElement.classList.contains("prevMonthDay") ||
+        dayElement.classList.contains("nextMonthDay")) return;
+    dayElement.classList.add("mpt-demand-" + getMainDateDemand(formatDateISO(dayElement.dateObj)));
+  }
+
+  function updateMainDateHelp() {
+    const help = document.getElementById("mptMainDateHelp");
+    if (!help) return;
+    const demand = getMainDateDemand(state.mainProduct.date);
+    help.classList.toggle("mpt-date-help--amber", demand === "amber");
+    help.classList.toggle("mpt-date-help--red", demand === "red");
+    const icon = help.querySelector("i");
+    const message = help.querySelector("span");
+    if (icon) icon.className = demand === "amber" || demand === "red" ? "fas fa-triangle-exclamation" : "fas fa-clock";
+    if (message) message.textContent = demand === "red" ? "We recommend booking as early as possible for this date." :
+      demand === "amber" ? "We recommend booking soon." : "Book at least 2 days in advance.";
+  }
+
   function getCalendarFocusDate(tourId) {
     const ownDate = tourId === state.data.mainProduct.id ? state.mainProduct.date : state.addons[tourId]?.date;
     if (ownDate) return ownDate;
@@ -889,8 +920,8 @@
             <div class="mpt-field-grid">
               <div class="mpt-field">
                 <label for="${dateInputId(p.id)}">Date</label>
-                <input id="${dateInputId(p.id)}" type="text" placeholder="Select a date" readonly aria-describedby="${errorId(p.id)}"/>
-                <small class="mpt-field-help"><i class="fas fa-clock" aria-hidden="true"></i> Book at least 2 days in advance.</small>
+                <input id="${dateInputId(p.id)}" type="text" placeholder="Select a date" readonly aria-describedby="mptMainDateHelp ${errorId(p.id)}"/>
+                <small class="mpt-field-help" id="mptMainDateHelp" aria-live="polite"><i class="fas fa-clock" aria-hidden="true"></i> <span>Book at least 2 days in advance.</span></small>
                 <span class="mpt-field-error" id="${errorId(p.id)}" role="alert"></span>
               </div>
               <div class="mpt-field">
@@ -1043,6 +1074,7 @@
           setCouponMessage("Fecha modificada. Vuelve a aplicar el cupón Black Friday.", "");
         }
         state.mainProduct.date = dateStr || null;
+        updateMainDateHelp();
         refreshDatePickers();
         renderCircuitOptions();
         trackLandingEvent("main_product_date_selected", { date: dateStr });
@@ -1056,9 +1088,12 @@
       },
       onDayCreate(selectedDates, dateStr, instance, dayElement) {
         decorateCalendarDay(dayElement, dayElement.dateObj, p.id);
+        decorateMainDemandDay(dayElement);
       }
     });
     if (state.mainProduct.date) dateInput.value = state.mainProduct.date;
+    updateMainDateHelp();
+    if (state.pickers[p.id].altInput) state.pickers[p.id].altInput.setAttribute("aria-describedby", `mptMainDateHelp ${errorId(p.id)}`);
     renderCircuitOptions();
   }
 
