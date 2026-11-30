@@ -39,3 +39,47 @@
   #mptPassengerModal .mpt-select-trigger, #mptPassengerModal .mpt-select-option, #mptPassengerModal .mpt-select-search { font-size:16px; }
   #mptPassengerModal .mpt-select-options { max-height:190px; }
 }
+
+/* Detached overlay: never participates in the checkout grid sizing. */
+#mptPassengerModal .passenger-modal__grid { align-items:start; }
+#mptPassengerModal .passenger-modal__grid > label { align-content:start; min-width:0; }
+#mptPassengerModal .mpt-select-panel {
+  position:fixed; z-index:20; margin:0; display:flex; flex-direction:column;
+  overflow:hidden; box-sizing:border-box;
+}
+#mptPassengerModal .mpt-select-panel .mpt-select-search {
+  flex:none; width:100%; height:42px; border:1px solid var(--mct-border);
+  border-radius:9px; padding:9px 10px; color:var(--mct-ink); background:white;
+  font:600 16px/1.2 "Open Sans",sans-serif;
+}
+#mptPassengerModal .mpt-select-panel .mpt-select-options { flex:1 1 auto; min-height:0; max-height:none; overflow:auto; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-months { position:relative; min-height:42px; }
+.flatpickr-calendar.mpt-brand-calendar .flatpickr-current-month { visibility:hidden; }
+.mpt-calendar-jump {
+  position:absolute; top:5px; left:35px; right:35px; display:flex;
+  gap:4px; align-items:center; justify-content:center;
+}
+.mpt-calendar-jump button {
+  color:#fff; background:rgba(255,255,255,.12); border:0; border-radius:8px;
+  font:600 .88rem/1.2 "Open Sans",sans-serif; padding:7px 9px; cursor:pointer;
+  text-transform:capitalize;
+}
+.mpt-calendar-jump button:focus-visible { outline:2px solid white; }
+.mpt-calendar-choices[hidden] { display:none!important; }
+.mpt-calendar-choices {
+  position:absolute; z-index:10; top:42px; bottom:0; left:0; right:0;
+  background:white; padding:9px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  align-content:start; gap:5px; overflow:auto; overscroll-behavior:contain;
+}
+.mpt-calendar-choices.mpt-calendar-years { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.mpt-calendar-choices button {
+  min-height:38px; padding:5px; border:0; border-radius:8px; background:#f3f8f4;
+  color:#172b27; font:600 .82rem/1.2 "Open Sans",sans-serif; cursor:pointer; text-transform:capitalize;
+}
+.mpt-calendar-choices button:is(:hover,.is-selected) { background:#0a3a26; color:white; }
+.mpt-calendar-choices button:disabled { opacity:.35; cursor:not-allowed; }
+.mpt-calendar-choices button:focus-visible { outline:2px solid #0a3a26; outline-offset:-2px; }
+@media (max-width:760px) {
+  #mptPassengerModal .mpt-traveler-registration-heading { display:none!important; }
+  #mptPassengerModal .mpt-select-panel .mpt-select-option { min-height:44px; }
+}

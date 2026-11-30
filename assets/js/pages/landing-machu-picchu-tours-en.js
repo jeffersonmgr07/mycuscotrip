@@ -1708,7 +1708,7 @@
         </label>
       </section>
       <section class="passenger-modal__section">
-        <div class="passenger-modal__section-title">
+        <div class="passenger-modal__section-title mpt-traveler-registration-heading">
           <strong>${escapeHtml(CHECKOUT_I18N.tourists)}</strong>
           <span>${escapeHtml(CHECKOUT_I18N.touristsNote)}</span>
         </div>
