@@ -128,3 +128,9 @@
 @media(min-width:1600px){.agency-private .experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important}.agency-private .experience-card .experience-cover{height:200px!important}}
 @media(min-width:1050px) and (max-width:1220px){.agency-private .portal-layout{grid-template-columns:minmax(0,1fr) minmax(240px,275px)!important}.agency-private .experience-card .card-actions{grid-template-columns:1fr!important}.agency-private .experience-card .experience-cover{height:155px!important}}
 @media print{.order-print-area .print-order-head{color:#183b2a!important}.order-print-area .print-order-head p{color:#183b2a!important}.ag-transfer-note{display:none!important}}
+
+/* Avoid global form input rules expanding the month/year inside Flatpickr. */
+.agency-page .flatpickr-calendar input.cur-year{width:100%!important;min-height:0!important;max-height:26px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.agency-private .portal-layout{overflow:visible!important}
+@media(max-width:760px){.ag-select-sheet .ag-select-options{flex:1 1 auto}.agency-private .checkout-actions>a,.agency-private #clearCartButton{white-space:normal!important}}
+@media print{.order-print-area .print-order-head h2,.order-print-area .print-order-head .eyebrow{color:#183b2a!important}}
