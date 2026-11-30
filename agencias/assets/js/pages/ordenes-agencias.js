@@ -256,9 +256,10 @@
         </div>
         ${order.observaciones || order.observations ? `<p class="small-print-note"><strong>${t('orders.generalNotes', 'Observaciones generales')}:</strong> ${escapeHtml(order.observaciones || order.observations)}</p>` : ''}
       </div>
+      ${statusKey==='pendiente'&&paymentMethodFor(order)==='transfer'?'<p class="ag-transfer-note">Consulta el correo de tu orden para las cuentas bancarias y las instrucciones de pago. Responde con el comprobante. Si no lo recibiste, contacta a reservas@mycuscotrip.com.</p>':''}
       <div class="dialog-actions order-modal-actions">
         <button type="button" class="agency-button agency-button--ghost" data-close-order-detail>${t('agency.close', 'Cerrar')}</button>
-        ${statusKey==='pendiente'?`<button type="button" class="agency-button paypal-button" id="payOrderWithPayPalButton" data-order-code="${escapeHtml(code)}">${paymentButtonLabel(order)}</button>`:''}
+        ${statusKey==='pendiente'&&paymentMethodFor(order)!=='transfer'?`<button type="button" class="agency-button paypal-button" id="payOrderWithPayPalButton" data-order-code="${escapeHtml(code)}">${paymentButtonLabel(order)}</button>`:''}
         <button type="button" class="agency-button agency-button--primary" id="printOrderDetailButton">${t('agency.printOrder', 'Imprimir orden')}</button>
       </div>`;
   }

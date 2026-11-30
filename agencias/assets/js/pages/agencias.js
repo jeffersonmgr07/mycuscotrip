@@ -592,9 +592,10 @@
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.total,order.currency)}</strong></div>
         </div>
       </div>
+      ${paymentMethodFor(order)==='transfer'?`<p class="ag-transfer-note">${result?.emailSent===true?'Te enviamos un correo con las cuentas bancarias y las instrucciones de pago. Revisa tu bandeja de entrada o spam y responde con el comprobante.':result?.emailSent===false?'La orden está guardada. No se pudo confirmar el envío de las instrucciones; contacta a reservas@mycuscotrip.com.':'Consulta el correo de tu orden para las instrucciones de transferencia. Si no lo recibiste, contacta a reservas@mycuscotrip.com.'}</p>`:''}
       <div class="dialog-actions order-modal-actions">
         <button type="button" class="agency-button agency-button--ghost" data-close-modal>${t('agency.close', 'Cerrar')}</button>
-        <button type="button" class="agency-button paypal-button" id="payWithPayPalButton" data-order-code="${escapeHtml(order.code)}">${paymentButtonLabel(order)}</button>
+${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-button paypal-button" id="payWithPayPalButton" data-order-code="${escapeHtml(order.code)}">${paymentButtonLabel(order)}</button>`:''}
         <button type="button" class="agency-button agency-button--primary" id="printOrderButton">${t('agency.printOrder', 'Imprimir orden')}</button>
       </div>
     `;
