@@ -494,7 +494,8 @@
     void 0;
     document.querySelectorAll('[data-ag-en]').forEach(el=>el.textContent=el.dataset.agEn);
     setText('label[for="statusFilter"], .requests-toolbar label span', 'orders.status');
-    setText('#refreshOrdersButton', 'orders.refresh');
+    setText('#refreshOrdersButton span', 'orders.refresh');
+    const refresh=document.querySelector('#refreshOrdersButton');if(refresh){const label=refresh.querySelector('span')?.textContent||'Actualizar';refresh.setAttribute('aria-label',label);refresh.title=label;}
     setText('.orders-table th:nth-child(1)', 'orders.code');
     setText('.orders-table th:nth-child(2)', 'orders.date');
     setText('.orders-table th:nth-child(3)', 'orders.status');
