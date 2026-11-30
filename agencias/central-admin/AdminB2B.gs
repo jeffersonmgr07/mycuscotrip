@@ -28,7 +28,7 @@ function b2bCompute_(agencies,orders,period,from,to,today){
  const add=(m,c,v)=>{if(c==='PEN'||c==='USD')m[c]+=b2bNum_(v);};
  collected.forEach(o=>{add(gross,o.currency,o.total);add(net,o.currency,o.net);add(fees,o.currency,o.fee);});
  created.filter(o=>o.status==='pendiente').forEach(o=>add(pending,o.currency,o.total));
- const reservations=orders.flatMap(o=>o.items.map(i=>({...i,code:o.code,agency:o.agency,agencyId:o.agencyId,payment:o.status})));
+ const reservations=orders.flatMap(o=>o.items.map(i=>({...i,code:o.code,agency:o.agency,agencyId:o.agencyId,created:o.created,payment:o.status})));
  const scheduled=reservations.filter(i=>within(i.date)),confirmed=scheduled.filter(i=>i.payment==='pagado'&&i.status==='Confirmada');
  const ranks=new Map(),get=o=>{const key=o.agencyId||o.agency;if(!ranks.has(key))ranks.set(key,{name:o.agency,orders:0,paid:0,expired:0,pending:0,gross:money(),reservations:0});return ranks.get(key);};
  created.forEach(o=>{const a=get(o);a.orders++;if(paid(o))a.paid++;else if(o.status==='vencido')a.expired++;else if(o.status==='pendiente')a.pending++;});
@@ -49,8 +49,9 @@ function b2bAdminLoad(query){
  const or=orders.filter(o=>match(o.code,o.agency)&&(!status||section!=='orders'||o.status===status)).sort(desc);
  const rr=result.reservations.filter(i=>match(i.name,i.lead,i.agency,i.code)&&(!status||section!=='reservations'||i.payment===status)&&(!query.onlyPeriod||inRange(i.date))).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
  const pr=orders.filter(o=>o.status==='pagado'&&inRange(o.paidDate)&&match(o.code,o.agency)).sort((a,b)=>b.paidDate.localeCompare(a.paidDate));
+ const latestReservations=result.reservations.slice().sort(desc).slice(0,8);
  delete result.reservations;
- return {...result,today,agencies:ar.slice(0,300),orders:or.slice(0,300),reservations:rr.slice(0,300),payments:pr.slice(0,300),totals:{agencies:ar.length,orders:or.length,reservations:rr.length,payments:pr.length},latest:{agencies:agencies.slice().sort(desc).slice(0,8),orders:orders.slice().sort(desc).slice(0,8),payments:orders.filter(o=>o.status==='pagado').sort((a,b)=>b.paidDate.localeCompare(a.paidDate)).slice(0,8)}};
+ return {...result,today,agencies:ar.slice(0,300),orders:or.slice(0,300),reservations:rr.slice(0,300),payments:pr.slice(0,300),totals:{agencies:ar.length,orders:or.length,reservations:rr.length,payments:pr.length},latest:{reservations:latestReservations,agencies:agencies.slice().sort(desc).slice(0,8),orders:orders.slice().sort(desc).slice(0,8),payments:orders.filter(o=>o.status==='pagado').sort((a,b)=>b.paidDate.localeCompare(a.paidDate)).slice(0,8)}};
 }
 function b2bAudit_(actor,action,code,detail){
  const sh=getSheet_(B2B_AUDIT_SHEET,['fecha','usuario','accion','referencia','detalle']);appendObjectRow_(sh,{fecha:new Date(),usuario:actor,accion:action,referencia:code,detalle:detail});
