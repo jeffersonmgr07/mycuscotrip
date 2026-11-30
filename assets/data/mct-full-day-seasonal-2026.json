@@ -1,0 +1,31 @@
+{
+  "currency": "USD",
+  "productId": "machu-picchu-full-day",
+  "rates": {
+    "green": 439,
+    "amber": 445.9,
+    "red": 449.9
+  },
+  "ranges": [
+    {
+      "from": "2026-12-08",
+      "to": "2026-12-10",
+      "tier": "amber"
+    },
+    {
+      "from": "2026-12-21",
+      "to": "2026-12-28",
+      "tier": "amber"
+    },
+    {
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "tier": "red"
+    },
+    {
+      "from": "2027-01-04",
+      "to": "2027-01-07",
+      "tier": "amber"
+    }
+  ]
+}
