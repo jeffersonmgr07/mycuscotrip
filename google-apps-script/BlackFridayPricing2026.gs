@@ -11,6 +11,7 @@ function mctBfFareEqual_(actual,expected) {
 function mctBfCatalog2026_(filename,language) {
   const allowed = [
     'landing-machu-picchu-tours.json','landing-machu-picchu-overnight-tours.json',
+    'mct-full-day-seasonal-2026.json',
     'tours-cusco.json','tours-peru.json','trekkings-cusco.json','tours-machu-picchu.json'
   ];
   if (allowed.indexOf(filename)<0) throw new Error('Catálogo fuera de los productos autorizados.');
@@ -35,6 +36,23 @@ function mctBfLandingLanguage_(p) {
   const match=path.match(/^\/(en|pt|it|de|fr)\//);
   return match?match[1]:'es';
 }
+// Seasonal pricing applies to the Spanish and English Full Day landing only.
+function mctFullDaySeasonalLanding_(p) {
+  const source=String(p.landingId||p.source||'');
+  return ['landing-machu-picchu-tours','machu-picchu-y-tours-peru'].indexOf(source)>=0 &&
+    ['es','en'].indexOf(mctBfLandingLanguage_(p))>=0;
+}
+function mctFullDaySeasonalAdult_(date,main) {
+  const dateStr=String(date||'');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateStr))throw new Error('Fecha de viaje inválida.');
+  const config=mctBfCatalog2026_('mct-full-day-seasonal-2026.json','es');
+  if(config.currency!=='USD'||config.productId!==main.id||!Array.isArray(config.ranges)||
+    !['green','amber','red'].every(t=>typeof config.rates?.[t]==='number'&&isFinite(config.rates[t])&&config.rates[t]>0)||
+    !config.ranges.every(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.from)&&/^\d{4}-\d{2}-\d{2}$/.test(r.to)&&r.from<=r.to&&['green','amber','red'].indexOf(r.tier)>=0))
+    throw new Error('Configuración de tarifas no válida.');
+  const range=config.ranges.find(r=>dateStr>=r.from&&dateStr<=r.to);
+  return Number(config.rates[range?range.tier:'green']);
+}
 function mctBfCheckoutPricing_(p) {
   const payload=p||{},currency=String(payload.currency||'USD').toUpperCase();
   if(currency!=='USD')return {ok:false,error:'Cotización Black Friday requiere validación de moneda.'};
@@ -48,7 +66,7 @@ function mctBfCheckoutPricing_(p) {
     return {ok:true,serviceTotal:fare.baseTotal,eligible:fare.baseTotal,kind:'fixed_package'};
   }
   const source=String(payload.landingId||payload.source||'');
-  if(source==='machu-picchu-y-tours-peru' ||
+  if(source==='landing-machu-picchu-tours' || source==='machu-picchu-y-tours-peru' ||
      source==='machu-picchu-overnight-y-tours-peru') {
     const overnight=source==='machu-picchu-overnight-y-tours-peru';
     const filename=overnight?'landing-machu-picchu-overnight-tours.json':'landing-machu-picchu-tours.json';
@@ -92,7 +110,8 @@ function mctBfCheckoutPricing_(p) {
       hotelSupplement=Math.max(1,Math.ceil(Math.max(1,pax)/Math.max(1,Number(hotel.roomCapacity||2))))*
         Number(hotel.supplementPerRoom||0);
     }
-    let eligible=adults*Number(main.adultPrice)+children*Number(main.childPrice);
+    const adultPrice=!overnight&&mctFullDaySeasonalLanding_(payload)?mctFullDaySeasonalAdult_(payload.date,main):Number(main.adultPrice);
+    let eligible=adults*adultPrice+children*Number(main.childPrice);
     let total=eligible+(supplementAdults*adults)+(supplementChildren*children)+
       Number(circuit.groupSupplement||0)+Number(meal.pricePerPerson||0)*pax+hotelSupplement;
     if(!mctBfFareEqual_(mainService.lineTotal,total))

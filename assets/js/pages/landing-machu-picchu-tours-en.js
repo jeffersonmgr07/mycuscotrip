@@ -429,11 +429,11 @@
   // Full Day seasonal calendar styling only. Dates are not a live inventory feed.
   function getMainDateDemand(dateStr) {
     if (!dateStr) return "";
-    if (dateStr >= "2026-12-29" && dateStr <= "2027-01-03") return "red";
-    if ((dateStr >= "2026-12-08" && dateStr <= "2026-12-10") ||
-        (dateStr >= "2026-12-21" && dateStr <= "2026-12-28") ||
-        (dateStr >= "2027-01-04" && dateStr <= "2027-01-07")) return "amber";
-    return "green";
+    return state.data.seasonalPricing.ranges.find(range => dateStr >= range.from && dateStr <= range.to)?.tier || "green";
+  }
+
+  function getMainAdultPrice(product) {
+    return Number(state.data.seasonalPricing.rates[getMainDateDemand(state.mainProduct.date) || "green"]);
   }
 
   function decorateMainDemandDay(dayElement) {
@@ -448,6 +448,8 @@
     const help = document.getElementById("mptMainDateHelp");
     if (!help) return;
     const demand = getMainDateDemand(state.mainProduct.date);
+    const adultRate = document.getElementById("mptMainAdultPrice");
+    if (adultRate) adultRate.textContent = formatCurrency(getMainAdultPrice(state.data.mainProduct), state.data.currency);
     help.classList.toggle("mpt-date-help--amber", demand === "amber");
     help.classList.toggle("mpt-date-help--red", demand === "red");
     const icon = help.querySelector("i");
@@ -582,7 +584,7 @@
     if (state.mainProduct.selected) {
       const p = data.mainProduct;
       const childPrice = getChildPrice(p);
-      const adultsTotal = state.adults * p.adultPrice;
+      const adultsTotal = state.adults * getMainAdultPrice(p);
       const childrenTotal = state.children * childPrice;
       eligibleSubtotal += adultsTotal + childrenTotal;
       const meal = (p.mealOptions || []).find((m) => m.id === state.mainProduct.mealOptionId) || p.mealOptions[0];
@@ -597,7 +599,7 @@
         id: p.id,
         title: p.title,
         date: state.mainProduct.date,
-        adultPrice: p.adultPrice,
+        adultPrice: getMainAdultPrice(p),
         childPrice,
         circuitLabel: selectedCircuit?.label || null,
         circuitSupplement,
@@ -901,7 +903,7 @@
             <div class="mpt-rate-tabs" aria-label="Rates by age">
               <div class="mpt-rate-tab mpt-rate-tab--featured">
                 <span class="mpt-rate-tab__icon"><i class="fas fa-user" aria-hidden="true"></i></span>
-                <span class="mpt-rate-tab__copy"><small>Adult</small><strong>${formatCurrency(p.adultPrice, currency)}</strong><em>Ages 13 and over</em></span>
+                <span class="mpt-rate-tab__copy"><small>Adult</small><strong id="mptMainAdultPrice">${formatCurrency(getMainAdultPrice(p), currency)}</strong><em>Ages 13 and over</em></span>
               </div>
               <div class="mpt-rate-tab">
                 <span class="mpt-rate-tab__icon"><i class="fas fa-child-reaching" aria-hidden="true"></i></span>
@@ -2232,9 +2234,20 @@
 
   async function fetchLandingData() {
     const basePath = getSiteBasePath();
-    const response = await fetch(`${basePath}assets/data/i18n/en/landing-machu-picchu-tours.json`.replace(/([^:]\/)\/{2,}/g, "$1"), { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load the landing page information.");
-    return response.json();
+    const [response, seasonalResponse] = await Promise.all([
+      fetch(basePath + "assets/data/i18n/en/landing-machu-picchu-tours.json", { cache: "no-store" }),
+      fetch(basePath + "assets/data/mct-full-day-seasonal-2026.json", { cache: "no-store" })
+    ]);
+    if (!response.ok || !seasonalResponse.ok) throw new Error("Landing pricing unavailable");
+    const [data, seasonalPricing] = await Promise.all([response.json(), seasonalResponse.json()]);
+    if (seasonalPricing.currency !== data.currency || seasonalPricing.productId !== data.mainProduct.id ||
+        !Array.isArray(seasonalPricing.ranges) ||
+        !["green", "amber", "red"].every(tier => Number.isFinite(seasonalPricing.rates?.[tier]) && seasonalPricing.rates[tier] > 0) ||
+        !seasonalPricing.ranges.every(range => /^\d{4}-\d{2}-\d{2}$/.test(range.from) && /^\d{4}-\d{2}-\d{2}$/.test(range.to) && range.from <= range.to && ["green", "amber", "red"].includes(range.tier))) {
+      throw new Error("Invalid landing pricing configuration");
+    }
+    data.seasonalPricing = seasonalPricing;
+    return data;
   }
 
   async function initLanding() {

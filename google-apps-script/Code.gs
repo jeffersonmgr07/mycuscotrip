@@ -2068,6 +2068,18 @@ function createPreReservation_(p) {
     }
   }
 
+  // Verify seasonal Full Day pricing even without a Black Friday coupon.
+  if (mctFullDaySeasonalLanding_(payload)) {
+    const trustedSeasonal = mctBfCheckoutPricing_(payload);
+    if (!trustedSeasonal.ok) return trustedSeasonal;
+    if (currency !== 'USD' || String(payload.paymentMode || '').toLowerCase() !== 'full' ||
+        !mctBfFareEqual_(trustedSeasonal.serviceTotal, serviceTotal) ||
+        !mctBfFareEqual_(trustedSeasonal.eligible, payload.eligibleSubtotalValue) ||
+        !mctBfFareEqual_(amountNow, Math.max(0, serviceTotal - couponDiscount)) ||
+        !mctBfFareEqual_(payLater, 0))
+      return {ok:false,error:'La tarifa de la reserva no coincide con el precio oficial. Actualiza la página e inténtalo nuevamente.'};
+  }
+
   if (couponData && couponData.campaign === 'black_friday_2026') {
     // Unlike the legacy flow, the BF amount MUST be recomputed from trusted
     // prices hosted by My Cusco Trip. No charge from browser-supplied fares.
