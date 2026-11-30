@@ -317,7 +317,7 @@
     $('#reserveForm').reset();
     $('#entryTicketOptions').innerHTML='';
     $('#selectedServiceId').value = id;
-    $('#leadDetails').open = false; $('#pickupDetails').open = false; $('#passengersDetails').open=false; $('#entryTicketsBox').open=true;
+    $('#leadDetails').open = true; $('#pickupDetails').open = false; $('#passengersDetails').open=false; $('#entryTicketsBox').open=false;
     syncLanguageNotice();
     $('#serviceDate').min = tomorrowISO();
     $('#serviceDate').value = tomorrowISO();
@@ -402,10 +402,9 @@
       nationality: $('[data-pax="nationality"]', card)?.value.trim() || ''
     })).filter((p) => p.firstName || p.lastName || p.docNumber || p.nationality);
 
-    const leadFields = ['leadFirstName','leadLastName','leadDocNumber'];
-    const entered = leadFields.some(id => document.getElementById(id).value.trim()) || !!$('#leadPhone').value.trim() || !!$('#leadNationality').value;
-    if (entered && !leadFields.every(id => document.getElementById(id).value.trim())) { alert(currentLocale()==='en'?'Complete the lead name and document or leave them blank.':'Completa nombre, apellido y documento del titular o déjalos vacíos.'); return; }
-    if(passengers.some(p=>!p.firstName||!p.lastName||!p.docNumber)){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
+    const leadFields=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadLanguage','leadPhone'];
+    if(!leadFields.every(id=>document.getElementById(id).value.trim())||$('#leadPhone').value.replace(/\D/g,'').length<6){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, WhatsApp e idioma.');return;}
+    if(passengers.some(p=>!p.firstName||!p.lastName||!p.docType||!p.docNumber)){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
     const item = {
       id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       serviceId: service.id,
@@ -592,7 +591,7 @@
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.total,order.currency)}</strong></div>
         </div>
       </div>
-      ${paymentMethodFor(order)==='transfer'?`<p class="ag-transfer-note">${result?.emailSent===true?'Te enviamos un correo con las cuentas bancarias y las instrucciones de pago. Revisa tu bandeja de entrada o spam y responde con el comprobante.':result?.emailSent===false?'La orden está guardada. No se pudo confirmar el envío de las instrucciones; contacta a reservas@mycuscotrip.com.':'Consulta el correo de tu orden para las instrucciones de transferencia. Si no lo recibiste, contacta a reservas@mycuscotrip.com.'}</p>`:''}
+      ${paymentMethodFor(order)==='transfer'?`<p class="ag-transfer-note">${result?.emailSent===true?'Te enviamos un correo con las cuentas bancarias y las instrucciones de pago. Revisa tu bandeja de entrada o spam y responde con el comprobante.':result?.emailSent===false?'La orden está guardada. No se pudo confirmar el envío de las instrucciones; contacta a agencias@mycuscotrip.com.':'Consulta el correo de tu orden para las instrucciones de transferencia. Si no lo recibiste, contacta a agencias@mycuscotrip.com.'}</p>`:''}
       <div class="dialog-actions order-modal-actions">
         <button type="button" class="agency-button agency-button--ghost" data-close-modal>${t('agency.close', 'Cerrar')}</button>
 ${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-button paypal-button" id="payWithPayPalButton" data-order-code="${escapeHtml(order.code)}">${paymentButtonLabel(order)}</button>`:''}

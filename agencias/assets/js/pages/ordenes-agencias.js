@@ -69,7 +69,7 @@
 
   function statusDateText(order, status) {
     if (status === 'vencido') return (currentLocale() === 'en' ? 'Expired: ' : 'Venció: ') + formatDateTime(order.fechaVencimientoPago || order.paymentDueAt);
-    if (status === 'pagado') return order.fechaPagoPaypal ? ((currentLocale() === 'en' ? 'Paid: ' : 'Pagado: ') + formatDateTime(order.fechaPagoPaypal)) : (currentLocale() === 'en' ? 'Payment confirmed' : 'Pago confirmado');
+    if (status === 'pagado') {const paid=order.fechaPagoManual||order.fechaPagoMercadoPago||order.fechaPagoPaypal;return paid?((currentLocale()==='en'?'Confirmed: ':'Confirmado: ')+formatDateTime(paid)):(currentLocale()==='en'?'Date not recorded':'Fecha no registrada');}
     return (currentLocale() === 'en' ? 'Due: ' : 'Vence: ') + formatDateTime(order.fechaVencimientoPago || order.paymentDueAt);
   }
 
@@ -256,7 +256,7 @@
         </div>
         ${order.observaciones || order.observations ? `<p class="small-print-note"><strong>${t('orders.generalNotes', 'Observaciones generales')}:</strong> ${escapeHtml(order.observaciones || order.observations)}</p>` : ''}
       </div>
-      ${statusKey==='pendiente'&&paymentMethodFor(order)==='transfer'?'<p class="ag-transfer-note">Consulta el correo de tu orden para las cuentas bancarias y las instrucciones de pago. Responde con el comprobante. Si no lo recibiste, contacta a reservas@mycuscotrip.com.</p>':''}
+      ${statusKey==='pendiente'&&paymentMethodFor(order)==='transfer'?'<p class="ag-transfer-note">Consulta el correo de tu orden para las cuentas bancarias y las instrucciones de pago. Responde con el comprobante. Si no lo recibiste, contacta a agencias@mycuscotrip.com.</p>':''}
       <div class="dialog-actions order-modal-actions">
         <button type="button" class="agency-button agency-button--ghost" data-close-order-detail>${t('agency.close', 'Cerrar')}</button>
         ${statusKey==='pendiente'&&paymentMethodFor(order)!=='transfer'?`<button type="button" class="agency-button paypal-button" id="payOrderWithPayPalButton" data-order-code="${escapeHtml(code)}">${paymentButtonLabel(order)}</button>`:''}
