@@ -71,7 +71,7 @@
   }
 
   function servicePrice(service) {
-    return displayQuote(MCTB2BPrice.unit(service.pricePEN,isPeruvianAgency(),state.exchangeRate).total);
+    return displayQuote(MCTB2BPrice.unit(service.pricePEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total);
   }
 
   function serviceAltPrice(service) {
@@ -80,7 +80,7 @@
   }
 
   function ticketPrice(ticket) {
-    return displayQuote(MCTB2BPrice.unit(ticket.pricePEN,isPeruvianAgency(),state.exchangeRate).total);
+    return displayQuote(MCTB2BPrice.unit(ticket.pricePEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total);
   }
 
   function isPeruvianAgency() {
@@ -115,11 +115,11 @@
 
   function setCurrency(currency) {
     if(state.submitting)return;
-    state.currency = String(currency || 'PEN').toUpperCase() === 'USD' ? 'USD' : 'PEN';
+    state.currency = !isPeruvianAgency()||String(currency || 'PEN').toUpperCase() === 'USD' ? 'USD' : 'PEN';
     localStorage.setItem('mct_visible_currency', state.currency);
     updateCurrencyMenu();
     state.pendingCode=null;
-    renderExperiences();
+    configurePaymentMode();renderExperiences();
     renderCart();
   }
 
@@ -166,6 +166,7 @@
       state.currency = country === 'PE' || country === 'PERU' || country === 'PERÚ' ? 'PEN' : 'USD';
       localStorage.setItem('mct_visible_currency', state.currency);
     }
+    if(!isPeruvianAgency()){state.currency='USD';localStorage.setItem('mct_visible_currency','USD');}
     if ($('#currencySelect')) $('#currencySelect').value = state.currency;
     updateCurrencyMenu();
     if ($('#exchangeRateInput')) $('#exchangeRateInput').value = state.exchangeRate.toFixed(2);
@@ -178,7 +179,7 @@
     configurePaymentMode();
     bindEvents();
     await loadCatalog();
-    const quote=await sendToSheet("agencyPaymentConfig",{});if(quote.ok&&quote.pricingVersion===MCTB2BPrice.version&&Number(quote.rate)>0){state.exchangeRate=Number(quote.rate);state.paymentConfig=quote;configurePaymentMode();}else{state.paymentConfig=null;if(quote.code==='SESSION_EXPIRED'){location.href='./login.html';return;}}
+    const quote=await sendToSheet("agencyPaymentConfig",{});if(quote.ok&&quote.pricingVersion===MCTB2BPrice.version&&Number(quote.rate)>0){state.exchangeRate=Number(quote.rate);state.paymentConfig=quote;if(!quote.peruvian){state.currency='USD';localStorage.setItem('mct_visible_currency','USD');}updateCurrencyMenu();window.dispatchEvent(new CustomEvent('agency:country',{detail:{peruvian:quote.peruvian}}));configurePaymentMode();}else{state.paymentConfig=null;if(quote.code==='SESSION_EXPIRED'){location.href='./login.html';return;}}
     renderExperiences();
     renderCart();
     renderOrders();
@@ -296,7 +297,7 @@
           <table class="mini-table">
             <tr><td>${currentLocale() === 'en' ? 'Frequency' : 'Frecuencia'}</td><td>${escapeHtml(service.frequency || '')}</td></tr>
             <tr><td>${t('agency.duration', 'Duración')}</td><td>${escapeHtml(service.durationLabel || '')}</td></tr>
-            <tr><td>${t('agency.price', 'Precio')}</td><td><span class="price">${money(price)}<small>${escapeHtml(unit)}</small>${altHtml}</span></td></tr>
+            <tr><td>${t('agency.price', 'Precio')}</td><td><span class="price">${service.pricingMode==='general-ticket'?escapeHtml(money(displayQuote(MCTB2BPrice.unit(service.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+money(price)+' extranjero'):money(price)}<small>${escapeHtml(unit)}</small>${altHtml}</span></td></tr>
             <tr><td>${t('agency.entrances', 'Entradas')}</td><td>${escapeHtml(service.notIncluded || t('agency.confirm', 'Consultar según experiencia.'))}</td></tr>
           </table></details>
         </div>
@@ -310,12 +311,14 @@
 
   function findService(id) { return state.services.find((service) => service.id === id); }
 
-  function displayQuote(value){return isPeruvianAgency()?(state.currency==='USD'?value/state.exchangeRate:value):(state.currency==='PEN'?value*state.exchangeRate:value);}
+  function displayQuote(value){return value;}
   function currentPeruDay(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(x=>x.type===k).value).join('-');}
   function dateMin(s){return MCTB2BPrice.earliest(currentPeruDay(),s.minLeadDays||1);}
   function reservePreviewItem(service){return {pax:Number($('#paxCount').value||1),lead:{nationality:$('#leadNationality').value,language:$('#leadLanguage').value},passengers:$$('[data-passenger-extra]').map(c=>({nationality:$('[data-pax="nationality"]',c)?.value||''})),entryTickets:selectedEntryTickets(service,Number($('#paxCount').value||1))};}
-  function cartQuote(item,strict=true){const service=findService(item.serviceId);if(!service||!canSeeService(service)||item.travelDate<dateMin(service))throw Error('Revisa disponibilidad y fecha del servicio. Quita y vuelve a agregar esta reserva.');if(item.priceVersion!==MCTB2BPrice.version)throw Error('Tarifa actualizada: quita y vuelve a agregar esta reserva.');return MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,strict);}
-  function ticketLabel(ticket){const other=money(ticketPrice(ticket));return ticket.peruvianPEN!=null?money(displayQuote(MCTB2BPrice.unit(ticket.peruvianPEN,isPeruvianAgency(),state.exchangeRate).total))+' Perú / '+other+' otras nacionalidades':other;}
+  function cartQuote(item,strict=true){const service=findService(item.serviceId);if(!service||!canSeeService(service)||item.travelDate<dateMin(service))throw Error('Revisa disponibilidad y fecha del servicio. Quita y vuelve a agregar esta reserva.');if(item.priceVersion!==MCTB2BPrice.version)throw Error('Tarifa actualizada: quita y vuelve a agregar esta reserva.');return MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,strict,paymentCurrency());}
+  function ticketLabel(ticket){const other=money(ticketPrice(ticket));return ticket.peruvianPEN!=null?money(displayQuote(MCTB2BPrice.unit(ticket.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+other+' extranjero':other;}
+  function fullTravelersRequired(){const s=findService($('#selectedServiceId').value);return !!s&&MCTB2BPrice.needsFull(s,$$('[data-entry-ticket]:checked').map(x=>x.dataset.entryTicket));}
+  function syncTravelerRequirements(){const s=findService($('#selectedServiceId').value);if(!s)return;const all=fullTravelersRequired(),d=$('#passengersDetails'),cards=$$('[data-passenger-extra]');if(all&&cards.length)d.open=true;d.querySelector('summary small').textContent=all?(currentLocale()==='en'?'Required':'Obligatorio'):(currentLocale()==='en'?'Optional':'Opcional');const keys=['firstName','lastName','docType','docNumber','nationality'];cards.forEach(c=>{keys.forEach(k=>{const el=$('[data-pax="'+k+'"]',c);if(el)el.required=all;});});const valid=!all||cards.every(c=>keys.every(k=>String($('[data-pax="'+k+'"]',c)?.value||'').trim()));$('#reserveForm button[type="submit"]').disabled=!valid;const pickup=$('#pickupDetails');pickup.hidden=s.pricingMode==='general-ticket';}
   function openReserve(id) {
     const service = findService(id);
     if (!service||!canSeeService(service)) return;
@@ -333,9 +336,9 @@
     renderEntryTickets(service);
     $('#additionalPassengers').innerHTML = ''; renderAdditionalPassengers();
     hydrateCountrySelects($('#reserveModal'));if(service.peruOnly)$$('[data-country-select]',$('#reserveModal')).forEach(s=>{s.innerHTML='<option value="Perú">'+(currentLocale()==='en'?'Peru':'Perú')+'</option>';s.value='Perú';s.dispatchEvent(new Event('agency:refresh'));});
-    updateReserveSubtotal();
+    syncTravelerRequirements();updateReserveSubtotal();
     $('#reserveModal').classList.add('show');
-    $('#reserveModal .modal').scrollTop=0;
+    $('#reserveForm').scrollTop=0;
     $('#reserveForm').querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('agency:refresh')));
     if($('#serviceDate')._flatpickr){$('#serviceDate')._flatpickr.set('minDate',min);$('#serviceDate')._flatpickr.setDate(min,false);}
   }
@@ -391,13 +394,13 @@
         </div>
       `);
     }
-    Array.from(box.querySelectorAll("[data-passenger-extra]")).forEach((c,i)=>c.querySelectorAll("[data-pax]").forEach(x=>{if(prior[i]?.[x.dataset.pax] != null)x.value=prior[i][x.dataset.pax]}));
+    Array.from(box.querySelectorAll("[data-passenger-extra]")).forEach((c,i)=>c.querySelectorAll("[data-pax]").forEach(x=>{if(prior[i]?.[x.dataset.pax] != null)x.value=prior[i][x.dataset.pax]}));syncTravelerRequirements();
   }
 
   function addToCart(event) {
     event.preventDefault();
     const form = $('#reserveForm');
-    if (!form.reportValidity()) return;
+    syncTravelerRequirements();if(form.querySelector('button[type="submit"]').disabled)return;if (!form.reportValidity()) return;
     const service = findService($('#selectedServiceId').value);
     if (!service) return;
     if(state.submitting)return;
@@ -441,7 +444,7 @@
       notes: $('#bookingNotes').value.trim(),
       passengers
     };
-    try{if(item.travelDate<dateMin(service))throw Error('Selecciona una fecha disponible.');MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,true);}catch(err){alert(err.message);return;}
+    try{if(item.travelDate<dateMin(service))throw Error('Selecciona una fecha disponible.');MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,true,paymentCurrency());}catch(err){alert(err.message);return;}
     state.pendingCode=null;
     state.cart.push(item);
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
@@ -450,9 +453,9 @@
     $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const target=$('#reserveSubtotal');try{const q=MCTB2BPrice.quote(service,reservePreviewItem(service),isPeruvianAgency(),state.exchangeRate,false);target.textContent=money(displayQuote(q.total));}catch(e){target.textContent='—';}}
-  $('#reserveForm')?.addEventListener('change',updateReserveSubtotal);
-  $('#reserveForm')?.addEventListener('click',()=>queueMicrotask(updateReserveSubtotal));
+  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const target=$('#reserveSubtotal');if(fullTravelersRequired()&&$('#reserveForm button[type="submit"]').disabled){target.textContent='—';return;}try{const q=MCTB2BPrice.quote(service,reservePreviewItem(service),isPeruvianAgency(),state.exchangeRate,false,paymentCurrency());target.textContent=money(displayQuote(q.total));}catch(e){target.textContent='—';}}
+  $('#reserveForm')?.addEventListener('change',()=>{syncTravelerRequirements();updateReserveSubtotal();});$('#reserveForm')?.addEventListener('input',()=>{syncTravelerRequirements();updateReserveSubtotal();});
+  $('#reserveForm')?.addEventListener('click',()=>queueMicrotask(()=>{syncTravelerRequirements();updateReserveSubtotal();}));
   function itemServiceSubtotal(item) {
     return convert(item.unitPricePEN, item.serviceCurrency, item.unitPriceUSD) * item.pax;
   }
@@ -465,20 +468,19 @@
     return itemServiceSubtotal(item) + itemTicketsSubtotal(item);
   }
 
-  function configurePaymentMode(){const select=$('#paymentMode');if(!select)return;select.innerHTML=isPeruvianAgency()?'<option value="transfer">Transferencia coordinada</option><option value="mercadopago">Pago online</option>':'<option value="paypal">PayPal</option>';select.onchange=()=>{state.pendingCode=null;renderCart();};}
-  function paymentCurrency(){return isPeruvianAgency()?'PEN':'USD';}
-  function feeGross(){return MCTB2BPrice.total(state.cart.map(i=>cartQuote(i)),$('#paymentMode').value);}
+  function configurePaymentMode(){const select=$('#paymentMode');if(!select)return;const prior=select.value;select.innerHTML=isPeruvianAgency()?'<option value="transfer">'+(currentLocale()==='en'?'Coordinated transfer':'Transferencia coordinada')+'</option><option value="'+(paymentCurrency()==='USD'?'paypal':'mercadopago')+'">'+(currentLocale()==='en'?'Online payment':'Pago online')+'</option>':'<option value="paypal">PayPal</option>';if(prior==='transfer'&&isPeruvianAgency())select.value='transfer';else if(['paypal','mercadopago'].includes(prior))select.value=paymentCurrency()==='USD'?'paypal':'mercadopago';select.dispatchEvent(new Event('agency:refresh'));select.onchange=()=>{state.pendingCode=null;renderCart();};}
+  function paymentCurrency(){return isPeruvianAgency()?state.currency:'USD';}
+  function feeGross(){return MCTB2BPrice.total(state.cart.map(i=>cartQuote(i)),$('#paymentMode').value,paymentCurrency(),isPeruvianAgency());}
   function renderCart(){
  const wrap=$('#cartItems');let invalid=false;
  wrap.innerHTML=state.cart.length?state.cart.map((item,index)=>{let q,error;try{q=cartQuote(item);}catch(e){invalid=true;error=e.message;}
  return '<article class="cart-item"><strong>'+escapeHtml(item.serviceName)+'</strong><div class="cart-row"><span>Fecha / hora</span><span>'+escapeHtml(formatDate(item.travelDate))+' · '+escapeHtml(item.serviceTime)+'</span></div><div class="cart-row"><span>Pasajeros</span><span>'+item.pax+'</span></div><div class="cart-row"><span>Titular</span><span>'+escapeHtml([item.lead?.firstName,item.lead?.lastName].join(' '))+'</span></div>'+(q?q.lines.map(l=>'<div class="cart-row"><span>'+escapeHtml(l.name)+' · '+money(displayQuote(l.unit))+' × '+l.qty+'</span><strong>'+money(displayQuote(l.total))+'</strong></div>').join('')+'<div class="cart-row"><span>Subtotal</span><strong>'+money(displayQuote(q.total))+'</strong></div>':'<p class="ag-missing">'+escapeHtml(error)+'</p>')+'<button type="button" class="agency-button agency-button--ghost agency-button--small" data-remove="'+index+'">'+t('agency.remove','Quitar')+'</button></article>';}).join(''):'<p class="cart-empty">'+t('agency.emptyCart','Todavía no agregaste servicios.')+'</p>';
  $$('[data-remove]').forEach(b=>b.onclick=()=>removeItem(Number(b.dataset.remove)));
  let totals={net:0,fee:0,total:0,method:$('#paymentMode').value};if(!invalid)try{totals=feeGross()}catch(e){invalid=true;}
- const online=totals.method==='mercadopago', foreign=totals.method==='paypal';
+ const foreign=!isPeruvianAgency(),online=!foreign&&['mercadopago','paypal'].includes(totals.method);
  $('#subtotalAmount').textContent=money(displayQuote(foreign?totals.total:totals.net));$('#feeAmount').textContent=money(displayQuote(totals.fee));$('#paymentFeeRow').hidden=!online||totals.fee<=0;$('#grandTotal').textContent=money(displayQuote(totals.total));
  $('#generateOrderButton').disabled=!state.paymentConfig||state.submitting||invalid||!state.cart.length;
- $('#paymentCurrencyNote').textContent=state.paymentConfig?('Tipo de cambio '+state.exchangeRate.toFixed(3)+' · '+(state.paymentConfig.date||'')):'Actualiza el portal y espera la configuración de tarifas.';
- $('#billingCurrencyNote').textContent=paymentCurrency()!==state.currency?(paymentCurrency()==='PEN'?'Importe referencial en USD; el cobro se realiza en soles.':'Importe referencial en soles; el cobro se realiza en USD.'):'';
+ $('#paymentCurrencyNote').textContent=state.paymentConfig&&paymentCurrency()==='USD'?'Tipo de cambio '+state.exchangeRate.toFixed(3)+' · '+(state.paymentConfig.date||''):'';$('#paymentCurrencyNote').hidden=!$('#paymentCurrencyNote').textContent;
  if($('#toolbarTotal'))$('#toolbarTotal').textContent=money(displayQuote(totals.total));
   }
   function removeItem(index) {
@@ -568,8 +570,8 @@
 
         <div class="ag-order-services">${orderItemsRows(order)}</div>
         <div class="order-totals">
-          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.items?.some(i=>i.pricing)&&order.paymentMethod==='paypal'?order.total:order.subtotal,order.currency)}</strong></div>
-          ${order.fee>0&&!(order.paymentMethod==='paypal'&&order.items?.some(i=>i.pricing))?`<div><span>Cargo de pago online</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
+          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.items?.some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0')&&order.paymentMethod==='paypal'?order.total:order.subtotal,order.currency)}</strong></div>
+          ${order.fee>0&&!(order.paymentMethod==='paypal'&&order.items?.some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0'))?`<div><span>Cargo de pago online</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.total,order.currency)}</strong></div>
         </div>
       </div>
@@ -663,7 +665,7 @@ ${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-but
   function tourDetailsHTML(service){
     const lang=currentLocale()==='en', label=(es,en)=>lang?en:es;
     const row=(name,value)=>`<div class="ag-tour-detail-row"><span>${name}</span><strong>${value}</strong></div>`;
-    return `<p class="experience-desc">${escapeHtml(service.description||'')}</p><div class="ag-tour-details">${row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))}${row(label('Horarios','Start times'),escapeHtml((service.schedules||[]).join(' · ')||service.startLabel||''))}${row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))}${row(label('Tarifa','Rate'),money(servicePrice(service))+' '+escapeHtml(service.priceUnit||label('por persona','per person')))}${service.pricingMode==='guide2'?row(label('Inglés · hasta 6','English · up to 6'),money(displayQuote(MCTB2BPrice.unit(service.groupPEN,isPeruvianAgency(),state.exchangeRate).total))):''}${serviceAltPrice(service)?row(escapeHtml(service.priceAltLabel||label('Tarifa alternativa','Alternative rate')),money(serviceAltPrice(service))):''}</div><h3>${label('Entradas','Entrance tickets')}</h3><p>${escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))}</p>${(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),escapeHtml(ticketLabel(x))+' '+label('por pasajero','per traveler'))).join('')}`;
+    return `<p class="experience-desc">${escapeHtml(service.description||'')}</p><div class="ag-tour-details">${row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))}${row(label('Horarios','Start times'),escapeHtml((service.schedules||[]).join(' · ')||service.startLabel||''))}${row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))}${row(label('Tarifa','Rate'),(service.pricingMode==='general-ticket'?escapeHtml(money(displayQuote(MCTB2BPrice.unit(service.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+money(servicePrice(service))+' extranjero'):money(servicePrice(service)))+' '+escapeHtml(service.priceUnit||label('por persona','per person')))}${service.pricingMode==='guide2'?row(label('Inglés · hasta 6','English · up to 6'),money(displayQuote(MCTB2BPrice.unit(service.groupPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))):''}${serviceAltPrice(service)?row(escapeHtml(service.priceAltLabel||label('Tarifa alternativa','Alternative rate')),money(serviceAltPrice(service))):''}</div><h3>${label('Entradas','Entrance tickets')}</h3><p>${escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))}</p>${(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),escapeHtml(ticketLabel(x))+' '+label('por pasajero','per traveler'))).join('')}`;
   }
   async function openItinerary(id) {
     const service = findService(id);

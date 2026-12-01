@@ -250,8 +250,8 @@
 
         <div class="ag-order-services">${orderItemsRows(order)}</div>
         <div class="order-totals">
-          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing)?(order.montoComisionado||order.total||0):(order.subtotalNeto||order.subtotal||0),currency)}</strong></div>
-          ${Number(order.comisionPaypalBanco||order.fee||0)>0&&!(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing))?`<div><span>Cargo de pago online</span><strong>${money(order.comisionPaypalBanco||order.fee||0,currency)}</strong></div>`:''}
+          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0')?(order.montoComisionado||order.total||0):(order.subtotalNeto||order.subtotal||0),currency)}</strong></div>
+          ${Number(order.comisionPaypalBanco||order.fee||0)>0&&!(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0'))?`<div><span>Cargo de pago online</span><strong>${money(order.comisionPaypalBanco||order.fee||0,currency)}</strong></div>`:''}
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.montoComisionado || order.total || 0, currency)}</strong></div>
         </div>
         ${order.observaciones || order.observations ? `<p class="small-print-note"><strong>${t('orders.generalNotes', 'Observaciones generales')}:</strong> ${escapeHtml(order.observaciones || order.observations)}</p>` : ''}
