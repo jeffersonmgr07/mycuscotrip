@@ -71,7 +71,7 @@
   }
 
   function servicePrice(service) {
-    return convert(service.pricePEN, service.currency, service.priceUSD);
+    return displayQuote(MCTB2BPrice.unit(service.pricePEN,isPeruvianAgency(),state.exchangeRate).total);
   }
 
   function serviceAltPrice(service) {
@@ -80,7 +80,7 @@
   }
 
   function ticketPrice(ticket) {
-    return convert(Number(ticket.pricePEN || 0), ticket.currency || 'PEN', ticket.priceUSD != null ? Number(ticket.priceUSD) : null);
+    return displayQuote(MCTB2BPrice.unit(ticket.pricePEN,isPeruvianAgency(),state.exchangeRate).total);
   }
 
   function isPeruvianAgency() {
@@ -178,7 +178,7 @@
     configurePaymentMode();
     bindEvents();
     await loadCatalog();
-    const quote=await sendToSheet("agencyPaymentConfig",{});if(quote.ok&&Number(quote.rate)>0){state.exchangeRate=Number(quote.rate);state.paymentConfig=quote;configurePaymentMode();}else{state.paymentConfig=null;if(quote.code==='SESSION_EXPIRED'){location.href='./login.html';return;}}
+    const quote=await sendToSheet("agencyPaymentConfig",{});if(quote.ok&&quote.pricingVersion===MCTB2BPrice.version&&Number(quote.rate)>0){state.exchangeRate=Number(quote.rate);state.paymentConfig=quote;configurePaymentMode();}else{state.paymentConfig=null;if(quote.code==='SESSION_EXPIRED'){location.href='./login.html';return;}}
     renderExperiences();
     renderCart();
     renderOrders();
@@ -246,7 +246,7 @@
       const input = $('#paxCount');
       if (!input) return;
       const current = Math.max(1, Number(input.value || 1));
-      const next = Math.min(50, Math.max(1, current + Number(button.dataset.paxStep || 0)));
+      const next = Math.min(Number(input.max||50), Math.max(Number(input.min||1), current + Number(button.dataset.paxStep || 0)));
       input.value = next;
       renderAdditionalPassengers();
       renderEntryTickets(findService($('#selectedServiceId').value));
@@ -261,6 +261,7 @@
   }
 
   function canSeeService(service) {
+    if(service.peruOnly&&!isPeruvianAgency())return false;
     const allowed = Array.isArray(service.visibleForEmails) ? service.visibleForEmails.map((email) => String(email || '').trim().toLowerCase()).filter(Boolean) : [];
     if (!allowed.length) return true;
     const sessionEmail = String(state.session?.email || state.session?.correo || '').trim().toLowerCase();
@@ -309,9 +310,15 @@
 
   function findService(id) { return state.services.find((service) => service.id === id); }
 
+  function displayQuote(value){return isPeruvianAgency()?(state.currency==='USD'?value/state.exchangeRate:value):(state.currency==='PEN'?value*state.exchangeRate:value);}
+  function currentPeruDay(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(x=>x.type===k).value).join('-');}
+  function dateMin(s){return MCTB2BPrice.earliest(currentPeruDay(),s.minLeadDays||1);}
+  function reservePreviewItem(service){return {pax:Number($('#paxCount').value||1),lead:{nationality:$('#leadNationality').value,language:$('#leadLanguage').value},passengers:$$('[data-passenger-extra]').map(c=>({nationality:$('[data-pax="nationality"]',c)?.value||''})),entryTickets:selectedEntryTickets(service,Number($('#paxCount').value||1))};}
+  function cartQuote(item,strict=true){const service=findService(item.serviceId);if(!service||!canSeeService(service)||item.travelDate<dateMin(service))throw Error('Revisa disponibilidad y fecha del servicio. Quita y vuelve a agregar esta reserva.');if(item.priceVersion!==MCTB2BPrice.version)throw Error('Tarifa actualizada: quita y vuelve a agregar esta reserva.');return MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,strict);}
+  function ticketLabel(ticket){const other=money(ticketPrice(ticket));return ticket.peruvianPEN!=null?money(displayQuote(MCTB2BPrice.unit(ticket.peruvianPEN,isPeruvianAgency(),state.exchangeRate).total))+' Perú / '+other+' otras nacionalidades':other;}
   function openReserve(id) {
     const service = findService(id);
-    if (!service) return;
+    if (!service||!canSeeService(service)) return;
     $('#reserveTitle').textContent = `${t('agency.book', 'Reservar')} · ${service.name}`;
     closeModals();
     $('#reserveForm').reset();
@@ -319,18 +326,17 @@
     $('#selectedServiceId').value = id;
     $('#leadDetails').open = true; $('#pickupDetails').open = false; $('#passengersDetails').open=false; $('#entryTicketsBox').open=false;
     syncLanguageNotice();
-    $('#serviceDate').min = tomorrowISO();
-    $('#serviceDate').value = tomorrowISO();
-    $('#paxCount').value = 2;
+    const min=dateMin(service);$('#serviceDate').min=min;$('#serviceDate').value=min;
+    $('#paxCount').value = Math.max(2,service.minPax||1);$('#paxCount').max=service.maxPax||50;$('#paxCount').min=service.minPax||1;
     renderScheduleOptions(service);
     renderEntryTickets(service);
     $('#additionalPassengers').innerHTML = ''; renderAdditionalPassengers();
-    hydrateCountrySelects($('#reserveModal'));
+    hydrateCountrySelects($('#reserveModal'));if(service.peruOnly)$$('[data-country-select]',$('#reserveModal')).forEach(s=>{s.innerHTML='<option value="Perú">'+(currentLocale()==='en'?'Peru':'Perú')+'</option>';s.value='Perú';s.dispatchEvent(new Event('agency:refresh'));});
     updateReserveSubtotal();
     $('#reserveModal').classList.add('show');
     $('#reserveModal .modal').scrollTop=0;
     $('#reserveForm').querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('agency:refresh')));
-    if($('#serviceDate')._flatpickr){$('#serviceDate')._flatpickr.set('minDate',tomorrowISO());$('#serviceDate')._flatpickr.setDate(tomorrowISO(),false);}
+    if($('#serviceDate')._flatpickr){$('#serviceDate')._flatpickr.set('minDate',min);$('#serviceDate')._flatpickr.setDate(min,false);}
   }
 
   function renderScheduleOptions(service) {
@@ -345,7 +351,8 @@
   function renderEntryTickets(service) {
     const box=$('#entryTicketsBox'),options=$('#entryTicketOptions');const selected=new Set($$('[data-entry-ticket]:checked',options).map(x=>x.dataset.entryTicket));
     const tickets=Array.isArray(service?.entryTickets)?service.entryTickets:[];box.hidden=!tickets.length;
-    options.innerHTML=tickets.map(ticket=>`<label class="entry-ticket-option"><input type="checkbox" data-entry-ticket="${escapeHtml(ticket.id)}" ${selected.has(ticket.id)?'checked':''}><span><strong>${escapeHtml(ticket.name)}</strong><small>${money(ticketPrice(ticket))} por pasajero${ticket.note?' · '+escapeHtml(ticket.note):''}</small></span></label>`).join('');
+    const hasService=tickets.some(t=>t.kind==='service');const heading=box.querySelector('summary strong');heading.textContent=hasService?(currentLocale()==='en'?'Add tickets and services':'Incluir tickets de ingreso y servicios'):(currentLocale()==='en'?'Add entrance tickets':'Incluir tickets de ingreso');heading.dataset.agEs=hasService?'Incluir tickets de ingreso y servicios':'Incluir tickets de ingreso';heading.dataset.agEn=hasService?'Add tickets and services':'Add entrance tickets';
+    options.innerHTML=tickets.map(ticket=>`<label class="entry-ticket-option"><input type="checkbox" data-entry-ticket="${escapeHtml(ticket.id)}" ${selected.has(ticket.id)?'checked':''}><span><strong>${escapeHtml(ticket.name)}</strong><small>${escapeHtml(ticketLabel(ticket))} ${currentLocale()==='en'?'per traveler':'por pasajero'}</small></span></label>`).join('');
   }
 
   function selectedEntryTickets(service, pax) {
@@ -378,7 +385,7 @@
             <label class="field"><span>${t('agency.firstName', 'Nombres')}</span><input data-pax="firstName" /></label>
             <label class="field"><span>${t('agency.lastName', 'Apellidos')}</span><input data-pax="lastName" /></label>
             <label class="field"><span>${t('agency.docType', 'Tipo de documento')}</span><select data-pax="docType"><option>DNI</option><option>Pasaporte</option><option>Carnet de extranjería</option><option>Otro</option></select></label>
-            <label class="field"><span>${t('agency.docNumber', 'Número de documento')}</span><input data-pax="docNumber" /></label>
+            <label class="field"><span>${t('agency.docNumber', 'Número de documento')}</span><input data-pax="docNumber" /></label><label class="field"><span>${currentLocale()==='en'?'Nationality':'Nacionalidad'}</span><select data-pax="nationality" data-country-select>${findService($('#selectedServiceId').value)?.peruOnly?'<option value="Perú">Perú</option>':countryOptions()}</select></label>
           </div>
         </div>
       `);
@@ -400,14 +407,14 @@
       docType: $('[data-pax="docType"]', card).value,
       docNumber: $('[data-pax="docNumber"]', card).value.trim(),
       nationality: $('[data-pax="nationality"]', card)?.value.trim() || ''
-    })).filter((p) => p.firstName || p.lastName || p.docNumber || p.nationality);
+    }));
 
     const leadFields=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadLanguage','leadPhone'];
     if(!leadFields.every(id=>document.getElementById(id).value.trim())||$('#leadPhone').value.replace(/\D/g,'').length<6){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, WhatsApp e idioma.');return;}
-    if(passengers.some(p=>!p.firstName||!p.lastName||!p.docType||!p.docNumber)){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
+    if(passengers.some(p=>(p.firstName||p.lastName||p.docNumber)&&(!p.firstName||!p.lastName||!p.docType||!p.docNumber||!p.nationality))){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
     const item = {
       id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-      serviceId: service.id,
+      serviceId: service.id,priceVersion:MCTB2BPrice.version,
       serviceName: service.name,
       serviceShortName: service.shortName || service.name,
       travelDate: $('#serviceDate').value,
@@ -433,6 +440,7 @@
       notes: $('#bookingNotes').value.trim(),
       passengers
     };
+    try{if(item.travelDate<dateMin(service))throw Error('Selecciona una fecha disponible.');MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,true);}catch(err){alert(err.message);return;}
     state.pendingCode=null;
     state.cart.push(item);
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
@@ -441,7 +449,7 @@
     $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const pax=Number($('#paxCount').value||1);const tickets=selectedEntryTickets(service,pax);const n=servicePrice(service)*pax+tickets.reduce((sum,x)=>sum+convert(x.pricePEN,x.currency||'PEN',x.priceUSD)*(x.pax||pax),0);$('#reserveSubtotal').textContent=money(n);}
+  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const target=$('#reserveSubtotal');try{const q=MCTB2BPrice.quote(service,reservePreviewItem(service),isPeruvianAgency(),state.exchangeRate,false);target.textContent=money(displayQuote(q.total));}catch(e){target.textContent='—';}}
   $('#reserveForm')?.addEventListener('change',updateReserveSubtotal);
   $('#reserveForm')?.addEventListener('click',()=>queueMicrotask(updateReserveSubtotal));
   function itemServiceSubtotal(item) {
@@ -458,47 +466,20 @@
 
   function configurePaymentMode(){const select=$('#paymentMode');if(!select)return;select.innerHTML=isPeruvianAgency()?'<option value="transfer">Transferencia coordinada</option><option value="mercadopago">Pago online</option>':'<option value="paypal">PayPal</option>';select.onchange=()=>{state.pendingCode=null;renderCart();};}
   function paymentCurrency(){return isPeruvianAgency()?'PEN':'USD';}
-  function feeGross(subtotal) {
-    const method=$('#paymentMode').value, currency=paymentCurrency(), converted=state.cart.reduce((sum,i)=>{const cv=(p,c,u)=>currency==='PEN'?(c==='USD'&&u!=null?Number(u)*state.exchangeRate:Number(p||0)):(c==='USD'&&u!=null?Number(u):Number(p||0)/state.exchangeRate);return sum+cv(i.unitPricePEN,i.serviceCurrency,i.unitPriceUSD)*i.pax+(i.entryTickets||[]).reduce((a,x)=>a+cv(x.pricePEN,x.currency,x.priceUSD)*i.pax,0)},0);
-    const net=Number(converted.toFixed(2));
-    const total=net<=0?0:method==='mercadopago'?Math.ceil((net+1)/(1-.029)*100-1e-8)/100:method==='paypal'?Math.ceil(net/(1-.054-.015)*100-1e-8)/100:net;
-    return {total,fee:Number((total-net).toFixed(2)),net,currency,method};
+  function feeGross(){return MCTB2BPrice.total(state.cart.map(i=>cartQuote(i)),$('#paymentMode').value);}
+  function renderCart(){
+ const wrap=$('#cartItems');let invalid=false;
+ wrap.innerHTML=state.cart.length?state.cart.map((item,index)=>{let q,error;try{q=cartQuote(item);}catch(e){invalid=true;error=e.message;}
+ return '<article class="cart-item"><strong>'+escapeHtml(item.serviceName)+'</strong><div class="cart-row"><span>Fecha / hora</span><span>'+escapeHtml(formatDate(item.travelDate))+' · '+escapeHtml(item.serviceTime)+'</span></div><div class="cart-row"><span>Pasajeros</span><span>'+item.pax+'</span></div><div class="cart-row"><span>Titular</span><span>'+escapeHtml([item.lead?.firstName,item.lead?.lastName].join(' '))+'</span></div>'+(q?q.lines.map(l=>'<div class="cart-row"><span>'+escapeHtml(l.name)+' · '+money(displayQuote(l.unit))+' × '+l.qty+'</span><strong>'+money(displayQuote(l.total))+'</strong></div>').join('')+'<div class="cart-row"><span>Subtotal</span><strong>'+money(displayQuote(q.total))+'</strong></div>':'<p class="ag-missing">'+escapeHtml(error)+'</p>')+'<button type="button" class="agency-button agency-button--ghost agency-button--small" data-remove="'+index+'">'+t('agency.remove','Quitar')+'</button></article>';}).join(''):'<p class="cart-empty">'+t('agency.emptyCart','Todavía no agregaste servicios.')+'</p>';
+ $$('[data-remove]').forEach(b=>b.onclick=()=>removeItem(Number(b.dataset.remove)));
+ let totals={net:0,fee:0,total:0,method:$('#paymentMode').value};if(!invalid)try{totals=feeGross()}catch(e){invalid=true;}
+ const online=totals.method==='mercadopago', foreign=totals.method==='paypal';
+ $('#subtotalAmount').textContent=money(displayQuote(foreign?totals.total:totals.net));$('#feeAmount').textContent=money(displayQuote(totals.fee));$('#paymentFeeRow').hidden=!online||totals.fee<=0;$('#grandTotal').textContent=money(displayQuote(totals.total));
+ $('#generateOrderButton').disabled=!state.paymentConfig||state.submitting||invalid||!state.cart.length;
+ $('#paymentCurrencyNote').textContent=state.paymentConfig?('Tipo de cambio '+state.exchangeRate.toFixed(3)+' · '+(state.paymentConfig.date||'')):'Actualiza el portal y espera la configuración de tarifas.';
+ $('#billingCurrencyNote').textContent=paymentCurrency()!==state.currency?(paymentCurrency()==='PEN'?'Importe referencial en USD; el cobro se realiza en soles.':'Importe referencial en soles; el cobro se realiza en USD.'):'';
+ if($('#toolbarTotal'))$('#toolbarTotal').textContent=money(displayQuote(totals.total));
   }
-
-  function renderCart() {
-    const wrap = $('#cartItems');
-    if (!state.cart.length) {
-      wrap.innerHTML = `<p class="cart-empty">${t('agency.emptyCart', 'Todavía no agregaste servicios.')}</p>`;
-    } else {
-      wrap.innerHTML = state.cart.map((item, index) => `
-        <article class="cart-item">
-          <strong>${escapeHtml(item.serviceName)}</strong>
-          <div class="cart-row"><span>${t('agency.cartDate', 'Fecha')}</span><span>${formatDate(item.travelDate)}</span></div>
-          <div class="cart-row"><span>${t('agency.cartTime', 'Hora')}</span><span>${escapeHtml(item.serviceTime || t('agency.confirm', 'Por confirmar'))}</span></div>
-          <div class="cart-row"><span>${t('agency.cartPassengers', 'Pasajeros')}</span><span>${item.pax}</span></div>
-          <div class="cart-row"><span>${t('agency.holder', 'Titular')}</span><span>${escapeHtml(item.lead.firstName)} ${escapeHtml(item.lead.lastName)}</span></div>
-          <div class="cart-row"><span>Experiencia · ${money(convert(item.unitPricePEN,item.serviceCurrency,item.unitPriceUSD))} × ${item.pax}</span><strong>${money(itemServiceSubtotal(item))}</strong></div>
-          ${(item.entryTickets||[]).map(ticket=>`<div class="cart-row"><span>${escapeHtml(ticket.name)} · ${money(convert(ticket.pricePEN,ticket.currency||'PEN',ticket.priceUSD))} × ${item.pax}</span><strong>${money(convert(ticket.pricePEN,ticket.currency||'PEN',ticket.priceUSD)*item.pax)}</strong></div>`).join('')}
-          <div class="cart-row"><span>Subtotal</span><strong>${money(itemSubtotal(item))}</strong></div>
-          <button type="button" class="agency-button agency-button--ghost agency-button--small" data-remove="${index}">${t('agency.remove', 'Quitar')}</button>
-        </article>
-      `).join('');
-    }
-    $$('[data-remove]').forEach((button) => button.addEventListener('click', () => removeItem(Number(button.dataset.remove))));
-    const subtotal = state.cart.reduce((sum, item) => sum + itemSubtotal(item), 0);
-    const { total, fee, net, currency, method } = feeGross(subtotal);
-    $('#subtotalAmount').textContent = money(net,currency);
-    $('#feeAmount').textContent = money(fee,currency);
-    $('#paymentFeeRow').hidden=fee<=0;
-    $('#grandTotal').textContent = money(total,currency);
-    $('#generateOrderButton').disabled=!state.paymentConfig||state.submitting;
-    $('#paymentCurrencyNote').textContent=currency!==state.currency?'Pago en '+currency+' · Tipo de cambio: '+state.exchangeRate.toFixed(4)+(state.paymentConfig?.date?' · '+state.paymentConfig.date:''):'';
-    if(!state.paymentConfig)$('#paymentCurrencyNote').textContent+=' Configuración de pago pendiente de actualizar.';
-    const cartLink = document.querySelector('#agencyCartLink'); if(cartLink) cartLink.textContent = (currentLocale()==='en'?'Order':'Orden')+' ('+state.cart.length+')';
-    if ($('#toolbarCount')) $('#toolbarCount').textContent = state.cart.length;
-    if ($('#toolbarTotal')) $('#toolbarTotal').textContent = money(total);
-  }
-
   function removeItem(index) {
     if($('#generateOrderButton').disabled)return;
     state.pendingCode=null;
@@ -520,8 +501,8 @@
   async function generateOrder() {
     if (!state.cart.length) { alert(t('agency.addOneService', 'Agrega al menos un servicio a tu orden.')); return; }
     if(!state.paymentConfig){alert('No se pudo cargar la configuración de pago. Actualiza el backend y recarga la página.');return;}
-    const subtotal = state.cart.reduce((sum, item) => sum + itemSubtotal(item), 0);
-    const { total, fee, net, currency, method } = feeGross(subtotal);
+    let calculated;try{calculated=feeGross()}catch(e){alert(e.message);return;}
+    const { total, fee, net, currency, method } = calculated;
     const order = {
       code: state.pendingCode || (state.pendingCode = makeCode()),
       createdAt: new Date().toISOString(),
@@ -561,7 +542,7 @@
     const cur=order.currency,rate=order.exchangeRate;
     const conv=(p,c,u)=>cur==='PEN'?(c==='USD'&&u!=null?Number(u)*rate:Number(p||0)):(c==='USD'&&u!=null?Number(u):Number(p||0)/rate);
     const line=(name,unit,pax)=>`<div class="ag-order-line"><span>${escapeHtml(name)}<small>${money(unit,cur)} × ${pax}</small></span><strong>${money(unit*pax,cur)}</strong></div>`;
-    return order.items.map(item=>`<article class="ag-order-service"><h3>${escapeHtml(item.serviceName)}</h3><p>${formatDate(item.travelDate)} · ${escapeHtml(item.serviceTime)} · ${item.pax} pax</p>${line('Experiencia',conv(item.unitPricePEN,item.serviceCurrency,item.unitPriceUSD),item.pax)}${(item.entryTickets||[]).map(x=>line(x.name,conv(x.pricePEN,x.currency,x.priceUSD),item.pax)).join('')}<details><summary>Datos de pasajeros y recojo</summary><p>${escapeHtml([item.lead?.firstName,item.lead?.lastName].filter(Boolean).join(' ')||'Datos pendientes')}</p><p>${escapeHtml(item.pickupPoint||'Recojo por coordinar')}</p>${(item.passengers||[]).map(p=>'<p>'+escapeHtml([p.firstName,p.lastName].join(' '))+'</p>').join('')}</details></article>`).join('');
+    return order.items.map(item=>`<article class="ag-order-service"><h3>${escapeHtml(item.serviceName)}</h3><p>${formatDate(item.travelDate)} · ${escapeHtml(item.serviceTime)} · ${item.pax} pax</p>${item.pricing?.lines?item.pricing.lines.map(l=>line(l.name,l.unit,l.qty)).join(''):line('Experiencia',conv(item.unitPricePEN,item.serviceCurrency,item.unitPriceUSD),item.pax)+(item.entryTickets||[]).map(x=>line(x.name,conv(x.pricePEN,x.currency,x.priceUSD),item.pax)).join('')}<details><summary>Datos de pasajeros y recojo</summary><p>${escapeHtml([item.lead?.firstName,item.lead?.lastName].filter(Boolean).join(' ')||'Datos pendientes')}</p><p>${escapeHtml(item.pickupPoint||'Recojo por coordinar')}</p>${(item.passengers||[]).map(p=>'<p>'+escapeHtml([p.firstName,p.lastName].join(' '))+'</p>').join('')}</details></article>`).join('');
   }
 
   function orderHTML(order, result = null) {
@@ -586,8 +567,8 @@
 
         <div class="ag-order-services">${orderItemsRows(order)}</div>
         <div class="order-totals">
-          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.subtotal,order.currency)}</strong></div>
-          ${order.fee>0?`<div><span>Cargo de pago online</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
+          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.items?.some(i=>i.pricing)&&order.paymentMethod==='paypal'?order.total:order.subtotal,order.currency)}</strong></div>
+          ${order.fee>0&&!(order.paymentMethod==='paypal'&&order.items?.some(i=>i.pricing))?`<div><span>Cargo de pago online</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.total,order.currency)}</strong></div>
         </div>
       </div>
@@ -681,7 +662,7 @@ ${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-but
   function tourDetailsHTML(service){
     const lang=currentLocale()==='en', label=(es,en)=>lang?en:es;
     const row=(name,value)=>`<div class="ag-tour-detail-row"><span>${name}</span><strong>${value}</strong></div>`;
-    return `<p class="experience-desc">${escapeHtml(service.description||'')}</p><div class="ag-tour-details">${row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))}${row(label('Horarios','Start times'),escapeHtml((service.schedules||[]).join(' · ')||service.startLabel||''))}${row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))}${row(label('Tarifa','Rate'),money(servicePrice(service))+' '+escapeHtml(service.priceUnit||label('por persona','per person')))}${serviceAltPrice(service)?row(escapeHtml(service.priceAltLabel||label('Tarifa alternativa','Alternative rate')),money(serviceAltPrice(service))):''}</div><h3>${label('Entradas','Entrance tickets')}</h3><p>${escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))}</p>${(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),money(ticketPrice(x))+' '+label('por pasajero','per traveler'))).join('')}`;
+    return `<p class="experience-desc">${escapeHtml(service.description||'')}</p><div class="ag-tour-details">${row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))}${row(label('Horarios','Start times'),escapeHtml((service.schedules||[]).join(' · ')||service.startLabel||''))}${row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))}${row(label('Tarifa','Rate'),money(servicePrice(service))+' '+escapeHtml(service.priceUnit||label('por persona','per person')))}${service.pricingMode==='guide2'?row(label('Inglés · hasta 6','English · up to 6'),money(displayQuote(MCTB2BPrice.unit(service.groupPEN,isPeruvianAgency(),state.exchangeRate).total))):''}${serviceAltPrice(service)?row(escapeHtml(service.priceAltLabel||label('Tarifa alternativa','Alternative rate')),money(serviceAltPrice(service))):''}</div><h3>${label('Entradas','Entrance tickets')}</h3><p>${escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))}</p>${(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),escapeHtml(ticketLabel(x))+' '+label('por pasajero','per traveler'))).join('')}`;
   }
   async function openItinerary(id) {
     const service = findService(id);

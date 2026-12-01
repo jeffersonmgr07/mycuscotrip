@@ -220,7 +220,7 @@
     const cur=order.moneda||order.currency||'PEN',rate=orderExchangeRate(order);
     const cv=(p,c,u)=>cur==='PEN'?(c==='USD'&&u!=null?Number(u)*rate:Number(p||0)):(c==='USD'&&u!=null?Number(u):Number(p||0)/rate);
     const line=(name,unit,pax)=>`<div class="ag-order-line"><span>${escapeHtml(name)}<small>${money(unit,cur)} × ${pax}</small></span><strong>${money(unit*pax,cur)}</strong></div>`;
-    return getOrderItems(order).map(item=>{const pax=Number(item.pax||1),lead=normalizeItemLead(item,order);return `<article class="ag-order-service"><h3>${escapeHtml(item.serviceName||item.name||'Servicio')}</h3><p>${formatDate(item.travelDate||item.date)} · ${escapeHtml(item.serviceTime||'')} · ${pax} pax</p>${line('Experiencia',cv(item.unitPricePEN,item.serviceCurrency,item.unitPriceUSD),pax)}${(item.entryTickets||[]).map(x=>line(x.name,cv(x.pricePEN,x.currency,x.priceUSD),Number(x.pax||pax))).join('')}<details><summary>Datos de pasajeros y recojo</summary><p>${escapeHtml([lead.firstName,lead.lastName].filter(Boolean).join(' ')||'Datos pendientes')}</p><p>${escapeHtml(item.pickupPoint||'Recojo por coordinar')}</p><ul>${passengersList(normalizeItemPassengers(item))}</ul></details></article>`}).join('')||'<p>No hay detalles disponibles.</p>';
+    return getOrderItems(order).map(item=>{const pax=Number(item.pax||1),lead=normalizeItemLead(item,order);return `<article class="ag-order-service"><h3>${escapeHtml(item.serviceName||item.name||'Servicio')}</h3><p>${formatDate(item.travelDate||item.date)} · ${escapeHtml(item.serviceTime||'')} · ${pax} pax</p>${item.pricing?.lines?item.pricing.lines.map(l=>line(l.name,l.unit,l.qty)).join(''):line('Experiencia',cv(item.unitPricePEN,item.serviceCurrency,item.unitPriceUSD),pax)+(item.entryTickets||[]).map(x=>line(x.name,cv(x.pricePEN,x.currency,x.priceUSD),Number(x.pax||pax))).join('')}<details><summary>Datos de pasajeros y recojo</summary><p>${escapeHtml([lead.firstName,lead.lastName].filter(Boolean).join(' ')||'Datos pendientes')}</p><p>${escapeHtml(item.pickupPoint||'Recojo por coordinar')}</p><ul>${passengersList(normalizeItemPassengers(item))}</ul></details></article>`}).join('')||'<p>No hay detalles disponibles.</p>';
   }
 
   function orderDetailHTML(order) {
@@ -250,8 +250,8 @@
 
         <div class="ag-order-services">${orderItemsRows(order)}</div>
         <div class="order-totals">
-          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.subtotalNeto || order.subtotal || 0, currency)}</strong></div>
-          ${Number(order.comisionPaypalBanco||order.fee||0)>0?`<div><span>Cargo de pago online</span><strong>${money(order.comisionPaypalBanco||order.fee||0,currency)}</strong></div>`:''}
+          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing)?(order.montoComisionado||order.total||0):(order.subtotalNeto||order.subtotal||0),currency)}</strong></div>
+          ${Number(order.comisionPaypalBanco||order.fee||0)>0&&!(paymentMethodFor(order)==='paypal'&&getOrderItems(order).some(i=>i.pricing))?`<div><span>Cargo de pago online</span><strong>${money(order.comisionPaypalBanco||order.fee||0,currency)}</strong></div>`:''}
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.montoComisionado || order.total || 0, currency)}</strong></div>
         </div>
         ${order.observaciones || order.observations ? `<p class="small-print-note"><strong>${t('orders.generalNotes', 'Observaciones generales')}:</strong> ${escapeHtml(order.observaciones || order.observations)}</p>` : ''}
