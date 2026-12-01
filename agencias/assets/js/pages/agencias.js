@@ -175,7 +175,7 @@
 
     hydrateCountrySelects();
     fetch('../assets/data/countries.json').then(r=>r.json()).then(countries=>{const select=$('#leadPhoneCountry');if(!select||!Array.isArray(countries))return;const dn=new Intl.DisplayNames([currentLocale()==='en'?'en':'es'],{type:'region'});select.innerHTML=countries.filter(x=>/^[A-Z]{2}$/.test(x.code)&&x.dialCode).map(x=>{return '<option data-flag="'+x.code.toLowerCase()+'" value="'+escapeHtml(x.dialCode)+'" '+(x.code==='PE'?'selected':'')+'>'+escapeHtml(dn.of(x.code)||x.name)+' '+escapeHtml(x.dialCode)+'</option>';}).join('');}).catch(()=>{});
-    fetch('./assets/data/pickup-hotels.json').then(r=>r.json()).then(data=>{const hotels=data.hotels||[];$('#pickupHotels').innerHTML=hotels.map(x=>'<option value="'+escapeHtml(x.name)+'"></option>').join('');$('#pickupHotel').addEventListener('input',()=>{const hit=hotels.find(x=>x.name.toLowerCase()===$('#pickupHotel').value.toLowerCase());if(hit)$('#pickupAddress').value=hit.address||'';});}).catch(()=>{});
+    // Hotel suggestions and address selection are managed by agency-controls.js.
     configurePaymentMode();setInterval(refreshPaymentWindow,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPaymentWindow();});
     bindEvents();
     await loadCatalog();

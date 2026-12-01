@@ -163,7 +163,7 @@
 /* V12.2 schedule and admission details */ #reserveForm label[hidden]{display:none!important}.ag-tour-detail-row strong ul{font-weight:400;text-align:left;margin:0;padding-left:18px}.ag-rates-table td ul{font-size:13px;line-height:1.55}.ag-rates-table td small{overflow-wrap:anywhere}.ag-rates-table td:first-child ul{margin-top:6px}.mini-table td{overflow-wrap:anywhere}
 
 /* V12.3: payment selector, fixed order dialog header and printed branding */
-#paymentModeField>span{color:#073322!important;font-weight:750!important}#paymentModeField .ag-custom-select>button{background:#d90091!important;border-color:#d90091!important;color:white!important;font-weight:650!important}#paymentModeField .ag-custom-select>button:focus-visible{outline:2px solid #073322;outline-offset:2px}
+#paymentModeField>span{color:#073322!important;font-weight:750!important}#paymentModeField .ag-custom-select>button{background:#fff!important;border:1px solid #d90091!important;color:#073322!important;font-weight:650!important}#paymentModeField .ag-custom-select>button:focus-visible{outline:2px solid #073322;outline-offset:2px}
 #passengersDetails[hidden]{display:none!important}
 .order-modal-backdrop.show .modal--order{display:flex!important;flex-direction:column!important;overflow:hidden!important;max-height:calc(100dvh - 24px)!important;min-height:0!important}
 .order-modal-backdrop.show .modal-header{flex:0 0 auto!important;position:relative!important;z-index:2}
