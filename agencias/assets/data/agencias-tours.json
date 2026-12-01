@@ -1,5 +1,5 @@
 {
-  "version": "12.0",
+  "version": "12.1",
   "description": "Tarifas B2B finales de referencia en PEN; tarifas internacionales calculadas por cotización vigente.",
   "currency": "PEN",
   "services": [
@@ -901,6 +901,42 @@
       "minLeadDays": 4,
       "minPax": 2,
       "peruOnly": true
+    },
+    {
+      "id": "boleto-turistico-general",
+      "slug": "boleto-turistico-general",
+      "name": "Boleto Turístico General Cusco",
+      "shortName": "Boleto Turístico General",
+      "category": "Entradas",
+      "currency": "PEN",
+      "pricePEN": 130,
+      "peruvianPEN": 70,
+      "pricingMode": "general-ticket",
+      "priceUnit": "por persona",
+      "durationLabel": "Según vigencia del boleto",
+      "startLabel": "Entrega a coordinar",
+      "frequency": "Según disponibilidad",
+      "image": "./assets/img/boleto-turistico-general.svg",
+      "description": "Si los mismos turistas visitarán centros arqueológicos del City Tour, Valle Sagrado, Valle Sur o Maras y Moray, evalúa adquirir un solo boleto general en lugar de varios parciales. Selecciona la fecha de la primera visita. No vuelvas a incluir boletos parciales para esas mismas visitas. Verifica con nuestro equipo la vigencia y los atractivos cubiertos antes de pagar.",
+      "includes": [
+        "Boleto turístico general por pasajero según nacionalidad"
+      ],
+      "notIncluded": "No incluye transporte, guiado, Coricancha, Salineras de Maras ni otros ingresos no cubiertos por el boleto.",
+      "schedules": [
+        "A coordinar"
+      ],
+      "name_en": "Cusco General Tourist Ticket",
+      "shortName_en": "General Tourist Ticket",
+      "category_en": "Tickets",
+      "priceUnit_en": "per traveler",
+      "durationLabel_en": "Subject to ticket validity",
+      "startLabel_en": "Delivery to be arranged",
+      "frequency_en": "Subject to availability",
+      "description_en": "For the same travelers visiting archaeological sites on City Tour, Sacred Valley, South Valley or Maras and Moray, consider one general ticket instead of several partial tickets. Choose the date of the first visit. Do not add partial tickets again for the same visits. Confirm validity and covered attractions with our team before payment.",
+      "includes_en": [
+        "General tourist ticket per traveler according to nationality"
+      ],
+      "notIncluded_en": "Transport, guide, Coricancha, Maras Salt Mines and other uncovered entrance fees are not included."
     }
   ]
 }
