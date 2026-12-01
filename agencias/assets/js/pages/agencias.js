@@ -297,8 +297,8 @@
           <table class="mini-table">
             <tr><td>${currentLocale() === 'en' ? 'Frequency' : 'Frecuencia'}</td><td>${escapeHtml(service.frequency || '')}</td></tr>
             <tr><td>${t('agency.duration', 'Duración')}</td><td>${escapeHtml(service.durationLabel || '')}</td></tr>
-            <tr><td>${t('agency.price', 'Precio')}</td><td><span class="price">${service.pricingMode==='general-ticket'?escapeHtml(money(displayQuote(MCTB2BPrice.unit(service.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+money(price)+' extranjero'):money(price)}<small>${escapeHtml(unit)}</small>${altHtml}</span></td></tr>
-            <tr><td>${t('agency.entrances', 'Entradas')}</td><td>${escapeHtml(service.notIncluded || t('agency.confirm', 'Consultar según experiencia.'))}</td></tr>
+            <tr><td>${t('agency.price', 'Precio')}</td><td><span class="price">${service.pricingMode==='general-ticket'?escapeHtml(money(displayQuote(MCTB2BPrice.unit(service.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+money(price)+' extranjero'):money(price)}<small>${escapeHtml(unit)}</small>${service.pricingMode==='private'?'<small>'+money(MCTB2BPrice.unit(service.extraPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total)+' '+(currentLocale()==='en'?'per additional traveler from 7 (max. 15)':'por adicional desde el séptimo (máx. 15)')+'</small>':''}${altHtml}</span></td></tr>
+            <tr><td>${t('agency.entrances', 'Entradas')}</td><td>${escapeHtml((service.includedAdmissions||[]).length?service.includedAdmissions.join(' · '):service.notIncluded || t('agency.confirm', 'Consultar según experiencia.'))}</td></tr>
           </table></details>
         </div>
         <div class="card-actions">
@@ -329,7 +329,7 @@
     $('#entryTicketOptions').innerHTML='';
     $('#selectedServiceId').value = id;
     $('#leadDetails').open = true; $('#pickupDetails').open = false; $('#passengersDetails').open=false; $('#entryTicketsBox').open=false;
-    syncLanguageNotice();
+    const language=$('#leadLanguage');language.innerHTML='<option value="Español">'+(currentLocale()==='en'?'Spanish':'Español')+'</option>'+(service.languageOnly?'':'<option value="Inglés">'+(currentLocale()==='en'?'English':'Inglés')+'</option>');language.value='Español';language.dispatchEvent(new Event('agency:refresh'));syncLanguageNotice();
     const min=dateMin(service);$('#serviceDate').min=min;$('#serviceDate').value=min;
     $('#paxCount').value = Math.max(2,service.minPax||1);$('#paxCount').max=service.maxPax||50;$('#paxCount').min=service.minPax||1;
     renderScheduleOptions(service);
@@ -349,7 +349,8 @@
     const schedules = Array.isArray(service.schedules) && service.schedules.length
       ? service.schedules
       : (service.startLabel ? [service.startLabel] : [t('agency.confirm', 'Por confirmar')]);
-    select.innerHTML = schedules.map((time) => `<option value="${escapeHtml(time)}">${escapeHtml(time)}</option>`).join('');
+    const field=select.closest('label');if(field)field.hidden=!!service.noStartTime;select.required=!service.noStartTime;
+    select.innerHTML = schedules.map((time) => `<option value="${escapeHtml(time)}">${escapeHtml(currentLocale()==='en'&&time==='A coordinar'?'To be arranged':time)}</option>`).join('');
   }
 
   function renderEntryTickets(service) {
@@ -453,7 +454,7 @@
     $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const target=$('#reserveSubtotal');if(fullTravelersRequired()&&$('#reserveForm button[type="submit"]').disabled){target.textContent='—';return;}try{const q=MCTB2BPrice.quote(service,reservePreviewItem(service),isPeruvianAgency(),state.exchangeRate,false,paymentCurrency());target.textContent=money(displayQuote(q.total));}catch(e){target.textContent='—';}}
+  function updateReserveSubtotal(){const service=findService($('#selectedServiceId').value);if(!service)return;const target=$('#reserveSubtotal');const preview=reservePreviewItem(service),ids=preview.entryTickets.map(t=>t.id);const byNationality=service.pricingMode==='general-ticket'||(service.entryTickets||[]).some(t=>t.peruvianPEN!=null&&ids.includes(t.id));if(byNationality&&MCTB2BPrice.nationalities(preview).some(n=>!n)){target.textContent='—';return;}try{const q=MCTB2BPrice.quote(service,preview,isPeruvianAgency(),state.exchangeRate,false,paymentCurrency());target.textContent=money(displayQuote(q.total));}catch(e){target.textContent='—';}}
   $('#reserveForm')?.addEventListener('change',()=>{syncTravelerRequirements();updateReserveSubtotal();});$('#reserveForm')?.addEventListener('input',()=>{syncTravelerRequirements();updateReserveSubtotal();});
   $('#reserveForm')?.addEventListener('click',()=>queueMicrotask(()=>{syncTravelerRequirements();updateReserveSubtotal();}));
   function itemServiceSubtotal(item) {
@@ -484,7 +485,7 @@
  if($('#toolbarTotal'))$('#toolbarTotal').textContent=money(displayQuote(totals.total));
   }
   function removeItem(index) {
-    if($('#generateOrderButton').disabled)return;
+    if(state.submitting||!Number.isInteger(index)||index<0||index>=state.cart.length)return;
     state.pendingCode=null;
     state.cart.splice(index, 1);
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
@@ -492,7 +493,7 @@
   }
 
   function clearCart() {
-    if($('#generateOrderButton').disabled)return;
+    if(state.submitting)return;
     state.pendingCode=null;
     state.cart = [];
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
@@ -663,10 +664,14 @@ ${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-but
 
   let itineraryRequest=0;
   function tourDetailsHTML(service){
-    const lang=currentLocale()==='en', label=(es,en)=>lang?en:es;
-    const row=(name,value)=>`<div class="ag-tour-detail-row"><span>${name}</span><strong>${value}</strong></div>`;
-    return `<p class="experience-desc">${escapeHtml(service.description||'')}</p><div class="ag-tour-details">${row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))}${row(label('Horarios','Start times'),escapeHtml((service.schedules||[]).join(' · ')||service.startLabel||''))}${row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))}${row(label('Tarifa','Rate'),(service.pricingMode==='general-ticket'?escapeHtml(money(displayQuote(MCTB2BPrice.unit(service.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+money(servicePrice(service))+' extranjero'):money(servicePrice(service)))+' '+escapeHtml(service.priceUnit||label('por persona','per person')))}${service.pricingMode==='guide2'?row(label('Inglés · hasta 6','English · up to 6'),money(displayQuote(MCTB2BPrice.unit(service.groupPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))):''}${serviceAltPrice(service)?row(escapeHtml(service.priceAltLabel||label('Tarifa alternativa','Alternative rate')),money(serviceAltPrice(service))):''}</div><h3>${label('Entradas','Entrance tickets')}</h3><p>${escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))}</p>${(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),escapeHtml(ticketLabel(x))+' '+label('por pasajero','per traveler'))).join('')}`;
-  }
+ const en=currentLocale()==='en',label=(es,enText)=>en?enText:es;
+ const row=(name,value)=>'<div class="ag-tour-detail-row"><span>'+name+'</span><strong>'+value+'</strong></div>',amount=p=>money(MCTB2BPrice.unit(p,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total),ul=list=>'<ul class="include-list">'+list.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
+ let rate=service.pricingMode==='general-ticket'?amount(service.peruvianPEN)+' '+label('Peruano','Peruvian')+' / '+amount(service.pricePEN)+' '+label('Extranjero','Foreign traveler'):money(servicePrice(service))+' '+escapeHtml(service.priceUnit||label('por persona','per traveler'));
+ if(service.pricingMode==='private')rate=amount(service.groupPEN)+' '+label('por grupo de 1 a 6','per group of 1–6')+'<br>'+label('Desde el séptimo: ','From traveler seven: ')+amount(service.extraPEN)+' '+label('por pasajero adicional (máximo 15)','per additional traveler (maximum 15)');
+ const schedule=service.rateSchedule?.length?ul(service.rateSchedule):escapeHtml(service.startLabel||service.schedules?.join(' · ')||'');
+ return '<p class="experience-desc">'+escapeHtml(service.description||'')+'</p><div class="ag-tour-details">'+row(label('Frecuencia','Frequency'),escapeHtml(service.frequency||label('Por confirmar','To be confirmed')))+row(label('Horarios','Start times'),schedule)+row(label('Duración','Duration'),escapeHtml(service.durationLabel||''))+row(label('Tarifa','Rate'),rate)+'</div>'+(service.includedAdmissions?.length?'<h3>'+label(service.pricingMode==='general-ticket'?'Atractivos incluidos':'Ingresos y servicios incluidos',service.pricingMode==='general-ticket'?'Included attractions':'Included admissions and services')+'</h3>'+ul(service.includedAdmissions):'')+'<h3>'+label(service.pricingMode==='general-ticket'?'Observaciones':'Observaciones y entradas',service.pricingMode==='general-ticket'?'Notes':'Notes and tickets')+'</h3><p>'+escapeHtml(service.notIncluded||label('Consultar según experiencia.','Check experience details.'))+'</p>'+(service.entryTickets||[]).map(x=>row(escapeHtml(x.name),escapeHtml(ticketLabel(x))+' '+label('por pasajero','per traveler'))).join('');
+ }
+
   async function openItinerary(id) {
     const service = findService(id);
     if (!service) return;
@@ -688,15 +693,15 @@ ${paymentMethodFor(order)!=='transfer'? `<button type="button" class="agency-but
     $('#itineraryModal').classList.add('show');
     $('#itineraryModal .modal').scrollTop=0;
     tabs[0].focus({preventScroll:true});
-    const rawItem=await findItineraryItem(service);
+    const rawItem=service.agencyItinerary?null:await findItineraryItem(service);
     if(request!==itineraryRequest||!$('#itineraryModal').classList.contains('show'))return;
     const item=rawItem&&I18N?.localizeService?I18N.localizeService(rawItem):rawItem;
     const includes=(item?.includes&&lang&&!rawItem?.includes_en)?(service.includes||item.includes):(item?.includes||service.includes||[]);
-    const itinerary=item?.itinerary||item?.timeline||service.itinerary||[];
+    const itinerary=item?.itinerary||item?.timeline||service.itinerary||[];const agencySchedule=service.rateSchedule||[];
     const description=(item?.description&&lang&&!rawItem?.description_en)?(service.description||item.description):(item?.description||item?.shortDescription||service.description||'');
     const excludes=item?.excludes||item?.notIncluded||service.notIncluded||'';
     const excludeList=Array.isArray(excludes)?excludes:excludes?[excludes]:[];
-    $('#agPaneItinerary').innerHTML=`<p class="experience-desc">${escapeHtml(description)}</p>${Array.isArray(itinerary)&&itinerary.length?`<h3>${label('Itinerario','Itinerary')}</h3><div class="itinerary-list">${itinerary.map(itineraryStep).join('')}</div>`:''}${Array.isArray(includes)&&includes.length?`<h3>${label('Incluye','Includes')}</h3><ul class="include-list">${includes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>`:''}${excludeList.length?`<h3>${label('No incluye','Not included')}</h3><ul class="include-list">${excludeList.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>`:''}`;
+    $('#agPaneItinerary').innerHTML=`<p class="experience-desc">${escapeHtml(description)}</p>${agencySchedule.length?'<h3>'+label('Horarios previstos','Planned schedule')+'</h3><ul class="include-list">'+agencySchedule.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':''}${Array.isArray(itinerary)&&itinerary.length?`<h3>${label('Itinerario','Itinerary')}</h3><div class="itinerary-list">${itinerary.map(itineraryStep).join('')}</div>`:''}${Array.isArray(includes)&&includes.length?`<h3>${label('Incluye','Includes')}</h3><ul class="include-list">${includes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>`:''}${excludeList.length?`<h3>${label('No incluye','Not included')}</h3><ul class="include-list">${excludeList.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>`:''}`;
   }
 
   function itineraryStep(step, index) {

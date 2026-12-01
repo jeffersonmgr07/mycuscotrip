@@ -700,7 +700,7 @@
         "../assets/data/tours-machu-picchu.json",
         "../assets/data/agencias-tours.json"
       ],
-      "description": "Guiado privado en español o inglés para Circuito 1, 2 o 3 según el ticket. S/195 por grupo de 1 a 6 pasajeros; S/35 por cada pasajero adicional desde el séptimo. Máximo 15 pasajeros.",
+      "description": "Guiado privado en español o inglés para Circuito 1, 2 o 3 según el ticket. Tarifa grupal hasta 6 pasajeros y adicional desde el séptimo. Máximo 15 pasajeros.",
       "includes": [
         "Guía privado en español o inglés",
         "Circuito 1, 2 o 3 según ticket",
@@ -717,7 +717,7 @@
       "durationLabel_en": "Approx. 2 h 30 min",
       "startLabel_en": "Time to be arranged · Spanish or English",
       "frequency_en": "Monday to Sunday",
-      "description_en": "Private guide in Spanish or English for Circuit 1, 2 or 3 according to the ticket. PEN 195 per group of 1–6, PEN 35 for each additional traveler from the seventh. Maximum 15 travelers.",
+      "description_en": "Private guide in Spanish or English for Circuit 1, 2 or 3 according to the ticket. Group rate up to 6 travelers and additional charge from the seventh. Maximum 15 travelers.",
       "includes_en": [
         "Private Spanish or English guide",
         "Circuit 1, 2 or 3 according to ticket",

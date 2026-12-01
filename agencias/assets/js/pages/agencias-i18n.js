@@ -433,6 +433,7 @@
     ['name','shortName','category','priceUnit','durationLabel','startLabel','frequency','description','shortDescription','notIncluded','priceAltLabel','title'].forEach((key) => {
       if (copy[`${key}_en`] !== undefined) copy[key] = copy[`${key}_en`];
     });
+    if (Array.isArray(copy.rateSchedule_en)) copy.rateSchedule=copy.rateSchedule_en;if(Array.isArray(copy.includedAdmissions_en))copy.includedAdmissions=copy.includedAdmissions_en;
     if (Array.isArray(copy.includes_en)) copy.includes = copy.includes_en;
     if (Array.isArray(copy.excludes_en)) copy.excludes = copy.excludes_en;
     if (Array.isArray(copy.itinerary_en)) copy.itinerary = copy.itinerary_en;
