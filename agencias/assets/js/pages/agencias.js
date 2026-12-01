@@ -377,6 +377,15 @@
     }));
   }
 
+
+  function attachPassengerBook(){
+    const book=window.MCTPassengerBook;if(!book)return;
+    const lead=$('#leadDetails'),map={firstName:'leadFirstName',lastName:'leadLastName',docType:'leadDocType',docNumber:'leadDocNumber',nationality:'leadNationality',language:'leadLanguage',phoneCountry:'leadPhoneCountry',phone:'leadPhone'};
+    const wire=(root,lookup)=>{const read=()=>Object.fromEntries(book.fields.map(([k])=>[k,lookup(k)?.value||'']));book.picker(root,read,p=>{book.fields.forEach(([k])=>{const el=lookup(k);if(el&&p[k]&&(!el.options||Array.from(el.options).some(o=>o.value===p[k]))){el.value=p[k];el.dispatchEvent(new Event('agency:refresh'));}});syncTravelerRequirements();});};
+    if(lead)wire(lead,k=>document.getElementById(map[k]));
+    $$('[data-passenger-extra]').forEach(c=>wire(c,k=>$('[data-pax="'+k+'"]',c)));
+  }
+
   function renderAdditionalPassengers() {
     const pax = Math.max(1, Number($('#paxCount').value || 1));
     const box = $('#additionalPassengers');
@@ -395,10 +404,10 @@
         </div>
       `);
     }
-    Array.from(box.querySelectorAll("[data-passenger-extra]")).forEach((c,i)=>c.querySelectorAll("[data-pax]").forEach(x=>{if(prior[i]?.[x.dataset.pax] != null)x.value=prior[i][x.dataset.pax]}));syncTravelerRequirements();
+    Array.from(box.querySelectorAll("[data-passenger-extra]")).forEach((c,i)=>c.querySelectorAll("[data-pax]").forEach(x=>{if(prior[i]?.[x.dataset.pax] != null)x.value=prior[i][x.dataset.pax]}));syncTravelerRequirements();attachPassengerBook();
   }
 
-  function addToCart(event) {
+  async function addToCart(event) {
     event.preventDefault();
     const form = $('#reserveForm');
     syncTravelerRequirements();if(form.querySelector('button[type="submit"]').disabled)return;if (!form.reportValidity()) return;
@@ -446,6 +455,7 @@
       passengers
     };
     try{if(item.travelDate<dateMin(service))throw Error('Selecciona una fecha disponible.');MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,true,paymentCurrency());}catch(err){alert(err.message);return;}
+    const selected=[$('#leadDetails'),...$$('[data-passenger-extra]')].filter(c=>c?.querySelector('[data-save-passenger]:checked'));if(selected.length){try{for(const c of selected)await window.MCTPassengerBook.save(c._bookRead());}catch(e){alert('No se pudo guardar el pasajero: '+e.message);return;}}
     state.pendingCode=null;
     state.cart.push(item);
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
