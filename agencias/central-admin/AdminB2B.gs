@@ -18,8 +18,8 @@ function b2bNum_(v){return Number.isFinite(Number(v))?Number(v):0;}
 function b2bRange_(period,from,to,today){
  if(period==='custom'){if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)throw Error('Rango inválido');return [from,to];}
  if(period==='day')return [today,today];
- if(period==='month')return [today.slice(0,7)+'-01',today];
- const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return [d.toISOString().slice(0,10),today];
+ if(period==='month'){const d=new Date(today+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+1,0);return [today.slice(0,7)+'-01',d.toISOString().slice(0,10)];}
+ const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));const start=d.toISOString().slice(0,10);d.setUTCDate(d.getUTCDate()+6);return [start,d.toISOString().slice(0,10)];
 }
 function b2bCompute_(agencies,orders,period,from,to,today){
  const range=b2bRange_(period,from,to,today),within=d=>!!d&&d>=range[0]&&d<=range[1],paid=o=>o.status==='pagado';

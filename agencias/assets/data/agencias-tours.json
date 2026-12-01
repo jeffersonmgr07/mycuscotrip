@@ -569,7 +569,8 @@
           "pricePEN": 25,
           "note": "Referencia extranjero; peruano S/ 20.",
           "name_en": "Humantay Lake entrance",
-          "note_en": "Foreigner reference rate; Peruvian S/ 20."
+          "note_en": "Foreigner reference rate; Peruvian S/ 20.",
+          "peruvianPEN": 20
         }
       ],
       "name_en": "Humantay Lake",

@@ -319,6 +319,7 @@
   function openReserve(id) {
     const service = findService(id);
     if (!service||!canSeeService(service)) return;
+    if(!state.paymentConfig){alert('Las tarifas se están actualizando. Recarga la página después de actualizar el backend.');return;}
     $('#reserveTitle').textContent = `${t('agency.book', 'Reservar')} · ${service.name}`;
     closeModals();
     $('#reserveForm').reset();
@@ -410,7 +411,7 @@
     }));
 
     const leadFields=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadLanguage','leadPhone'];
-    if(!leadFields.every(id=>document.getElementById(id).value.trim())||$('#leadPhone').value.replace(/\D/g,'').length<6){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, WhatsApp e idioma.');return;}
+    if(!leadFields.every(id=>document.getElementById(id).value.trim())||($('#leadPhoneCountry').value+$('#leadPhone').value).replace(/\D/g,'').length<7){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, WhatsApp e idioma.');return;}
     if(passengers.some(p=>(p.firstName||p.lastName||p.docNumber)&&(!p.firstName||!p.lastName||!p.docType||!p.docNumber||!p.nationality))){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
     const item = {
       id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
