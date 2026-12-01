@@ -1,5 +1,5 @@
 {
-  "version": "12.1",
+  "version": "12.2",
   "description": "Tarifas B2B finales de referencia en PEN; tarifas internacionales calculadas por cotización vigente.",
   "currency": "PEN",
   "services": [
@@ -13,7 +13,7 @@
       "pricePEN": 20,
       "durationLabel": "2 h 30 min",
       "startLabel": "09:00 a 16:00",
-      "frequency": "Salidas diarias cada hora",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/bienvenida-ancestral-cusco/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -43,7 +43,7 @@
       "category_en": "Cusco",
       "durationLabel_en": "2 h 30 min",
       "startLabel_en": "09:00 to 16:00",
-      "frequency_en": "Daily departures every hour",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Panoramic route through Cusco’s main highlights, including a special stop in the upper part of the city for an ancestral welcome ceremony and good wishes for your stay.",
       "includes_en": [
         "Shared tourist transport",
@@ -64,7 +64,7 @@
       "pricePEN": 20,
       "durationLabel": "Medio día",
       "startLabel": "09:00, 10:00, 13:00 y 14:00",
-      "frequency": "Salidas diarias",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/city-tour/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -107,7 +107,7 @@
       "category_en": "Cusco",
       "durationLabel_en": "Half day",
       "startLabel_en": "09:00, 10:00, 13:00 and 14:00",
-      "frequency_en": "Daily departures",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Guided visit to the Coricancha temple and the most important archaeological sites around Cusco: Saqsaywaman, Qenqo, Puca Pucara and Tambomachay.",
       "includes_en": [
         "Shared tourist transport",
@@ -126,7 +126,7 @@
       "pricePEN": 40,
       "durationLabel": "08:00 a 20:00",
       "startLabel": "08:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/valle-sagrado/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -139,17 +139,17 @@
         "Visitas según ruta",
         "Retorno a Cusco en full day"
       ],
-      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
+      "notIncluded": "No incluye boleto turístico parcial Circuito III: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "08:00"
       ],
       "entryTickets": [
         {
           "id": "boleto-turistico-parcial-c2",
-          "name": "Boleto turístico parcial circuito 2",
+          "name": "Boleto turístico parcial · Circuito III",
           "pricePEN": 70,
           "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
-          "name_en": "Partial tourist ticket circuit 2",
+          "name_en": "Partial tourist ticket · Circuit III",
           "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
           "peruvianPEN": 40
         },
@@ -166,14 +166,14 @@
       "category_en": "Sacred Valley",
       "durationLabel_en": "08:00 to 20:00",
       "startLabel_en": "08:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Classic Sacred Valley route visiting Pisac, the artisan market, the archaeological site, Urubamba, Ollantaytambo and Chinchero in full-day mode.",
       "includes_en": [
         "Shared tourist transport",
         "Professional guide",
         "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
+      "notIncluded_en": "Partial tourist ticket Circuit III not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "valle-sagrado-conexion-machu-picchu",
@@ -185,7 +185,7 @@
       "pricePEN": 40,
       "durationLabel": "08:00 a 15:30",
       "startLabel": "08:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/valle-sagrado/cover2.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -197,17 +197,17 @@
         "Guía profesional",
         "Finalización en Ollantaytambo"
       ],
-      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
+      "notIncluded": "No incluye boleto turístico parcial Circuito III: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "08:00"
       ],
       "entryTickets": [
         {
           "id": "boleto-turistico-parcial-c2",
-          "name": "Boleto turístico parcial circuito 2",
+          "name": "Boleto turístico parcial · Circuito III",
           "pricePEN": 70,
           "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
-          "name_en": "Partial tourist ticket circuit 2",
+          "name_en": "Partial tourist ticket · Circuit III",
           "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
           "peruvianPEN": 40
         },
@@ -224,14 +224,14 @@
       "category_en": "Sacred Valley",
       "durationLabel_en": "08:00 to 15:30",
       "startLabel_en": "08:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Visit Pisac, the artisan market, the archaeological site, Urubamba and Ollantaytambo. Ideal for connecting with the train to Machu Picchu from Ollantaytambo.",
       "includes_en": [
         "Shared tourist transport",
         "Professional guide",
         "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
+      "notIncluded_en": "Partial tourist ticket Circuit III not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "valle-sagrado-vip-full-day",
@@ -243,7 +243,7 @@
       "pricePEN": 40,
       "durationLabel": "07:00 a 20:00",
       "startLabel": "07:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/valle-sagrado/cover3.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -263,10 +263,10 @@
       "entryTickets": [
         {
           "id": "boleto-turistico-parcial-c2",
-          "name": "Boleto turístico parcial circuito 2",
+          "name": "Boleto turístico parcial · Circuito III",
           "pricePEN": 70,
           "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
-          "name_en": "Partial tourist ticket circuit 2",
+          "name_en": "Partial tourist ticket · Circuit III",
           "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
           "peruvianPEN": 40
         },
@@ -292,7 +292,7 @@
       "category_en": "Sacred Valley",
       "durationLabel_en": "07:00 to 20:00",
       "startLabel_en": "07:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Extended route through Chinchero, Maras, Moray, Urubamba, Ollantaytambo, Pisac archaeological site and artisan market.",
       "includes_en": [
         "Shared tourist transport",
@@ -311,7 +311,7 @@
       "pricePEN": 40,
       "durationLabel": "07:00 a 15:30",
       "startLabel": "07:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/valle-sagrado/cover4.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -330,10 +330,10 @@
       "entryTickets": [
         {
           "id": "boleto-turistico-parcial-c2",
-          "name": "Boleto turístico parcial circuito 2",
+          "name": "Boleto turístico parcial · Circuito III",
           "pricePEN": 70,
           "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
-          "name_en": "Partial tourist ticket circuit 2",
+          "name_en": "Partial tourist ticket · Circuit III",
           "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
           "peruvianPEN": 40
         },
@@ -359,7 +359,7 @@
       "category_en": "Sacred Valley",
       "durationLabel_en": "07:00 to 15:30",
       "startLabel_en": "07:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Starts in Chinchero, continues through Maras, Moray and Urubamba, ending in Ollantaytambo to connect with the train to Machu Picchu.",
       "includes_en": [
         "Shared tourist transport",
@@ -378,7 +378,7 @@
       "pricePEN": 40,
       "durationLabel": "08:30 a 15:00",
       "startLabel": "08:30",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/maras-moray/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -419,7 +419,7 @@
       "category_en": "Cusco",
       "durationLabel_en": "08:30 to 15:00",
       "startLabel_en": "08:30",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Half-day excursion to Moray and the Maras salt mines, two emblematic landscapes of the Sacred Valley.",
       "includes_en": [
         "Shared tourist transport",
@@ -438,7 +438,7 @@
       "pricePEN": 40,
       "durationLabel": "09:00 a 15:00",
       "startLabel": "09:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/valle-sur/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -476,7 +476,7 @@
       "category_en": "Cusco",
       "durationLabel_en": "09:00 to 15:00",
       "startLabel_en": "09:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Visit Tipón, Piquillacta and the main attractions of Cusco’s South Valley on a comfortable half-day route.",
       "includes_en": [
         "Shared tourist transport",
@@ -495,7 +495,7 @@
       "pricePEN": 60,
       "durationLabel": "04:30 a 17:00",
       "startLabel": "04:30",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/montana-colores/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -527,7 +527,7 @@
       "category_en": "Adventure",
       "durationLabel_en": "04:30 to 17:00",
       "startLabel_en": "04:30",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Adventure tour to Vinicunca, one of Cusco’s most famous natural routes, with a high-altitude hike and Andean landscapes.",
       "includes_en": [
         "Tourist transport",
@@ -546,7 +546,7 @@
       "pricePEN": 65,
       "durationLabel": "04:30 a 17:00",
       "startLabel": "04:30",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/laguna-humantay/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -578,7 +578,7 @@
       "category_en": "Adventure",
       "durationLabel_en": "04:30 to 17:00",
       "startLabel_en": "04:30",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Hike to Humantay Lake, surrounded by mountains and high-Andean landscapes, ideal for travelers looking for nature and adventure.",
       "includes_en": [
         "Tourist transport",
@@ -597,7 +597,7 @@
       "pricePEN": 125,
       "durationLabel": "04:00 a 18:00",
       "startLabel": "04:00",
-      "frequency": "Salida diaria",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/siete-lagunas-ausangate/cover.jpg",
       "jsonSources": [
         "../assets/data/agencias-tours.json",
@@ -609,7 +609,7 @@
         "Guía profesional",
         "Desayuno y almuerzo básico según operación"
       ],
-      "notIncluded": "Ticket de ingreso por confirmar.",
+      "notIncluded": "No incluye ingreso a Siete Lagunas (opcional), ni servicios no mencionados.",
       "schedules": [
         "04:00"
       ],
@@ -618,109 +618,118 @@
       "category_en": "Adventure",
       "durationLabel_en": "04:00 to 18:00",
       "startLabel_en": "04:00",
-      "frequency_en": "Daily departure",
+      "frequency_en": "Monday to Sunday",
       "description_en": "Trekking route through the Ausangate area and its high-Andean lakes. Recommended for travelers with good physical condition.",
       "includes_en": [
         "Tourist transport",
         "Professional guide",
         "Operational assistance"
       ],
-      "notIncluded_en": "Entrance ticket to be confirmed."
+      "notIncluded_en": "Seven Lakes entrance (optional) and unlisted services are not included.",
+      "entryTickets": [
+        {
+          "id": "ingreso-siete-lagunas",
+          "name": "Ingreso a Siete Lagunas de Ausangate",
+          "name_en": "Seven Lakes of Ausangate entrance",
+          "pricePEN": 25,
+          "peruvianPEN": 20
+        }
+      ]
     },
     {
       "id": "guiado-machu-picchu-circuito-2",
       "slug": "guiado-machu-picchu-circuito-2",
-      "name": "Guiado Machu Picchu Circuito 2",
-      "shortName": "Guiado Circuito 2",
+      "name": "Guiado en grupo Machu Picchu Circuito 2",
+      "shortName": "Guiado en grupo Circuito 2",
       "category": "Machu Picchu",
       "currency": "PEN",
       "pricePEN": 35,
       "durationLabel": "2 h 30 min aprox.",
-      "startLabel": "09:00, 10:00 y 11:00",
-      "frequency": "Horarios diarios sujetos a disponibilidad",
+      "startLabel": "Solo español · 09:10 y 11:00",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/machu-picchu-full-day-clasico/2.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json",
         "../assets/data/agencias-tours.json"
       ],
-      "description": "Servicio guiado en grupo para recorrer Machu Picchu por el Circuito 2, una de las rutas más completas para conocer la ciudadela.",
+      "description": "Guiado compartido en español por el Circuito 2 de Machu Picchu. Salidas a las 09:10 y 11:00, según disponibilidad y horario del ticket.",
       "includes": [
-        "Guía profesional en Machu Picchu",
+        "Guía profesional en español",
         "Recorrido por Circuito 2",
         "Asistencia en punto de encuentro"
       ],
-      "notIncluded": "No incluye entrada a Machu Picchu, tren ni bus Consettur. Inglés: tarifa grupal hasta 6 y adicional por pasajero desde el séptimo.",
+      "notIncluded": "No incluye entrada a Machu Picchu, tren ni bus Consettur.",
       "schedules": [
-        "09:00",
-        "10:00",
+        "09:10",
         "11:00"
       ],
-      "name_en": "Machu Picchu Guided Tour Circuit 2",
-      "shortName_en": "Circuit 2 Guide",
+      "name_en": "Machu Picchu Circuit 2 group guided tour",
+      "shortName_en": "Circuit 2 group guide",
       "category_en": "Machu Picchu",
       "durationLabel_en": "Approx. 2 h 30 min",
-      "startLabel_en": "09:00, 10:00 and 11:00",
-      "frequency_en": "Daily times subject to availability",
-      "description_en": "Shared guided service to visit Machu Picchu through Circuit 2, one of the most complete routes to explore the citadel.",
+      "startLabel_en": "Spanish only · 09:10 and 11:00",
+      "frequency_en": "Monday to Sunday",
+      "description_en": "Shared Spanish-language guide for Machu Picchu Circuit 2, at 09:10 and 11:00, subject to availability and ticket time.",
       "includes_en": [
-        "Group guiding service",
-        "Professional Machu Picchu guide",
-        "Operational coordination"
+        "Professional Spanish-speaking guide",
+        "Circuit 2 visit",
+        "Meeting point assistance"
       ],
-      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included. English: group rate up to 6 plus an additional fee per traveler from the seventh.",
-      "pricingMode": "guide2",
-      "groupPEN": 195,
-      "groupCapacity": 6,
-      "extraPEN": 35,
-      "priceUnit": "por persona en español",
-      "priceUnit_en": "per person in Spanish"
+      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus are not included.",
+      "pricingMode": "guide-group-es",
+      "priceUnit": "por persona",
+      "priceUnit_en": "per traveler",
+      "languageOnly": "Español",
+      "agencyItinerary": true
     },
     {
       "id": "guiado-machu-picchu-privado",
       "slug": "guiado-machu-picchu-privado",
-      "name": "Guiado privado Machu Picchu Circuitos 1 o 3",
-      "shortName": "Guiado privado MP",
+      "name": "Guiado privado Machu Picchu Circuito 1, 2 o 3",
+      "shortName": "Guiado privado Circuito 1, 2 o 3",
       "category": "Machu Picchu",
       "currency": "PEN",
       "pricePEN": 195,
-      "priceUnit": "por grupo",
+      "priceUnit": "por grupo de 1 a 6",
       "groupMax": 10,
       "durationLabel": "2 h 30 min aprox.",
-      "startLabel": "A coordinar",
-      "frequency": "Solo privado",
+      "startLabel": "Horario a coordinar · Español o inglés",
+      "frequency": "Lunes a domingo",
       "image": "../assets/img/tours/machu-picchu-full-day-express/1.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json",
         "../assets/data/agencias-tours.json"
       ],
-      "description": "Servicio guiado privado para Circuito 1 o Circuito 3. Ideal para grupos pequeños que desean mayor flexibilidad dentro del horario confirmado. Guiado privado en español o inglés. Tarifa única por grupo de hasta 10 pasajeros.",
+      "description": "Guiado privado en español o inglés para Circuito 1, 2 o 3 según el ticket. S/195 por grupo de 1 a 6 pasajeros; S/35 por cada pasajero adicional desde el séptimo. Máximo 15 pasajeros.",
       "includes": [
-        "Guía privado en Machu Picchu",
-        "Circuito 1 o 3 según ticket",
-        "Grupo de 1 a 10 personas"
+        "Guía privado en español o inglés",
+        "Circuito 1, 2 o 3 según ticket",
+        "Grupo de hasta 15 personas"
       ],
       "notIncluded": "No incluye entrada a Machu Picchu, tren ni bus Consettur.",
       "schedules": [
         "A coordinar"
       ],
-      "name_en": "Private Machu Picchu Guide Circuits 1 or 3",
-      "shortName_en": "Private MP guide",
+      "name_en": "Machu Picchu private guide Circuit 1, 2 or 3",
+      "shortName_en": "Private guide Circuit 1, 2 or 3",
       "category_en": "Machu Picchu",
-      "priceUnit_en": "per group",
+      "priceUnit_en": "per group of 1–6",
       "durationLabel_en": "Approx. 2 h 30 min",
-      "startLabel_en": "To be coordinated",
-      "frequency_en": "Private service only",
-      "description_en": "Private guided service for Circuit 1 or Circuit 3. Ideal for small groups looking for greater flexibility within the confirmed schedule. Private Spanish or English guide. Flat group rate for up to 10 travelers.",
+      "startLabel_en": "Time to be arranged · Spanish or English",
+      "frequency_en": "Monday to Sunday",
+      "description_en": "Private guide in Spanish or English for Circuit 1, 2 or 3 according to the ticket. PEN 195 per group of 1–6, PEN 35 for each additional traveler from the seventh. Maximum 15 travelers.",
       "includes_en": [
-        "Private guiding service",
-        "Professional Machu Picchu guide",
-        "Operational coordination"
+        "Private Spanish or English guide",
+        "Circuit 1, 2 or 3 according to ticket",
+        "Group of up to 15 travelers"
       ],
       "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included.",
       "pricingMode": "private",
       "groupPEN": 195,
       "groupCapacity": 6,
-      "maxPax": 10
+      "maxPax": 15,
+      "extraPEN": 35,
+      "agencyItinerary": true
     },
     {
       "id": "machu-picchu-full-day-extranjero",
@@ -731,40 +740,63 @@
       "currency": "PEN",
       "pricePEN": 795.8,
       "durationLabel": "Full Day",
-      "startLabel": "Según tren confirmado",
-      "frequency": "Salida diaria sujeta a tickets",
+      "startLabel": "04:00 desde Cusco · tren 06:40",
+      "frequency": "Lunes a domingo · sujeto a disponibilidad",
       "image": "../assets/img/tours/machu-picchu-full-day/cover.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json"
       ],
-      "description": "Experiencia de un día a Machu Picchu para pasajeros extranjeros, incluyendo traslados, tren Inca Rail, bus Consettur, ingreso oficial y guía.",
+      "description": "Experiencia de un día. Incluye tren Inca Rail, traslados, ingreso, bus Consettur y guiado. ",
       "includes": [
-        "Traslado ida y retorno a la estación",
-        "Ticket de tren Inca Rail ida y vuelta",
-        "Bus Consettur subida y bajada",
-        "Ingreso a Machu Picchu",
-        "Guía profesional en Machu Picchu"
+        "Traslados en bus según opción elegida",
+        "Tren Inca Rail ida y retorno",
+        "Ticket de ingreso a Machu Picchu (circuito 1, 2 o 3 según disponibilidad)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu"
       ],
-      "notIncluded": "No incluye alimentación ni servicios no mencionados. Circuito 1, 2 o 3 según disponibilidad. Tren Inca Rail previsto 06:40 de ida y 20:20 de retorno el mismo día. Variaciones de tren pueden requerir un suplemento previamente acordado.",
+      "notIncluded": "No incluye alimentación. Circuito y trenes sujetos a disponibilidad. Cambios de tren pueden requerir suplemento previamente acordado.",
       "schedules": [
-        "Según tren confirmado"
+        "04:00 Cusco / 06:40 tren"
       ],
       "name_en": "Machu Picchu Full Day for Foreign Travelers",
       "shortName_en": "Machu Picchu Full Day",
       "category_en": "Machu Picchu",
       "durationLabel_en": "Full Day",
-      "startLabel_en": "According to confirmed train",
-      "frequency_en": "Daily departure subject to ticket availability",
-      "description_en": "One-day Machu Picchu experience for foreign passengers, including transfers, Inca Rail train, Consettur bus, official entrance and guide.",
+      "startLabel_en": "04:00 from Cusco · train 06:40",
+      "frequency_en": "Monday to Sunday · subject to availability",
+      "description_en": "One-day experience. Includes Inca Rail train, transfers, admission, Consettur bus and guide. ",
       "includes_en": [
-        "Transfers to/from the train station",
+        "Bus transfers according to selected option",
         "Round-trip Inca Rail train",
-        "Consettur bus up and down",
-        "Machu Picchu entrance ticket",
-        "Guided tour in Machu Picchu"
+        "Machu Picchu entrance ticket (Circuit 1, 2 or 3 subject to availability)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu"
       ],
-      "notIncluded_en": "Meals and services not mentioned are not included. Circuit 1, 2 or 3 subject to availability. Planned Inca Rail outbound 06:40 and return 20:20 the same day. Train changes may require a separately agreed supplement.",
-      "minLeadDays": 4
+      "notIncluded_en": "Meals not included. Circuit and trains subject to availability. Train changes may require a previously agreed supplement.",
+      "minLeadDays": 4,
+      "agencyItinerary": true,
+      "includedAdmissions": [
+        "Ticket de ingreso a Machu Picchu (circuito 1, 2 o 3 según disponibilidad)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu"
+      ],
+      "includedAdmissions_en": [
+        "Machu Picchu entrance ticket (Circuit 1, 2 or 3 subject to availability)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu"
+      ],
+      "rateSchedule": [
+        "04:00 · Bus Cusco → Ollantaytambo",
+        "06:40 · Tren Inca Rail Ollantaytambo → Machu Picchu",
+        "20:20 · Tren Machu Picchu → Ollantaytambo",
+        "22:00 · Bus Ollantaytambo → Cusco"
+      ],
+      "rateSchedule_en": [
+        "04:00 · Bus Cusco → Ollantaytambo",
+        "06:40 · Inca Rail train Ollantaytambo → Machu Picchu",
+        "20:20 · Train Machu Picchu → Ollantaytambo",
+        "22:00 · Bus Ollantaytambo → Cusco"
+      ]
     },
     {
       "id": "machu-picchu-overnight-extranjero",
@@ -775,43 +807,75 @@
       "currency": "PEN",
       "pricePEN": 899,
       "durationLabel": "2 días / 1 noche",
-      "startLabel": "Según tren confirmado",
-      "frequency": "Salida diaria sujeta a tickets",
+      "startLabel": "04:00 desde Cusco o 16:36 desde Ollantaytambo",
+      "frequency": "Lunes a domingo · sujeto a disponibilidad",
       "image": "../assets/img/tours/machu-picchu-overnight-clasico/cover.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json"
       ],
-      "description": "Programa de 2 días y 1 noche con tren, bus, ingreso, hotel 3 estrellas, desayuno del hotel y guía en Machu Picchu.",
+      "description": "Programa de 2 días y 1 noche. Incluye tren Inca Rail, traslados, ingreso, bus Consettur y guiado. Elige la salida de Cusco o la conexión desde Ollantaytambo.",
       "includes": [
-        "Ticket de tren Inca Rail ida y vuelta",
-        "Bus Consettur subida y bajada",
-        "Ingreso a Machu Picchu",
+        "Traslados en bus según opción elegida",
+        "Tren Inca Rail ida y retorno",
+        "Ticket de ingreso a Machu Picchu (circuito 1, 2 o 3 según disponibilidad)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu",
         "Hotel 3 estrellas en habitación doble",
-        "Desayuno del hotel",
-        "Guía profesional en Machu Picchu"
+        "Desayuno del hotel"
       ],
-      "notIncluded": "Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento. Circuito 1, 2 o 3 según disponibilidad. Tren Inca Rail previsto 06:40 de ida y 20:20 de retorno al día siguiente. Variaciones de tren pueden requerir un suplemento previamente acordado.",
+      "notIncluded": "Tarifa en habitación doble, mínimo 2 pasajeros. Circuito y trenes sujetos a disponibilidad. Cambios de tren pueden requerir suplemento previamente acordado.",
       "schedules": [
-        "Según tren confirmado"
+        "04:00 Cusco / 06:40 tren",
+        "16:36 tren desde Ollantaytambo"
       ],
       "name_en": "Machu Picchu Overnight for Foreign Travelers",
       "shortName_en": "Machu Picchu Overnight",
       "category_en": "Machu Picchu",
       "durationLabel_en": "2 days / 1 night",
-      "startLabel_en": "According to confirmed train",
-      "frequency_en": "Daily departure subject to ticket availability",
-      "description_en": "2-day, 1-night program with train, bus, entrance ticket, 3-star hotel, hotel breakfast and guide in Machu Picchu.",
+      "startLabel_en": "04:00 from Cusco or 16:36 from Ollantaytambo",
+      "frequency_en": "Monday to Sunday · subject to availability",
+      "description_en": "2-day, 1-night program. Includes Inca Rail train, transfers, admission, Consettur bus and guide. Choose the Cusco departure or the Ollantaytambo connection.",
       "includes_en": [
-        "Round-trip train tickets",
-        "Consettur bus up and down",
-        "Machu Picchu entrance ticket",
-        "3-star hotel",
-        "Hotel breakfast",
-        "Guided tour in Machu Picchu"
+        "Bus transfers according to selected option",
+        "Round-trip Inca Rail train",
+        "Machu Picchu entrance ticket (Circuit 1, 2 or 3 subject to availability)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu",
+        "3-star hotel in double room",
+        "Hotel breakfast"
       ],
-      "notIncluded_en": "Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement. Circuit 1, 2 or 3 subject to availability. Planned Inca Rail outbound 06:40 and return 20:20 the next day. Train changes may require a separately agreed supplement.",
+      "notIncluded_en": "Double room rate, minimum 2 travelers. Circuit and trains subject to availability. Train changes may require a previously agreed supplement.",
       "minLeadDays": 4,
-      "minPax": 2
+      "minPax": 2,
+      "agencyItinerary": true,
+      "includedAdmissions": [
+        "Ticket de ingreso a Machu Picchu (circuito 1, 2 o 3 según disponibilidad)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu"
+      ],
+      "includedAdmissions_en": [
+        "Machu Picchu entrance ticket (Circuit 1, 2 or 3 subject to availability)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu"
+      ],
+      "rateSchedule": [
+        "Día 1 · Opción A",
+        "04:00 · Bus Cusco → Ollantaytambo",
+        "06:40 · Tren Inca Rail Ollantaytambo → Machu Picchu",
+        "Día 1 · Opción B: 16:36 tren desde Ollantaytambo (conexión Valle Sagrado/VIP)",
+        "Día 2 · Retorno",
+        "20:20 · Tren Machu Picchu → Ollantaytambo",
+        "22:00 · Bus Ollantaytambo → Cusco"
+      ],
+      "rateSchedule_en": [
+        "Day 1 · Option A",
+        "04:00 · Bus Cusco → Ollantaytambo",
+        "06:40 · Inca Rail train Ollantaytambo → Machu Picchu",
+        "Day 1 · Option B: 16:36 train from Ollantaytambo (Sacred Valley/VIP connection)",
+        "Day 2 · Return",
+        "20:20 · Train Machu Picchu → Ollantaytambo",
+        "22:00 · Bus Ollantaytambo → Cusco"
+      ]
     },
     {
       "id": "machu-picchu-full-day-peruano",
@@ -822,39 +886,60 @@
       "currency": "PEN",
       "pricePEN": 200,
       "durationLabel": "Full Day",
-      "startLabel": "Según tren confirmado",
-      "frequency": "Salida diaria sujeta a tickets",
+      "startLabel": "Según tren local · a coordinar",
+      "frequency": "Lunes a domingo · sujeto a disponibilidad",
       "image": "../assets/img/tours/machu-picchu-full-day-express/cover.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json"
       ],
-      "description": "Full Day Machu Picchu para pasajeros peruanos. Incluye todo el servicio excepto el ticket de tren, que se cotiza aparte como tren turístico o tren local.",
+      "description": "Experiencia de un día. Incluye ingreso, bus Consettur y guiado. Brindamos asistencia para abordar el tren local, cuyo boleto paga el pasajero.",
       "includes": [
         "Traslado ida y retorno a la estación",
-        "Bus Consettur subida y bajada",
-        "Ingreso a Machu Picchu",
-        "Guía profesional en Machu Picchu"
+        "Ticket de ingreso a Machu Picchu (tarifa basada en Circuito 2; otro circuito según disponibilidad puede requerir suplemento)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu",
+        "Orientación y asistencia para abordar el tren local"
       ],
-      "notIncluded": "No incluye ticket de tren. Tren turístico o tren local se cotiza aparte. Tarifa exclusiva para turistas peruanos, considerando Circuito 2; otro circuito puede requerir cotización adicional previa.",
+      "notIncluded": "No incluye boleto de tren. El pasajero asume S/12 por tramo del tren local (referencial). Tarifa basada en Circuito 2; otro circuito puede requerir suplemento.",
       "schedules": [
-        "Según tren confirmado"
+        "A coordinar según tren local"
       ],
       "name_en": "Machu Picchu Full Day for Peruvian Travelers",
       "shortName_en": "Peruvian Full Day",
       "category_en": "Machu Picchu",
       "durationLabel_en": "Full Day",
-      "startLabel_en": "According to confirmed train",
-      "frequency_en": "Daily departure subject to ticket availability",
-      "description_en": "Machu Picchu Full Day for Peruvian passengers. Includes the full service except the train ticket, which is quoted separately as tourist or local train.",
+      "startLabel_en": "Local train · to be arranged",
+      "frequency_en": "Monday to Sunday · subject to availability",
+      "description_en": "One-day experience. Includes admission, Consettur bus and guide. We assist with boarding the local train; its ticket is paid by the traveler.",
       "includes_en": [
-        "Transfers to/from the train station",
-        "Consettur bus up and down",
-        "Machu Picchu entrance ticket",
-        "Guided tour in Machu Picchu"
+        "Round-trip station transfer",
+        "Machu Picchu entrance ticket (rate based on Circuit 2; another circuit subject to availability may require a supplement)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu",
+        "Guidance and assistance to board the local train"
       ],
-      "notIncluded_en": "Train ticket not included. Tourist or local train is quoted separately. Peruvian travelers only; based on Circuit 2. Other circuits may require a separate quote.",
+      "notIncluded_en": "Train ticket not included. Traveler pays PEN 12 per local train leg (reference rate). Rate based on Circuit 2; another circuit may require a supplement.",
       "minLeadDays": 4,
-      "peruOnly": true
+      "peruOnly": true,
+      "agencyItinerary": true,
+      "includedAdmissions": [
+        "Ticket de ingreso a Machu Picchu (tarifa basada en Circuito 2; otro circuito según disponibilidad puede requerir suplemento)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu"
+      ],
+      "includedAdmissions_en": [
+        "Machu Picchu entrance ticket (rate based on Circuit 2; another circuit subject to availability may require a supplement)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu"
+      ],
+      "rateSchedule": [
+        "Orientación y asistencia para abordar el tren local",
+        "Ollantaytambo ↔ Machu Picchu: S/12 por tramo, a cargo del pasajero (referencial, sujeto a tarifa vigente y disponibilidad)"
+      ],
+      "rateSchedule_en": [
+        "Guidance and assistance to board the local train",
+        "Ollantaytambo ↔ Machu Picchu: PEN 12 per leg, paid by the traveler (reference rate, subject to current fare and availability)"
+      ]
     },
     {
       "id": "machu-picchu-overnight-peruano",
@@ -865,42 +950,63 @@
       "currency": "PEN",
       "pricePEN": 265,
       "durationLabel": "2 días / 1 noche",
-      "startLabel": "Según tren confirmado",
-      "frequency": "Salida diaria sujeta a tickets",
+      "startLabel": "Según tren local · a coordinar",
+      "frequency": "Lunes a domingo · sujeto a disponibilidad",
       "image": "../assets/img/tours/machu-picchu-overnight-express/cover.jpg",
       "jsonSources": [
         "../assets/data/tours-machu-picchu.json"
       ],
-      "description": "Programa de 2 días y 1 noche para pasajeros peruanos, incluyendo ingreso, bus, hotel 3 estrellas, desayuno del hotel y guía. No incluye tren.",
+      "description": "Programa de 2 días y 1 noche. Incluye ingreso, bus Consettur y guiado. Brindamos asistencia para abordar el tren local, cuyo boleto paga el pasajero.",
       "includes": [
-        "Bus Consettur subida y bajada",
-        "Ingreso a Machu Picchu",
+        "Ticket de ingreso a Machu Picchu (tarifa basada en Circuito 2; otro circuito según disponibilidad puede requerir suplemento)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu",
         "Hotel 3 estrellas en habitación doble",
         "Desayuno del hotel",
-        "Guía profesional en Machu Picchu"
+        "Orientación y asistencia para abordar el tren local"
       ],
-      "notIncluded": "No incluye ticket de tren. Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento. Tarifa exclusiva para turistas peruanos, considerando Circuito 2; otro circuito puede requerir cotización adicional previa.",
+      "notIncluded": "No incluye boleto de tren. El pasajero asume S/12 por tramo del tren local (referencial). Habitación doble, mínimo 2 pasajeros. Tarifa basada en Circuito 2; otro circuito puede requerir suplemento.",
       "schedules": [
-        "Según tren confirmado"
+        "A coordinar según tren local"
       ],
       "name_en": "Machu Picchu Overnight for Peruvian Travelers",
       "shortName_en": "Peruvian Overnight",
       "category_en": "Machu Picchu",
       "durationLabel_en": "2 days / 1 night",
-      "startLabel_en": "According to confirmed train",
-      "frequency_en": "Daily departure subject to ticket availability",
-      "description_en": "2-day, 1-night program for Peruvian passengers, including entrance ticket, bus, 3-star hotel, hotel breakfast and guide. Train not included.",
+      "startLabel_en": "Local train · to be arranged",
+      "frequency_en": "Monday to Sunday · subject to availability",
+      "description_en": "2-day, 1-night program. Includes admission, Consettur bus and guide. We assist with boarding the local train; its ticket is paid by the traveler.",
       "includes_en": [
-        "Consettur bus up and down",
-        "Machu Picchu entrance ticket",
-        "3-star hotel",
+        "Machu Picchu entrance ticket (rate based on Circuit 2; another circuit subject to availability may require a supplement)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu",
+        "3-star hotel in double room",
         "Hotel breakfast",
-        "Guided tour in Machu Picchu"
+        "Guidance and assistance to board the local train"
       ],
-      "notIncluded_en": "Train ticket not included. Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement. Peruvian travelers only; based on Circuit 2. Other circuits may require a separate quote.",
+      "notIncluded_en": "Train ticket not included. Traveler pays PEN 12 per local train leg (reference rate). Double room, minimum 2 travelers. Rate based on Circuit 2; another circuit may require a supplement.",
       "minLeadDays": 4,
       "minPax": 2,
-      "peruOnly": true
+      "peruOnly": true,
+      "agencyItinerary": true,
+      "includedAdmissions": [
+        "Ticket de ingreso a Machu Picchu (tarifa basada en Circuito 2; otro circuito según disponibilidad puede requerir suplemento)",
+        "Bus Consettur de subida y bajada",
+        "Tour guiado dentro de Machu Picchu"
+      ],
+      "includedAdmissions_en": [
+        "Machu Picchu entrance ticket (rate based on Circuit 2; another circuit subject to availability may require a supplement)",
+        "Round-trip Consettur bus",
+        "Guided visit inside Machu Picchu"
+      ],
+      "rateSchedule": [
+        "Orientación y asistencia para abordar el tren local",
+        "Ollantaytambo ↔ Machu Picchu: S/12 por tramo, a cargo del pasajero (referencial, sujeto a tarifa vigente y disponibilidad)"
+      ],
+      "rateSchedule_en": [
+        "Guidance and assistance to board the local train",
+        "Ollantaytambo ↔ Machu Picchu: PEN 12 per leg, paid by the traveler (reference rate, subject to current fare and availability)"
+      ]
     },
     {
       "id": "boleto-turistico-general",
@@ -913,15 +1019,18 @@
       "peruvianPEN": 70,
       "pricingMode": "general-ticket",
       "priceUnit": "por persona",
-      "durationLabel": "Según vigencia del boleto",
+      "durationLabel": "10 días de vigencia",
       "startLabel": "Entrega a coordinar",
       "frequency": "Según disponibilidad",
       "image": "./assets/img/boleto-turistico-general.svg",
       "description": "Si los mismos turistas visitarán centros arqueológicos del City Tour, Valle Sagrado, Valle Sur o Maras y Moray, evalúa adquirir un solo boleto general en lugar de varios parciales. Selecciona la fecha de la primera visita. No vuelvas a incluir boletos parciales para esas mismas visitas. Verifica con nuestro equipo la vigencia y los atractivos cubiertos antes de pagar.",
       "includes": [
-        "Boleto turístico general por pasajero según nacionalidad"
+        "Boleto integral por pasajero · 16 atractivos · 10 días",
+        "Circuito I — Sacsayhuamán, Q'enqo, Puka Pukara, Tambomachay",
+        "Circuito II — Museo Histórico Regional, Museo de Arte Contemporáneo, Museo de Arte Popular, Museo de Sitio Qorikancha, Centro Qosqo de Arte Nativo, Monumento a Pachacútec, Tipón y Pikillaqta",
+        "Circuito III — Chinchero, Moray, Ollantaytambo y Pisac"
       ],
-      "notIncluded": "No incluye transporte, guiado, Coricancha, Salineras de Maras ni otros ingresos no cubiertos por el boleto.",
+      "notIncluded": "No incluye transporte ni guiado. No cubre Laguna Humantay, Montaña de Colores, Siete Lagunas, templo del Coricancha (distinto del Museo de Sitio Qorikancha), Salineras de Maras, Capilla de Andahuaylillas ni otros atractivos fuera de los 16 incluidos.",
       "schedules": [
         "A coordinar"
       ],
@@ -929,14 +1038,30 @@
       "shortName_en": "General Tourist Ticket",
       "category_en": "Tickets",
       "priceUnit_en": "per traveler",
-      "durationLabel_en": "Subject to ticket validity",
+      "durationLabel_en": "10 days validity",
       "startLabel_en": "Delivery to be arranged",
       "frequency_en": "Subject to availability",
       "description_en": "For the same travelers visiting archaeological sites on City Tour, Sacred Valley, South Valley or Maras and Moray, consider one general ticket instead of several partial tickets. Choose the date of the first visit. Do not add partial tickets again for the same visits. Confirm validity and covered attractions with our team before payment.",
       "includes_en": [
-        "General tourist ticket per traveler according to nationality"
+        "General ticket per traveler · 16 attractions · 10 days",
+        "Circuit I — Sacsayhuamán, Q'enqo, Puka Pukara, Tambomachay",
+        "Circuit II — Regional History Museum, Contemporary Art Museum, Popular Art Museum, Qorikancha Site Museum, Qosqo Native Art Center, Pachacútec Monument, Tipón and Pikillaqta",
+        "Circuit III — Chinchero, Moray, Ollantaytambo and Pisac"
       ],
-      "notIncluded_en": "Transport, guide, Coricancha, Maras Salt Mines and other uncovered entrance fees are not included."
+      "notIncluded_en": "Transport and guide are not included. It does not cover Humantay Lake, Rainbow Mountain, Seven Lakes, Coricancha temple (different from the Qorikancha Site Museum), Maras Salt Mines, Andahuaylillas Chapel or other sites outside the 16 included.",
+      "noStartTime": true,
+      "agencyItinerary": true,
+      "includedAdmissions": [
+        "Circuito I — Sacsayhuamán, Q'enqo, Puka Pukara, Tambomachay",
+        "Circuito II — Museo Histórico Regional, Museo de Arte Contemporáneo, Museo de Arte Popular, Museo de Sitio Qorikancha, Centro Qosqo de Arte Nativo, Monumento a Pachacútec, Tipón y Pikillaqta",
+        "Circuito III — Chinchero, Moray, Ollantaytambo y Pisac"
+      ],
+      "includedAdmissions_en": [
+        "Circuit I — Sacsayhuamán, Q'enqo, Puka Pukara, Tambomachay",
+        "Circuit II — Regional History Museum, Contemporary Art Museum, Popular Art Museum, Qorikancha Site Museum, Qosqo Native Art Center, Pachacútec Monument, Tipón and Pikillaqta",
+        "Circuit III — Chinchero, Moray, Ollantaytambo and Pisac"
+      ],
+      "sourceUrl": "https://cosituccusco.pe/boletos/nacional-integral-general/"
     }
   ]
 }
