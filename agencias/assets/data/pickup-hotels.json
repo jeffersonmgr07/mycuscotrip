@@ -1,12 +1,4484 @@
 {
   "hotels": [
     {
+      "name": "1911",
+      "address": "Calle AYMURAYTA B16 LAS ORQUIDEAS"
+    },
+    {
+      "name": "3 Indios",
+      "address": "VIA Cuesta Santa Ana N° 534 534"
+    },
+    {
+      "name": "Abittare Hotel",
+      "address": "Frente al Qoricancha (numeración por confirmar)"
+    },
+    {
+      "name": "Acosta-F",
+      "address": "CLLE Choquechaca* 124"
+    },
+    {
+      "name": "ADELAS",
+      "address": "AV. IMPERIO DE LOS INCAS 610"
+    },
+    {
+      "name": "Adventure House",
+      "address": "AV. Urb. Las Orquideas D-8"
+    },
+    {
+      "name": "Aeropuerto",
+      "address": "AV. Aahh. Sol Naciente F-27"
+    },
+    {
+      "name": "A&F Destiny",
+      "address": "CLLE Simon Bolivar J-16"
+    },
+    {
+      "name": "AGUSTO'S",
+      "address": "Calle HIPOLITO UNANUE 155 157"
+    },
+    {
+      "name": "ALBERGUE MUNICIPAL",
+      "address": "Calle KISCAPATA 240"
+    },
+    {
+      "name": "ALEGRIA´S INN",
+      "address": "VIA BANCOPATA CALLE HUMBOLT A-8"
+    },
+    {
+      "name": "ALEGRIA´S INN MACHUPICCHU",
+      "address": "VIA URB. LAS ORQUIDEAS CALLE WIÑAY WAYNA c-14"
+    },
+    {
+      "name": "ALEGRIAS PLAZA",
+      "address": "VIA SANTA CATALINA ANCHA 380"
+    },
+    {
+      "name": "Alejandro`S",
+      "address": "AV. Antonio Lorena 468"
+    },
+    {
+      "name": "ALFIL",
+      "address": "Calle BOLIVAR 519B"
+    },
+    {
+      "name": "Alfonso Ii",
+      "address": "VIA Urb. Santa Monica A -14 14"
+    },
+    {
+      "name": "ALFREDO'S PALACE",
+      "address": "Calle TRIUNFO 373"
+    },
+    {
+      "name": "ALLPA USCA`S",
+      "address": "AV. HERMANOS AYAR 1001"
+    },
+    {
+      "name": "Alojamiento Mendoza",
+      "address": "CLLE General Buendia 626 626"
+    },
+    {
+      "name": "Alojamiento San Pedro",
+      "address": "CLLE Nueva 430"
+    },
+    {
+      "name": "AMACONKAY MINKAY WASI",
+      "address": "Calle SINCHI ROCA 129"
+    },
+    {
+      "name": "AMANECER EN EL SOL",
+      "address": "Calle SAN ANDRES N° 338-A 338"
+    },
+    {
+      "name": "AMARU",
+      "address": "Calle CUESTA SAN BLAS 541"
+    },
+    {
+      "name": "Amaru Ii",
+      "address": "CLLE Chihuampata 642"
+    },
+    {
+      "name": "AMERINKA",
+      "address": "VIA CALLE MARQUEZ N° 272"
+    },
+    {
+      "name": "ANAIS Y NICOLAS HOSTEL",
+      "address": "Calle NUEVA ALTA 470"
+    },
+    {
+      "name": "ANATA",
+      "address": "VIA SANTA ANA CALLE QUILLICHAPATA C-2"
+    },
+    {
+      "name": "Andean Dreams",
+      "address": "CLLE Choquechaca-- 261"
+    },
+    {
+      "name": "Andean Home",
+      "address": "CLLE Calle Choquechaca N° 188 188"
+    },
+    {
+      "name": "ANDEAN HOST INN",
+      "address": "Calle TANDAPATA 635 SAN BLAS"
+    },
+    {
+      "name": "Andean Soul",
+      "address": "VIA Cuesta De Santa Ana Nª 534 534"
+    },
+    {
+      "name": "Andean South Inn",
+      "address": "CLLE Tandapata 635"
+    },
+    {
+      "name": "Andean Terra",
+      "address": "AV. Pachacuteq N° 806 806"
+    },
+    {
+      "name": "Andeanwings Boutique Hotel",
+      "address": "CLLE Siete Cuartones Nº 225"
+    },
+    {
+      "name": "ANDENES BY MOUNTAIN LODGES OF PERU",
+      "address": "Calle CHOQUECHACA 176"
+    },
+    {
+      "name": "ANDENES DEL SOL",
+      "address": "Calle SAPHY 848"
+    },
+    {
+      "name": "ANDENES SHAPI",
+      "address": "Calle SAPHI 848"
+    },
+    {
+      "name": "Anden Inca",
+      "address": "CLLE Saphy 482"
+    },
+    {
+      "name": "ANDES HOUSE CUSCO",
+      "address": "VIA CALLE QERA PASAJE HURTADO ALVAREZ 253"
+    },
+    {
+      "name": "ANDINA",
+      "address": "AV. DE LA CULTURA A-1 URB PICOL MOJOMPATA"
+    },
+    {
+      "name": "ANDINA CASA BOUTIQUE",
+      "address": "Calle SIETE VENTANAS 227"
+    },
+    {
+      "name": "Andina Inn",
+      "address": "CLLE Calle Puputi 148 148"
+    },
+    {
+      "name": "Andina Principal",
+      "address": "PRLG Imperio De Los Incas 630"
+    },
+    {
+      "name": "Andina Wasi",
+      "address": "LT. Mza Z Lote26"
+    },
+    {
+      "name": "Andino",
+      "address": "CLLE Tecte N° 234 234"
+    },
+    {
+      "name": "ANDINO MACHUPICCHU",
+      "address": "Calle CHASKA TIKA C7"
+    },
+    {
+      "name": "ANDREA INN",
+      "address": "VIA URB. CONDOMINIO HUASCAR A-24"
+    },
+    {
+      "name": "Angie´S",
+      "address": "JR. Collasuyo N° 102 102"
+    },
+    {
+      "name": "ANGIES INN",
+      "address": "BL. AA.HH. SIMON HERRERA FARFAN A-8"
+    },
+    {
+      "name": "ANTALLPA SAN BLAS INN",
+      "address": "Calle CUESTA SAN BLAS 526"
+    },
+    {
+      "name": "Antawasi Hotel",
+      "address": "CLLE Inticcahuarina 621"
+    },
+    {
+      "name": "Anthony",
+      "address": "CLLE Quiscapata 567 B 567"
+    },
+    {
+      "name": "Antigua Casona San Blas",
+      "address": "Carmen Bajo (numeración por confirmar)"
+    },
+    {
+      "name": "Apartment Centrico Inti Cusco",
+      "address": "CLLE Reina De Belen C-3 Av, Costanera"
+    },
+    {
+      "name": "APU MOUNTAIN LODGE CUSCO",
+      "address": "Calle SAN MARTIN C1 URB. UCCHULLO ALTO"
+    },
+    {
+      "name": "Apu Pachatusan",
+      "address": "AV. Llocllapata G-10"
+    },
+    {
+      "name": "APU PIRWAYANI",
+      "address": "AV. DE LA CULTURA 1155"
+    },
+    {
+      "name": "APU TAHUANTINSUYO",
+      "address": "Calle TUPAC YUPANQUI 204A"
+    },
+    {
+      "name": "ARANJUEZ CUSCO INN",
+      "address": "AV. TULLUMAYO - 249"
+    },
+    {
+      "name": "ARANWA CUSCO BOUTIQUE",
+      "address": "Calle SAN JUAN DE DIOS 255"
+    },
+    {
+      "name": "ARCANGEL",
+      "address": "Calle CHOQUECHACA 194"
+    },
+    {
+      "name": "Argandoña",
+      "address": "CLLE Rocopata 332"
+    },
+    {
+      "name": "ARTEZANA",
+      "address": "Calle MATARA 239"
+    },
+    {
+      "name": "ARTINKA BOUTIQUE HOTEL",
+      "address": "Calle SUECIA 345"
+    },
+    {
+      "name": "ATIQ BOUTIQUE",
+      "address": "AV. EL SOL N° 613"
+    },
+    {
+      "name": "Atlantis",
+      "address": "VIA Lucrepata"
+    },
+    {
+      "name": "Atoq San Blas",
+      "address": "CLLE Atoqsaycuchi Esquina Con Tandapata N° 278 278"
+    },
+    {
+      "name": "Awki´S Dream Hotel",
+      "address": "CLLE Collacalle 310"
+    },
+    {
+      "name": "Ayllu Real",
+      "address": "CLLE Sucre N°207 207"
+    },
+    {
+      "name": "Ayni Hostel",
+      "address": "CLLE Calle Nueva Baja N° 450 450"
+    },
+    {
+      "name": "AYNI INCA",
+      "address": "AV. ANDRES AVELINO CACERES A6 BA. SANTA ANA"
+    },
+    {
+      "name": "Aypanakusun",
+      "address": "PJ. Santo Toribio N4"
+    },
+    {
+      "name": "Backpacker La Bo´M",
+      "address": "CLLE Carmen Alto 283"
+    },
+    {
+      "name": "Balcon Cusqueño",
+      "address": "AV. Tullumayo N° 103 - Limacpamapa 103"
+    },
+    {
+      "name": "Barduck",
+      "address": "CLLE Chaparro Nº 269 269"
+    },
+    {
+      "name": "Bazalar",
+      "address": "PJ. Santo Domingo 260"
+    },
+    {
+      "name": "B & B Veronica",
+      "address": "CLLE Antisuyo 102 Machupicchu 102"
+    },
+    {
+      "name": "Beit Asimha",
+      "address": "CLLE Avenida Baja Nro 191"
+    },
+    {
+      "name": "Bella Esmeralda",
+      "address": "VIA Urb. Pueblo Libertador B-2"
+    },
+    {
+      "name": "Bellavista",
+      "address": "BL. Manco Capac N° 152 152"
+    },
+    {
+      "name": "Bellota´S",
+      "address": "ALM. Pachacutec -D 9"
+    },
+    {
+      "name": "Bk Aeropuerto",
+      "address": "VIA Urb. Sol Naciente F-12 Av. Velasco Astete F- 12"
+    },
+    {
+      "name": "BLACK SHEEP",
+      "address": "Calle TANDAPATA 676"
+    },
+    {
+      "name": "Blacky Company",
+      "address": "CLLE Tambo De Montero N°140 140"
+    },
+    {
+      "name": "Blueiby Home",
+      "address": "PJ. Urb. Ttio M2-16a M2-16A"
+    },
+    {
+      "name": "Bolivar I",
+      "address": "CLLE Bolivar 311 311"
+    },
+    {
+      "name": "Bolivar Ii",
+      "address": "CLLE Francisco Bolognesi Nº518 518"
+    },
+    {
+      "name": "Bolivar Iii",
+      "address": "VIA Urb Naciones Unidas Calle Canada D-13 13"
+    },
+    {
+      "name": "Boutique Mora & Mora",
+      "address": "CLLE Nueva Baja 474 474"
+    },
+    {
+      "name": "BOZAIT HOTEL BOUTIQUE",
+      "address": "Calle AFLIGIDOS 120"
+    },
+    {
+      "name": "Bright Hostel",
+      "address": "CLLE Calle Ladrillos 436 Interior 2"
+    },
+    {
+      "name": "BUNKER CUSCO",
+      "address": "AV. LA PAZ 775"
+    },
+    {
+      "name": "Caceres",
+      "address": "CLLE Plateros N° 368 368"
+    },
+    {
+      "name": "Cacso Pnp Santa Rosa De Lima Ltda",
+      "address": "JR. Ricardo Palma L-8"
+    },
+    {
+      "name": "CAHUIDE",
+      "address": "Calle SAPHI 845"
+    },
+    {
+      "name": "CALICANTO INN",
+      "address": "Calle QUERA 240"
+    },
+    {
+      "name": "California",
+      "address": "JR. 21 De Mayo I-16 16"
+    },
+    {
+      "name": "California",
+      "address": "CLLE Perolpugio B-2 2 B-2"
+    },
+    {
+      "name": "CAMINO REAL",
+      "address": "AV. AV. CAMINO REAL N° 200"
+    },
+    {
+      "name": "CAPAC WASI INN",
+      "address": "Calle TECSECOCHA Nª 155"
+    },
+    {
+      "name": "Carlos V",
+      "address": "CLLE Tecsecocha 490 A"
+    },
+    {
+      "name": "Carmen",
+      "address": "CLLE Sucre 223"
+    },
+    {
+      "name": "Carmen",
+      "address": "AV. Sucre Nº223 223"
+    },
+    {
+      "name": "Carrasco",
+      "address": "CLLE Peru 206"
+    },
+    {
+      "name": "Casa Andina Classic Koricancha",
+      "address": "Calle San Agustin-473 473"
+    },
+    {
+      "name": "Casa Andina Classic Machupicchu",
+      "address": "AV. Imperio De Los Incas E-34 34"
+    },
+    {
+      "name": "CASA ANDINA PREMIUM CUSCO",
+      "address": "PZA. PLAZOLETA DE LIMACPAMPA CHICO 473"
+    },
+    {
+      "name": "CASA ANDINA PREMIUM EL MERCADO CUSCO",
+      "address": "Calle 7 CUARTONES 306"
+    },
+    {
+      "name": "CASA ANDINA STANDARD CUSCO CATEDRAL",
+      "address": "Calle SANTA CATALINA ANGOSTA 149"
+    },
+    {
+      "name": "CASA ANDINA STANDARD CUSCO PLAZA",
+      "address": "Calle PORTAL ESPINAR 142"
+    },
+    {
+      "name": "Casa Andina Standard Koricancha",
+      "address": "San Agustín 371"
+    },
+    {
+      "name": "CASA ANDINA STANDARD SAN BLAS",
+      "address": "Calle CHIHUAMPATA- 278"
+    },
+    {
+      "name": "Casa Aramis",
+      "address": "13-D"
+    },
+    {
+      "name": "Casa Arcopata",
+      "address": "AV. Arcopata N°615 615"
+    },
+    {
+      "name": "CASA BIRU",
+      "address": "Calle CALLE SAN AGUSTIN N° 212 212"
+    },
+    {
+      "name": "Casablanca",
+      "address": "Calle Tecte 218"
+    },
+    {
+      "name": "Casa Boutique Jaya Machupicchu",
+      "address": "AV. ALAMEDA DE LOS ARTESANOS 207"
+    },
+    {
+      "name": "CASA CAMPESINA",
+      "address": "AV. TULLUMAYO Nº 274 274"
+    },
+    {
+      "name": "Casa Cartagena Boutique &Spa",
+      "address": "CLLE Pumacurco N° 166"
+    },
+    {
+      "name": "CASA CAVASSA BOUTIQUE",
+      "address": "Calle CALLE SAN ANDRES N° 225 225"
+    },
+    {
+      "name": "CASA CLARA BY ANANAY HOTELES",
+      "address": "PZA. NAZARENAS 221"
+    },
+    {
+      "name": "CASA CRISTOBAL",
+      "address": "Calle SIETE CUARTONES 290"
+    },
+    {
+      "name": "Casa Cusco Inn",
+      "address": "JR. Ricardo Palma.Urb. Santa Monica F-8 8"
+    },
+    {
+      "name": "Casa Cusi Wasi",
+      "address": "CLLE Fierro Y Av. Arcopata 584 Y 466-A"
+    },
+    {
+      "name": "Casa De Fierro",
+      "address": "CLLE Fierro N°495 495"
+    },
+    {
+      "name": "Casa De La Gringa",
+      "address": "CLLE Tandapata Y Pasñapacana 148"
+    },
+    {
+      "name": "Casa Del Rey Cusco Inn",
+      "address": "AV. Tullumayo N° 780 780"
+    },
+    {
+      "name": "CASA DEL SOL MACHUPICCHU",
+      "address": "AV. IMPERIO DE LOS INCAS 608"
+    },
+    {
+      "name": "Casa De Mama Cusco 2",
+      "address": "AV. Infancia 548"
+    },
+    {
+      "name": "Casa De Mama Cusco Recoleta",
+      "address": "CLLE Calle Pantaccalle 388"
+    },
+    {
+      "name": "Casa Elena",
+      "address": "CLLE Choquechaca 162"
+    },
+    {
+      "name": "CASA ESCONDIDA",
+      "address": "Calle PUMACURCO 635"
+    },
+    {
+      "name": "CASA EVA HOTEL BOUTIQUE",
+      "address": "Via SECTOR RINCONADA C.P. YANAHUARA"
+    },
+    {
+      "name": "Casa Grande Colonial Palace",
+      "address": "CLLE Santa Catalina Ancha N° 353"
+    },
+    {
+      "name": "Casagrande Lodging",
+      "address": "CLLE Santa Catalina Ancha 353"
+    },
+    {
+      "name": "Casa Hospedaje Chaskayoq",
+      "address": "CLLE Amargura 130"
+    },
+    {
+      "name": "Casa Hospedaje La Sambleña",
+      "address": "CLLE Suytucatto 766"
+    },
+    {
+      "name": "Casa Hospedaje Sumayaq",
+      "address": "CLLE Nueva Baja 440"
+    },
+    {
+      "name": "CASA HOSTAL ROJAS",
+      "address": "Calle TIGRE Nº 110 110"
+    },
+    {
+      "name": "CASA HUAYRA",
+      "address": "Calle HUAYRACCALLE 310"
+    },
+    {
+      "name": "CASA KANTU",
+      "address": "Calle CHAPARRO 121"
+    },
+    {
+      "name": "Casa Limacpampa",
+      "address": "PZA. Plaza Limacpampa 565 565"
+    },
+    {
+      "name": "CASA MATARA",
+      "address": "Calle CALLE MATARA N° 533 533"
+    },
+    {
+      "name": "CASA MONTES SAN BLAS",
+      "address": "VIA PLAZOLETA SAN BLAS 606"
+    },
+    {
+      "name": "Casa San Blas Boutique",
+      "address": "CLLE Tocuyeros N°566 566"
+    },
+    {
+      "name": "Casa San Pedro",
+      "address": "CLLE Calle Union 163 163"
+    },
+    {
+      "name": "Casa Union Cusco",
+      "address": "CLLE Calle Union N° 163 163"
+    },
+    {
+      "name": "CASCADA DEL INKA",
+      "address": "VIA LUCREPATA D-13"
+    },
+    {
+      "name": "Casona Arrambide",
+      "address": "AV. Tullumayo 325 325"
+    },
+    {
+      "name": "CASONA CORRALES",
+      "address": "Calle SANTA TERESA 383"
+    },
+    {
+      "name": "Casona La Recolecta",
+      "address": "CLLE Recoleta 558"
+    },
+    {
+      "name": "Casona La Recoleta",
+      "address": "CLLE Recoleta Angosta 558"
+    },
+    {
+      "name": "Casona Les Pleiades",
+      "address": "CLLE Tandapata 829 829"
+    },
+    {
+      "name": "CASONA LIBERTREK INN",
+      "address": "Calle QHESWA 349"
+    },
+    {
+      "name": "CATAMA INN",
+      "address": "Calle CARMEN ALTO 294"
+    },
+    {
+      "name": "CATARI HOUSE",
+      "address": "Calle CHASKA TIKA N° 106 LAS ORQUIDEAS 106"
+    },
+    {
+      "name": "Ccapac Guest House",
+      "address": "CLLE Saphy 851"
+    },
+    {
+      "name": "CCAPAQ WASI",
+      "address": "AV. PACHACUTE 437"
+    },
+    {
+      "name": "Cedros",
+      "address": "AV. Pachacutec 419"
+    },
+    {
+      "name": "Cenprodic",
+      "address": "CLLE Cuesta Santa Ana 782"
+    },
+    {
+      "name": "CENTENARIO INN",
+      "address": "AV. CENTENARIO 689"
+    },
+    {
+      "name": "CENTRAL",
+      "address": "Calle CHOQUECHACA 298"
+    },
+    {
+      "name": "CENTRO BY CASA ANDINA CUSCO SAPHY",
+      "address": "Calle SAPHI 601"
+    },
+    {
+      "name": "Centro Espiritual Inti Wasi",
+      "address": "ALM. Los Artesanos N° 102-Urb. Las Orquideas 102"
+    },
+    {
+      "name": "Chacana Hostel",
+      "address": "AV. Huascar N°246-B"
+    },
+    {
+      "name": "Chakana",
+      "address": "AV. Imperio De Los Incas S/N"
+    },
+    {
+      "name": "CHAKANA BOUTIQUE",
+      "address": "Calle CHUMPIWIÑAY- URB. LAS ORIQUIDEAS MZ- D LT. 04"
+    },
+    {
+      "name": "Chakana Hostel",
+      "address": "AV. Av. Huascar 246-B"
+    },
+    {
+      "name": "Chasca",
+      "address": "CLLE Belen (Segundo Piso ) 835"
+    },
+    {
+      "name": "Chaski",
+      "address": "PO. Confiturias 257"
+    },
+    {
+      "name": "Chaski Hotel",
+      "address": "AV. INFANCIA N° 443 443"
+    },
+    {
+      "name": "Chavin Imperio Del Sol",
+      "address": "CLLE Hospital Nª 759"
+    },
+    {
+      "name": "Che Lagarto",
+      "address": "CLLE Siete Cuartones 284 3"
+    },
+    {
+      "name": "Chelitos Backapacker",
+      "address": "CLLE Queshua 263"
+    },
+    {
+      "name": "Chirinos",
+      "address": "CLLE Calle Chaska Tika N° 106 Urb. Las Orquideas 106"
+    },
+    {
+      "name": "CHOQUEKIRAW INN",
+      "address": "AV. TULLUMAYO 278"
+    },
+    {
+      "name": "Choquequirao",
+      "address": "CLLE Lechugal 401"
+    },
+    {
+      "name": "Choquequirao",
+      "address": "CLLE Collasuyo Mza. 6 Lote 3"
+    },
+    {
+      "name": "CIELITOS",
+      "address": "VIA TECSECOCHA 171"
+    },
+    {
+      "name": "CITIES OF THE WORLD",
+      "address": "Calle TANDAPATA 298"
+    },
+    {
+      "name": "CLUB HOTEL CENTRO DE CONVENCIONES CUSCO",
+      "address": "AV. TOMASA TTITO CONDEMAYTA 903"
+    },
+    {
+      "name": "Coaquira",
+      "address": "LT. Apv Reyna De Belen C-24"
+    },
+    {
+      "name": "Cofico",
+      "address": "CLLE Chaparro N° 279 279"
+    },
+    {
+      "name": "Condeza",
+      "address": "CLLE Chima 209-B 209"
+    },
+    {
+      "name": "CONDOR INCA HOTEL",
+      "address": "Calle UNION 189"
+    },
+    {
+      "name": "Continental",
+      "address": "CLLE Imperio De Los Incas 165"
+    },
+    {
+      "name": "Continental",
+      "address": "AV. Imperio De Los Incas 400"
+    },
+    {
+      "name": "Copacabana",
+      "address": "CLLE Huayna Ccapac 218 A"
+    },
+    {
+      "name": "CORBARAK",
+      "address": "Calle SACASHUAYLLA- TICAPATA lt-2"
+    },
+    {
+      "name": "CORIHUASI",
+      "address": "Calle SUECIA 561"
+    },
+    {
+      "name": "Corona Real",
+      "address": "AV. Huascar 226"
+    },
+    {
+      "name": "CORONO REALE INKA",
+      "address": "AV. HUASCAR 226"
+    },
+    {
+      "name": "Cosmos",
+      "address": "AV. Huayruropata 910"
+    },
+    {
+      "name": "COSTA DEL SOL RAMADA CUSCO",
+      "address": "Calle SANTA TERESA 344"
+    },
+    {
+      "name": "Costanera",
+      "address": "AV. Costanera Mza D Lote 5"
+    },
+    {
+      "name": "Cozy Room Cusci B & B Hospedaje",
+      "address": "CLLE Calle San Jose N° 100 100"
+    },
+    {
+      "name": "Criss",
+      "address": "CLLE Peru 302"
+    },
+    {
+      "name": "CUMBRE INVERSIONES E.I.R.L.",
+      "address": "AV. AV. MANCO CCAPAC N° 723-B 723 B"
+    },
+    {
+      "name": "Cusco Centro",
+      "address": "CLLE Calle Saphy N° 844 844"
+    },
+    {
+      "name": "Cusco City Lodge",
+      "address": "CLLE Calle Cuichipunco N° 290 290"
+    },
+    {
+      "name": "\"Cusco Dreams\"",
+      "address": "AV. Micaela Bastidas 807"
+    },
+    {
+      "name": "CUSCO EL CONQUISTADOR",
+      "address": "Calle NUEVA BAJA 440"
+    },
+    {
+      "name": "CUSCO EMPERADOR",
+      "address": "VIA MZA. N LOTE. 6-A SAN BORJA"
+    },
+    {
+      "name": "Cusco Hostel",
+      "address": "CLLE Calle Vitoque N° 611 611"
+    },
+    {
+      "name": "Cusco House",
+      "address": "AV. Huascar 102"
+    },
+    {
+      "name": "Cusco Imperial",
+      "address": "AV. Collasuyo A - 6 6"
+    },
+    {
+      "name": "Cusco Inn",
+      "address": "AV. Ub. Bancopata Av. Simon Bolivar C-10"
+    },
+    {
+      "name": "Cusco Internacional",
+      "address": "CLLE Carmen Alto 288"
+    },
+    {
+      "name": "Cusco Kenamari",
+      "address": "AV. Pardo 769 B"
+    },
+    {
+      "name": "CUSCO LODGE",
+      "address": "Calle SAPHY 440"
+    },
+    {
+      "name": "Cusco Oblitas Casa Hotel",
+      "address": "CLLE Plateros N° 358 358"
+    },
+    {
+      "name": "Cusco Packers Hostel",
+      "address": "AV. Prolongacion Arcopata 129"
+    },
+    {
+      "name": "CUSCO PARDO",
+      "address": "AV. REGIONAL 998"
+    },
+    {
+      "name": "CUSCO PLAZA II",
+      "address": "Calle SAPHY 486 486"
+    },
+    {
+      "name": "CUSCO PLAZA NAZARENAS",
+      "address": "PZA. NAZARENAS 181"
+    },
+    {
+      "name": "CUSCO QENTE",
+      "address": "PJ. PJ. DIEGO CRISTOBAL TUPAC AMARU C-1 C-1"
+    },
+    {
+      "name": "CUSCO TARABAMBA INN",
+      "address": "Calle PAVITOS 527"
+    },
+    {
+      "name": "Cusco View Point",
+      "address": "CLLE Pasñapacana 133"
+    },
+    {
+      "name": "CUSI",
+      "address": "Calle PUMAPACCHA N° 235 -A 235"
+    },
+    {
+      "name": "Cusi Wasi",
+      "address": "AV. Arcopata 466 A"
+    },
+    {
+      "name": "CUZCO II VENTURES LTD.",
+      "address": "Calle SAN MARTIN C- 7 ucchullo Alto"
+    },
+    {
+      "name": "DANNAS INN",
+      "address": "AV. IMPERIO DE LOS INCAS 209"
+    },
+    {
+      "name": "Darenso Cusco",
+      "address": "OVL. Urb. El Ovalo C-15 15"
+    },
+    {
+      "name": "DE LA VILLA HERMOZA",
+      "address": "AV. PARDO 1079"
+    },
+    {
+      "name": "De la Villa Hermoza",
+      "address": "Av. Pardo 1041"
+    },
+    {
+      "name": "Delgado",
+      "address": "CLLE Alemania Federal D-2-B Urb. Naciones Unidas D-2-B"
+    },
+    {
+      "name": "DEL PRADO HOMETOWN",
+      "address": "VIA CALLE 2 DE OCTUBRE D-5 PPJJ PUEBLO LIBRE - AYAHUAYCO"
+    },
+    {
+      "name": "DEL SUR",
+      "address": "Calle NUEVA Nº 431 431"
+    },
+    {
+      "name": "DEL VALLE",
+      "address": "Calle CARMEN BAJO N° 243 243"
+    },
+    {
+      "name": "Denny Cusco Inn",
+      "address": "CLLE Arcopunco 631"
+    },
+    {
+      "name": "DENNYS MAPY INN",
+      "address": "Calle AYMURAYPA TIKAN 107"
+    },
+    {
+      "name": "Diana",
+      "address": "CLLE Ccascaparo 140"
+    },
+    {
+      "name": "DM HOTELES CUSCO",
+      "address": "Calle ROMERITOS S/N S/N"
+    },
+    {
+      "name": "DON BOSCO",
+      "address": "AV. DON BOSCO-"
+    },
+    {
+      "name": "Don Feli House",
+      "address": "AV. Av. Pachacutec N° 304 304"
+    },
+    {
+      "name": "Don Juan",
+      "address": "CLLE Peru 503"
+    },
+    {
+      "name": "DON JUAN",
+      "address": "AV. SAN MARTIN Nº 625"
+    },
+    {
+      "name": "DON LUCHO",
+      "address": "AV. URB. REYNA DE BELEN MZ.C LT.1- B"
+    },
+    {
+      "name": "Don Lucio",
+      "address": "CLLE Llocllapampa Nº7. 7"
+    },
+    {
+      "name": "Don Marcos",
+      "address": "AV. Regional 898"
+    },
+    {
+      "name": "Don Victor Empresa Individual De Responsabilidad Limitada",
+      "address": "PJ. San Jose B-3-2"
+    },
+    {
+      "name": "Dorial",
+      "address": "AV. .Grau 845"
+    },
+    {
+      "name": "Dos Manos Perú",
+      "address": "CLLE Suecia 575"
+    },
+    {
+      "name": "Dos Manos Perú",
+      "address": "CLLE Suecia Nº 480 480"
+    },
+    {
+      "name": "Drizas Y Cordones S.A.C.",
+      "address": "AV. Huascar N°246-B"
+    },
+    {
+      "name": "Eco Hacienda Roman",
+      "address": "VIA Comunidad Ccollpani Grande"
+    },
+    {
+      "name": "ECO- HOTEL PENSION ALEMANA",
+      "address": "Calle TANDAPATA 260 260"
+    },
+    {
+      "name": "Ecologica Mapi",
+      "address": "VIA Urb. Las Orquideas Mz.D Lt.1"
+    },
+    {
+      "name": "Ecologico",
+      "address": "CLLE San Martin 204 204"
+    },
+    {
+      "name": "Eco Machupicchu Pueblo",
+      "address": "CLLE Aymuraypa Tikan 104"
+    },
+    {
+      "name": "Ecopackers",
+      "address": "CLLE Santa Teresa 375"
+    },
+    {
+      "name": "Ecopackers I",
+      "address": "AV. Imperio De Los Incas N° 13 13"
+    },
+    {
+      "name": "EL ALAMO EJECUTIVO & SPA",
+      "address": "VIA PROLONGACION AV. LA CULTURA 3714"
+    },
+    {
+      "name": "El Amigo",
+      "address": "CLLE Chima 222 222"
+    },
+    {
+      "name": "El Andariego",
+      "address": "San Andrés 270"
+    },
+    {
+      "name": "EL AUQUI CUSCO",
+      "address": "Calle CALLE PUMAPACCHA 257 -D 257 D"
+    },
+    {
+      "name": "El Balcon",
+      "address": "CLLE Tambo De Montero-- 222"
+    },
+    {
+      "name": "El Balcon Cusqueño",
+      "address": "CLLE Av Tullumayo N°103 (2° Nivel)"
+    },
+    {
+      "name": "El Che",
+      "address": "VIA Urb. La Florida J-2"
+    },
+    {
+      "name": "EL CONDOR",
+      "address": "PRLG AV. DE LA CULTURA 1900"
+    },
+    {
+      "name": "El Descanso",
+      "address": "AV. Tacna Nº 313 313"
+    },
+    {
+      "name": "EL GRIAL",
+      "address": "Calle CARMEN ALTO 112"
+    },
+    {
+      "name": "El Inka",
+      "address": "VIA Urb. Las Orquideas M-23m 23 M"
+    },
+    {
+      "name": "El Labrador",
+      "address": "CLLE Pampa De La Alianza N°456 456"
+    },
+    {
+      "name": "El Mariscal Cusco",
+      "address": "VIA Urb. Lucrepata F6"
+    },
+    {
+      "name": "El Mirador",
+      "address": "AV. Pachacutec 500"
+    },
+    {
+      "name": "El Mistico",
+      "address": "AV. Pachacutec Nº 814 814"
+    },
+    {
+      "name": "El Molino",
+      "address": "LT. Pp.Jj. Chocco A-7"
+    },
+    {
+      "name": "El Oficial",
+      "address": "CLLE Bolivar N° 401-A 401"
+    },
+    {
+      "name": "EL PAITITI CLASSIC",
+      "address": "Calle CHASKA TIKA 109"
+    },
+    {
+      "name": "EL PUMA",
+      "address": "Calle RESBALOSA 410"
+    },
+    {
+      "name": "EL RETABLO",
+      "address": "Calle 7 CUARTONES 306"
+    },
+    {
+      "name": "El Rinconcito",
+      "address": "CLLE Mariscal Castilla Nº 527 527"
+    },
+    {
+      "name": "El Seguro",
+      "address": "AV. Tomasa Ttito Condemayta Nº 420 420"
+    },
+    {
+      "name": "El Sol",
+      "address": "CLLE San Andres 338 A"
+    },
+    {
+      "name": "El Tambo Machupicchu",
+      "address": "CLLE Calle Huana Cauri G-24"
+    },
+    {
+      "name": "El Tayta",
+      "address": "B 3"
+    },
+    {
+      "name": "El Trebol",
+      "address": "CLLE Quiscapata 265"
+    },
+    {
+      "name": "El Trebol",
+      "address": "AV. Peru 511"
+    },
+    {
+      "name": "El Triunfo",
+      "address": "CLLE Triunfo 379"
+    },
+    {
+      "name": "El Tuco Hospedaje",
+      "address": "AV. Grau 835"
+    },
+    {
+      "name": "El Viajero",
+      "address": "CLLE Bellavista 180"
+    },
+    {
+      "name": "Emperador Plaza",
+      "address": "CLLE Santa Catalina Ancha 377"
+    },
+    {
+      "name": "Encantada Casa Boutique Spa",
+      "address": "CLLE Tandapata 354"
+    },
+    {
+      "name": "ENCANTO MACHUPICCHU",
+      "address": "Calle SAPHY 739"
+    },
+    {
+      "name": "Enriquez",
+      "address": "CLLE Collaraymi 102"
+    },
+    {
+      "name": "Erika Ñusta Wasi Inn Scrl",
+      "address": "AV. Ttio Sur Av. Costanera D- 2-09"
+    },
+    {
+      "name": "Esmeralda",
+      "address": "CLLE Peru 213 213"
+    },
+    {
+      "name": "ESTANCIA SAN PEDRO",
+      "address": "Calle HOSPITAL 142"
+    },
+    {
+      "name": "Estrellita",
+      "address": "AV. Tullumayo Nº 445 445"
+    },
+    {
+      "name": "Eureka San Blas",
+      "address": "CLLE Chihuampata 591"
+    },
+    {
+      "name": "Europa",
+      "address": "AV. Tupac Amaru C-7"
+    },
+    {
+      "name": "Euros",
+      "address": "CLLE Cuychipunco Tercer Piso 299 A"
+    },
+    {
+      "name": "Famdreans Casa Hospedaje",
+      "address": "CLLE Recoleta Nº 574 574"
+    },
+    {
+      "name": "FENIX HOTEL MACHUPICCHU",
+      "address": "Calle WIRACOCHA 202"
+    },
+    {
+      "name": "FERRE BOULEVARD",
+      "address": "PJ. SELVA ALEGRE 103"
+    },
+    {
+      "name": "Ferre Cusco Hotel",
+      "address": "AV. Huayruropata 1708"
+    },
+    {
+      "name": "Fiesta Inn Cusco",
+      "address": "CLLE Urb. Tahuantinsuyo - Calle Atahuallpa N°365 365"
+    },
+    {
+      "name": "Flower´S House",
+      "address": "VIA Urb.Las Orquideas- Korywakanky B-9 9"
+    },
+    {
+      "name": "Flying Dog Hostels",
+      "address": "CLLE Choquechaca 469"
+    },
+    {
+      "name": "FUENTE DE AGUA",
+      "address": "Calle FRAY DOMINGO CABRERA Nº 5 5"
+    },
+    {
+      "name": "Garcia Ii",
+      "address": "AV. Tullumayo 546 B"
+    },
+    {
+      "name": "GARCILASO I",
+      "address": "Calle GARCILASO 285"
+    },
+    {
+      "name": "Garcilaso II",
+      "address": "Garcilaso 538"
+    },
+    {
+      "name": "GARCILASO INN",
+      "address": "Calle GARCILASO DE LA VEGA 415-B"
+    },
+    {
+      "name": "GARCILASO INN",
+      "address": "Calle GARCILASO 415-B SAN SEBASTIAN"
+    },
+    {
+      "name": "Genaro´S Hostal",
+      "address": "CLLE Diego Tupac Amaru 103 C-2"
+    },
+    {
+      "name": "GOLDEN INCA",
+      "address": "Calle RETIRO 435"
+    },
+    {
+      "name": "GOLDEN INCA",
+      "address": "Calle MARISCAL GAMARRA 435"
+    },
+    {
+      "name": "GOLDEN PALACE",
+      "address": "AV. URB. TTIO B-3-14"
+    },
+    {
+      "name": "Golden Peru Hotel",
+      "address": "AV. La Cultura N° 220 220"
+    },
+    {
+      "name": "GOLDEN SUNRISE MACHUPICCHU",
+      "address": "Calle WAKANKI 14 BA. WAKANKI"
+    },
+    {
+      "name": "GOLD GARDEN",
+      "address": "Calle PUMACURCO Nª 490 490"
+    },
+    {
+      "name": "Gragonfly Hosteles",
+      "address": "CLLE 7 Cuartones N° 245 245"
+    },
+    {
+      "name": "Gran Hostal Lima",
+      "address": "AV. Manco Capac 319"
+    },
+    {
+      "name": "GRAN HOTEL MACHUPICCHU",
+      "address": "Calle QUERA N° 282 282"
+    },
+    {
+      "name": "GRAN HOTEL SINGAPUR",
+      "address": "PJ. HURTADO ALVAREZ 253"
+    },
+    {
+      "name": "GRAN MIRADOR QORICANCHA",
+      "address": "AV. SOL 580"
+    },
+    {
+      "name": "GRINGO BILLS",
+      "address": "Calle COLLA RAYMI 104"
+    },
+    {
+      "name": "Grupo Sedehu",
+      "address": "CLLE Almagro 151"
+    },
+    {
+      "name": "Guadalupe",
+      "address": "LT. Apv Simon Herrera Farfan B 6m B 6"
+    },
+    {
+      "name": "Gutierrez",
+      "address": "PRLG Av. De La Cultura"
+    },
+    {
+      "name": "Guzman",
+      "address": "AV. Av. La Paz - Urb. El Ovalo C-26 C-26"
+    },
+    {
+      "name": "Hanaqpacha Inn",
+      "address": "VIA Las Orquideas-Calle Chumpiwiñay 109"
+    },
+    {
+      "name": "Hatuchay Tower",
+      "address": "CAR. Machupicchu-Puente Ruinas Mza 4 Lote 4"
+    },
+    {
+      "name": "HATUN AYLLU PANACA",
+      "address": "Calle BELEN Nº 347. 347"
+    },
+    {
+      "name": "Hatun Inti",
+      "address": "AV. Imperio De Los Incas Mza 5 Lote 23"
+    },
+    {
+      "name": "HATUN INTI BOUTIQUE",
+      "address": "AV. IMPERIO DE LOS INCAS MANZANA 5 23"
+    },
+    {
+      "name": "HATUN INTI CLASSIC",
+      "address": "AV. PACHACUTEC 606"
+    },
+    {
+      "name": "Hatun Pachamama Inn",
+      "address": "CLLE Chaska Tika Nº 109 109"
+    },
+    {
+      "name": "Hatun Quilla",
+      "address": "CLLE Meloc Nº 458 458"
+    },
+    {
+      "name": "HATUN SAMAY",
+      "address": "Calle AYMURAYPATA TIKAN Nº 32 LOTE 12 32 12"
+    },
+    {
+      "name": "HATUN SAMAY",
+      "address": "Calle CALLE AYMURAYPA TIKAN Y CALLE WAKANKI N°3 MZ 31 LOTE 11"
+    },
+    {
+      "name": "Hatun Sonko",
+      "address": "PRLG Av. De La Cultura 290"
+    },
+    {
+      "name": "HATUN WASI",
+      "address": "Calle PLATEROS 340"
+    },
+    {
+      "name": "Hatun Wasi",
+      "address": "PZA. San Blas 619-B 619"
+    },
+    {
+      "name": "Hatun Wasi",
+      "address": "CLLE Qori Wakanki N° 701 701"
+    },
+    {
+      "name": "Hatun Wayna Machu Picchu",
+      "address": "VIA Urb. Las Orquideas Mza.C Lt.5"
+    },
+    {
+      "name": "HAWKA INKA",
+      "address": "Calle CALLE COLLACALLE N°388"
+    },
+    {
+      "name": "HAWKA PACHA",
+      "address": "Calle NUEVA ALTA 451"
+    },
+    {
+      "name": "Hermoza House Bed & Breakfast",
+      "address": "AV. Micaela Bastidas 825 825"
+    },
+    {
+      "name": "HHP HOTELES HACIENDA DEL PERU S.R.L.",
+      "address": "Calle CALLE NUEVA ALTA 443"
+    },
+    {
+      "name": "HIDDEN GORDEN",
+      "address": "VIA TTIO Q-2 LT. 20 SEGUNDO PARADERO URB."
+    },
+    {
+      "name": "HILTON GARDEN INN CUSCO",
+      "address": "AV. APURIMAC 207"
+    },
+    {
+      "name": "Hitchhikers Hostel",
+      "address": "CLLE Saphy 440 440"
+    },
+    {
+      "name": "HOME GARDEN",
+      "address": "Calle TANDAPATA 684"
+    },
+    {
+      "name": "Hospedaje",
+      "address": "CLLE Tecsecocha 171"
+    },
+    {
+      "name": "Hospedaje Alegria",
+      "address": "CLLE Peru Nº 606 606"
+    },
+    {
+      "name": "Hospedaje Allis House",
+      "address": "CLLE Calle Albado N° 520 Barrio De San Blas 520"
+    },
+    {
+      "name": "Hospedaje America",
+      "address": "AV. Arcopata 335"
+    },
+    {
+      "name": "Hospedaje Ana Inn",
+      "address": "CLLE Calle Hospital N° 725 725"
+    },
+    {
+      "name": "HOSPEDAJE ANDEAN ATOQ",
+      "address": "VIA PASAJE LINEA FERREA 875 CALLE HOSPITAL"
+    },
+    {
+      "name": "Hospedaje Arqueologo",
+      "address": "CLLE Calle Pumacurco N° 408 408"
+    },
+    {
+      "name": "Hospedaje Beho Cusco",
+      "address": "Mza D Lote 21"
+    },
+    {
+      "name": "HOSPEDAJE BLUE MOON SAUNA",
+      "address": "VIA URBANIZACION LARAPA GRANDE A-3-6"
+    },
+    {
+      "name": "Hospedaje Calca",
+      "address": "LT. Urb. San Francisco, Jr Calca D-1"
+    },
+    {
+      "name": "Hospedaje Camino Real",
+      "address": "VIA Mza. I Lote. 6"
+    },
+    {
+      "name": "HOSPEDAJE CASA DE LIZ CUSCO",
+      "address": "Calle BELEN 465"
+    },
+    {
+      "name": "Hospedaje Chakana Machupicchu",
+      "address": "AV. Av. Imperio De Los Incas N° 209 209"
+    },
+    {
+      "name": "Hospedaje Charly",
+      "address": "VIA Aa.Hh.Simon Herrera Farfan K- 8-B"
+    },
+    {
+      "name": "Hospedaje Chavez",
+      "address": "AV. La Costanera C-5 5"
+    },
+    {
+      "name": "Hospedaje Chavin",
+      "address": "CLLE Matara 215"
+    },
+    {
+      "name": "Hospedaje Conquista",
+      "address": "CLLE Saphi 726"
+    },
+    {
+      "name": "HOSPEDAJE COPACABANA",
+      "address": "Calle SICHI ROCA 129"
+    },
+    {
+      "name": "Hospedaje Coquimbo",
+      "address": "CLLE Coquimbo C-1"
+    },
+    {
+      "name": "Hospedaje Cusco Jungle",
+      "address": "CLLE San Pedro N° 128 128"
+    },
+    {
+      "name": "Hospedaje Cusco Tierra Del Sol",
+      "address": "CLLE Pueblo Joven Tiobamba L-1 L-1"
+    },
+    {
+      "name": "Hospedaje Cusi",
+      "address": "LT. Apv Simon Herrera Farfan B-8 B-8"
+    },
+    {
+      "name": "Hospedaje Deivico",
+      "address": "AV. Pachacutec 523"
+    },
+    {
+      "name": "Hospedaje Domingo",
+      "address": "AV. Alemania Federal Ll11-A- 2"
+    },
+    {
+      "name": "Hospedaje Don Pedrito",
+      "address": "AV. Costanera C-2"
+    },
+    {
+      "name": "Hospedaje Ebert",
+      "address": "CLLE San Antonio MZ I LT11-A1"
+    },
+    {
+      "name": "Hospedaje Eco Mapi",
+      "address": "AV. Pachacutec S/N S/N"
+    },
+    {
+      "name": "Hospedaje El Artesano",
+      "address": "CLLE Suytuccato 790"
+    },
+    {
+      "name": "Hospedaje El Callejon",
+      "address": "CLLE Manuel Alonso N° 300"
+    },
+    {
+      "name": "Hospedaje Elmer Z",
+      "address": "CLLE Calle Chaparro N° 155 155"
+    },
+    {
+      "name": "Hospedaje El Monarca",
+      "address": "CLLE Calle Pumapaccha N° 290 290"
+    },
+    {
+      "name": "Hospedaje El Peregrino",
+      "address": "CLLE Del Medio 121"
+    },
+    {
+      "name": "Hospedaje El Refugio",
+      "address": "AV. Luis Vallejos Santoni F-3 3"
+    },
+    {
+      "name": "Hospedaje El Tumi",
+      "address": "AV. Pachacutec Manz. 19 Lt. 01 19 01"
+    },
+    {
+      "name": "HOSPEDAJE ENMANUEL COCHITO CUSCO",
+      "address": "Calle SIETE CUARTONES 284 CENTRO HISTORICO CUSCO 2"
+    },
+    {
+      "name": "Hospedaje Eros",
+      "address": "CLLE Calle Obispo Mollinedo N° 116 116"
+    },
+    {
+      "name": "Hospedaje Familiar Hilda",
+      "address": "CLLE Educandas 351"
+    },
+    {
+      "name": "Hospedaje Familiar Princes",
+      "address": "AV. Pachacutec 414"
+    },
+    {
+      "name": "Hospedaje Fernando",
+      "address": "CLLE Chima 217 217"
+    },
+    {
+      "name": "Hospedaje Flores",
+      "address": "BL. Urb. Reyna De Belen 20 C"
+    },
+    {
+      "name": "Hospedaje Gaby",
+      "address": "CLLE Mayta Capac 107"
+    },
+    {
+      "name": "Hospedaje Gomez",
+      "address": "PRLG Prolongacion Av. Grau A-1"
+    },
+    {
+      "name": "Hospedaje Hatun Wasi",
+      "address": "AV. Luis Vallejo Santoni A-9 9"
+    },
+    {
+      "name": "Hospedaje Hispano",
+      "address": "CLLE Trinitarias 275"
+    },
+    {
+      "name": "Hospedaje Hospedate",
+      "address": "AV. Av. Collasuyo N° B8 Int. B Urb. Manuel Prado B8-B"
+    },
+    {
+      "name": "Hospedaje Huayruro Guest House",
+      "address": "AV. Huayruropata 1401 1401"
+    },
+    {
+      "name": "Hospedaje Imperial",
+      "address": "CLLE Nueva Baja 472"
+    },
+    {
+      "name": "HOSPEDAJE INCARROKCA",
+      "address": "Calle PERU 406"
+    },
+    {
+      "name": "Hospedaje Inticori",
+      "address": "VIA A.P.V. Wispampa Calle Marcos Zapaca L-1a"
+    },
+    {
+      "name": "Hospedaje Intillaqta",
+      "address": "AV. Av. Los Artesanos N° 203 - Urb. Las Orquideas 203"
+    },
+    {
+      "name": "Hospedaje Inti Wasi",
+      "address": "CLLE Alameda Los Artesanos 102"
+    },
+    {
+      "name": "Hospedaje Iquique Cusco",
+      "address": "CLLE La Recoleta 574"
+    },
+    {
+      "name": "Hospedaje Jairito",
+      "address": "AV. Pachacutec 404"
+    },
+    {
+      "name": "Hospedaje Jheka",
+      "address": "CLLE Calle Heroes Del Cenepa P-13 Urb. Santa Rosa P-13"
+    },
+    {
+      "name": "Hospedaje Kantus",
+      "address": "PRLG Malampata B-3"
+    },
+    {
+      "name": "Hospedaje La Boheme",
+      "address": "CLLE Carmen Alto Nº 269 San Blas 269"
+    },
+    {
+      "name": "Hospedaje La Gradita",
+      "address": "PRLG Av. De La Cultura A-2"
+    },
+    {
+      "name": "HOSPEDAJE LAS JOYAS DE SAN BLAS",
+      "address": "Calle PUMAPACCHA A 634"
+    },
+    {
+      "name": "HOSPEDAJE LAZARO",
+      "address": "AV. MANCO CAPAC B 008"
+    },
+    {
+      "name": "Hospedaje Los Angeles",
+      "address": "CLLE Belen Nº 915 915"
+    },
+    {
+      "name": "Hospedaje Los Angeles",
+      "address": "CLLE Los Angeles N° 1250 1250"
+    },
+    {
+      "name": "Hospedaje Los Angeles Del Rey",
+      "address": "CLLE Los Angeles N° 1250"
+    },
+    {
+      "name": "Hospedaje Los Pinos",
+      "address": "CLLE Calle Peru N° 504 504"
+    },
+    {
+      "name": "HOSPEDAJE LUCIO'S HOUSE",
+      "address": "Calle CHOQUECHACA 124"
+    },
+    {
+      "name": "Hospedaje Mantas",
+      "address": "CLLE Calle Manzanapata B-1 1 B-1"
+    },
+    {
+      "name": "Hospedaje Maracana",
+      "address": "CLLE Colquepata S/N"
+    },
+    {
+      "name": "Hospedaje M & G Rumis Inn",
+      "address": "CLLE Calle Pumapaccha N° 634 634"
+    },
+    {
+      "name": "Hospedaje Mi Descanso",
+      "address": "CLLE Manco Inca 309"
+    },
+    {
+      "name": "Hospedaje Mishki Puñuy",
+      "address": "AV. Tomas Tuyrotupa Nº 316 316"
+    },
+    {
+      "name": "Hospedaje Moquehua",
+      "address": "VIA Aa.Hh. Simon Herrera Farfan F-2"
+    },
+    {
+      "name": "Hospedaje Nina",
+      "address": "CLLE Aass Simon Herrera Farfan 10"
+    },
+    {
+      "name": "Hospedaje Nueva Vision",
+      "address": "AV. La Cultura 290"
+    },
+    {
+      "name": "Hospedaje Ñusta Pakana",
+      "address": "AV. Av. Centenario N° 629 629"
+    },
+    {
+      "name": "Hospedaje Ochoa",
+      "address": "AV. Garcilazo 703D"
+    },
+    {
+      "name": "Hospedaje Oro Verde",
+      "address": "CLLE Mariscal Castilla N° 100"
+    },
+    {
+      "name": "Hospedaje Pampawasi",
+      "address": "CLLE Meloc 500"
+    },
+    {
+      "name": "Hospedaje Premier",
+      "address": "PJ. Pumacchupan L-3 L-3"
+    },
+    {
+      "name": "Hospedaje Pumacchupan",
+      "address": "PJ. Pasaje Pumacchupan L-3 L-3"
+    },
+    {
+      "name": "HOSPEDAJE QORI MISKI",
+      "address": "JR. YAHUARA HUACAC 113"
+    },
+    {
+      "name": "Hospedaje Qory Anka",
+      "address": "AV. Pachacutec 120 120"
+    },
+    {
+      "name": "HOSPEDAJE QORY KILLA",
+      "address": "AV. HERMANOS AYAR 203"
+    },
+    {
+      "name": "HOSPEDAJE QUIPU",
+      "address": "JR. YAHUARHUACAQ 209"
+    },
+    {
+      "name": "HOSPEDAJE RAICES MACHUPICCHU",
+      "address": "VIA LOS ARTESANOS 201 LAS ORQUIDEAS"
+    },
+    {
+      "name": "Hospedaje Restaaurant Pachacutec",
+      "address": "CLLE Ollanta I-18 Urb. Bancopata 18"
+    },
+    {
+      "name": "Hospedaje Rey David",
+      "address": "CLLE Calle Peru N° 414 414"
+    },
+    {
+      "name": "Hospedaje Samay Wasi Inn",
+      "address": "CLLE Calle Garcilazo De La Vega N°516, Tercer Piso"
+    },
+    {
+      "name": "Hospedaje San Martin",
+      "address": "CLLE San Martin Nº203 203"
+    },
+    {
+      "name": "Hospedaje Sasarumi",
+      "address": "VIA Ppjj Chocco B-3 Av Luis Vallejo Santoni"
+    },
+    {
+      "name": "Hospedaje Señor De Huanca",
+      "address": "VIA Aahh Simon Herrera B-5"
+    },
+    {
+      "name": "Hospedaje Sol Naciente",
+      "address": "AV. Velasco Astete 22 F"
+    },
+    {
+      "name": "Hospedaje Sucre",
+      "address": "CLLE Sucre 218 218"
+    },
+    {
+      "name": "Hospedaje Tarvos Cusco",
+      "address": "CLLE San Agustin 224"
+    },
+    {
+      "name": "Hospedaje Terminal",
+      "address": "PJ. Indoamericana K2 7"
+    },
+    {
+      "name": "HOSPEDAJE TERMINAL",
+      "address": "VIA URB. REYNA DE BELEN MZ.B LT.07"
+    },
+    {
+      "name": "Hospedaje Tu Hogar",
+      "address": "CLLE Chihuampata N° 548 548"
+    },
+    {
+      "name": "Hospedaje Turístico Recoleta",
+      "address": "Esq. Prol. Recoleta y Jr. Pumacahua 160"
+    },
+    {
+      "name": "HOSPEDAJE VINOCANCHON",
+      "address": "VIA URB RETAMALES G1"
+    },
+    {
+      "name": "Hospedaje Waldos",
+      "address": "CLLE Calle Peru N° 608 608"
+    },
+    {
+      "name": "Hospedaje Wasicha",
+      "address": "AV. Av. Collasuyo N° A-5 A 5"
+    },
+    {
+      "name": "Hospedaje Wayky",
+      "address": "AV. Luis Vallejo Santoni I-7 7"
+    },
+    {
+      "name": "Hospedaje Wayras",
+      "address": "CLLE Calle Nueva Alta N° 451 451"
+    },
+    {
+      "name": "Hostal Alameda",
+      "address": "AV. Parque Industrial I-1"
+    },
+    {
+      "name": "HOSTAL APU WASI",
+      "address": "Calle BELEN 592"
+    },
+    {
+      "name": "HOSTAL GRAU",
+      "address": "AV. GRAU E-8 8"
+    },
+    {
+      "name": "HOSTAL KERO'S",
+      "address": "Calle CONCEBIDAYOC Nº 192-A 192 A"
+    },
+    {
+      "name": "HOSTAL LUZERNA",
+      "address": "AV. BAJA 205"
+    },
+    {
+      "name": "HOSTAL MADRE DE DIOS",
+      "address": "PJ. PJE. RAMON CASTILLA N° 120 120"
+    },
+    {
+      "name": "HOSTAL PAKARINA",
+      "address": "AV. PACHACUTEQ 803"
+    },
+    {
+      "name": "HOSTAL PISCO & SOUL",
+      "address": "Calle CARMEN ALTO 294"
+    },
+    {
+      "name": "HOSTAL QORIKILLA",
+      "address": "PJ. PASÑAHUARCUNA -KILLICHAPATA 1 C"
+    },
+    {
+      "name": "Hostel Casa Imperial Inn",
+      "address": "CLLE Amargura 130"
+    },
+    {
+      "name": "HOSTEL INKAS PALACE HUAYNA CAPAC.",
+      "address": "AV. HUAYNA CAPAC 224"
+    },
+    {
+      "name": "Hostel Shlomi Cusco",
+      "address": "CLLE Chaparro Nº291 291"
+    },
+    {
+      "name": "HOTEL AMERINDIA",
+      "address": "Calle CHAPARRO 170"
+    },
+    {
+      "name": "HOTEL CASA BLANCA CUSCO",
+      "address": "Calle TECTE 218"
+    },
+    {
+      "name": "HOTEL CASA DEL SOL",
+      "address": "AV. IMPERIO DE LOS INCAS 608"
+    },
+    {
+      "name": "Hotel Colquewasi",
+      "address": "CLLE Calle Queshua N° 210 Int. B-5"
+    },
+    {
       "name": "Hotel Cusco Boutique",
       "address": "Calle Teqsecocha 566"
     },
     {
-      "name": "Hotel Royal Qosqo",
-      "address": "Calle Teqsecocha 002"
+      "name": "Hotel Ferré Machupicchu",
+      "address": "Av. Imperio de los Incas 634"
+    },
+    {
+      "name": "HOTEL GARCILASO II",
+      "address": "Calle GARCILASO 233"
+    },
+    {
+      "name": "HOTEL HACIENDA CUSCO PLAZA",
+      "address": "PZA. REGOCIJO 299"
+    },
+    {
+      "name": "HOTEL HAMPTON BY HILTON CUSCO",
+      "address": "AV. TULLUMAYU 227"
+    },
+    {
+      "name": "Hotel Kenamari",
+      "address": "Av. Pardo 769-B"
+    },
+    {
+      "name": "Hotel Koyllur",
+      "address": "Calle Pumapaccha- 243"
+    },
+    {
+      "name": "HOTEL LOS CISNES DE MARSANO",
+      "address": "AV. PARDO 557"
+    },
+    {
+      "name": "HOTEL MABEY CUSCO",
+      "address": "AV. TACNA 316"
+    },
+    {
+      "name": "Hotel Mabey Palacio Imperial Cusco",
+      "address": "Av. Tacna 316"
+    },
+    {
+      "name": "HOTEL MAMASARA PUEBLO",
+      "address": "Calle WAKANKI E1"
+    },
+    {
+      "name": "HOTEL MONTECRISTO CUSCO",
+      "address": "Calle CHOQUECHAKA 320"
+    },
+    {
+      "name": "HOTEL MOTTO BY HILTON",
+      "address": "Calle RUINAS 502"
+    },
+    {
+      "name": "HOTEL MUSEO CUSCO",
+      "address": "AV. MANCO CAPAC 420 CI. DISTRITO WANCHAQ DISTRITO WANCHAQ"
+    },
+    {
+      "name": "HOTEL PLATINIUM PALACE",
+      "address": "VIA URB. REYNA DE BELEN B-6"
+    },
+    {
+      "name": "Hotel Plaza de Armas",
+      "address": "Portal Mantas 114"
+    },
+    {
+      "name": "HOTEL RAYMI",
+      "address": "Calle SAN AGUSTIN 371"
+    },
+    {
+      "name": "HOTEL ROYAL QOSQO",
+      "address": "Calle TECSECOCHA 2"
+    },
+    {
+      "name": "HOTEL SAN AGUSTIN EL DORADO",
+      "address": "AV. EL SOL 395"
+    },
+    {
+      "name": "HOTEL SUEÑOS DEL INCA",
+      "address": "Calle WARANKALLKI 185"
+    },
+    {
+      "name": "HUASCARAN CASA BOUTIQUE",
+      "address": "Calle CARMEN BAJO 257"
+    },
+    {
+      "name": "HUAYNAPATA",
+      "address": "Calle HUAYNAPATA 369"
+    },
+    {
+      "name": "Huayruro Hostel",
+      "address": "AV. Huayruropata-- 1401"
+    },
+    {
+      "name": "ICHI PALACE HOSPEDAJE",
+      "address": "Calle GARCILASO DE LA VEGA 512"
+    },
+    {
+      "name": "Iguazu",
+      "address": "AV. Infancia 442 2A"
+    },
+    {
+      "name": "ILLA HOTEL",
+      "address": "Calle CARMEN ALTO N° 166 166"
+    },
+    {
+      "name": "ILLARY INN",
+      "address": "Calle CALLE KORI WAKANKI B-4 URB. LAS ORQUIDEAS B-4"
+    },
+    {
+      "name": "ILLA'S INN",
+      "address": "AV. HUASCAR N°224-B 224"
+    },
+    {
+      "name": "IMPERIAL CUSCO HOTEL",
+      "address": "AV. CENTENARIO 741"
+    },
+    {
+      "name": "Imperio Dorado",
+      "address": "CLLE Bolivar 642 H 642 H"
+    },
+    {
+      "name": "Imperio Machupicchu",
+      "address": "CLLE Wiñaywayna B- 3"
+    },
+    {
+      "name": "Incama Hostel",
+      "address": "CLLE Chaparro 121"
+    },
+    {
+      "name": "Inca Wasi Plaza",
+      "address": "PO. De Panes 147"
+    },
+    {
+      "name": "Independencia",
+      "address": "JR. Junin Q-7 Urb. Independencia 7"
+    },
+    {
+      "name": "Inka",
+      "address": "CLLE Suytuccato 848"
+    },
+    {
+      "name": "Inka Home Rube",
+      "address": "AV. Pachacutec Mz.13 Lot. 11 N° 202 202"
+    },
+    {
+      "name": "Inkantu Inn",
+      "address": "CLLE Tandapata 670"
+    },
+    {
+      "name": "INKARRI",
+      "address": "Calle COLLACALLE 204"
+    },
+    {
+      "name": "INKARRI REGOCIJO",
+      "address": "PZA. REGOCIJO 261"
+    },
+    {
+      "name": "INKAS",
+      "address": "AV. MANCO CAPAC 612 B"
+    },
+    {
+      "name": "INKASABIOS",
+      "address": "Calle TUPAC YUPANQUI 254"
+    },
+    {
+      "name": "Inkas Hostel",
+      "address": "CLLE San Agustin 212"
+    },
+    {
+      "name": "Inkas´ Inn",
+      "address": "CLLE Saphi 2do Piso 652"
+    },
+    {
+      "name": "INKAS INN CUSCO",
+      "address": "LT. MZA K LOTE 11 11"
+    },
+    {
+      "name": "Inkaspacha Hostel",
+      "address": "CLLE Matara N° 288 288"
+    },
+    {
+      "name": "Inka´S Stone Boutique",
+      "address": "CLLE Fierro 285"
+    },
+    {
+      "name": "INKA SUYOS",
+      "address": "AV. MANCO CAPAC 01"
+    },
+    {
+      "name": "Inkas Wasi",
+      "address": "CLLE Lechugal 371, Ii Nivel 371 2 PISO"
+    },
+    {
+      "name": "Inkatambo",
+      "address": "CLLE Huanacauri G - 24"
+    },
+    {
+      "name": "Inkatambo Lopez",
+      "address": "AV. Peru 513"
+    },
+    {
+      "name": "Inka Tambos",
+      "address": "VIA Apv. Sarihuaylla Grande Mz N Lote L4"
+    },
+    {
+      "name": "INKATARI",
+      "address": "Calle CONCEPCION 339"
+    },
+    {
+      "name": "Inka Town",
+      "address": "CLJ, Las Orquideas Mza. 12 Lote. C"
+    },
+    {
+      "name": "Inka Walker",
+      "address": "CLLE Santa Catalina 380"
+    },
+    {
+      "name": "INKAWASI",
+      "address": "LT. AAHH SIMON HERRERA H 2"
+    },
+    {
+      "name": "Inka Wild Hostel",
+      "address": "CLLE Calle Matara N° 261 261"
+    },
+    {
+      "name": "Inkayra",
+      "address": "AV. Ejercito 270"
+    },
+    {
+      "name": "Inti Awki Ii",
+      "address": "AV. Imperio De Los Incas 116"
+    },
+    {
+      "name": "Inti Garden Cusco Boutique Hostel",
+      "address": "CLLE Cuesta Santa Ana 644"
+    },
+    {
+      "name": "Inti House",
+      "address": "AV. Pachacuteq N°402 402"
+    },
+    {
+      "name": "Inti Inka",
+      "address": "LT. Apv Simon Herrera Farfan C-3 C-3"
+    },
+    {
+      "name": "Inti Inn Machupicchu",
+      "address": "AV. Pachacutec Mza 17 Lote 8"
+    },
+    {
+      "name": "Intikahuarina Bed & Breakfast",
+      "address": "CLLE Intikahuarina N° 619 619"
+    },
+    {
+      "name": "Inti Kuntur - Terrazas de Luna",
+      "address": "Wiracocha 204"
+    },
+    {
+      "name": "Intillaqta Machupicchu",
+      "address": "AV. Los Artesanos 203"
+    },
+    {
+      "name": "Intipakarek",
+      "address": "AV. Hermanos Ayar S/N"
+    },
+    {
+      "name": "Intipakarina",
+      "address": "CLLE San Bernardo 122"
+    },
+    {
+      "name": "Inti Punku",
+      "address": "VIA Urb. Las Orquideas M-24"
+    },
+    {
+      "name": "Inti Punku Inn",
+      "address": "ALM. Las Orquideas M 23 17"
+    },
+    {
+      "name": "Inti Punku Machupicchu",
+      "address": "VIA Mza. M, Lote 24"
+    },
+    {
+      "name": "INTI PUNKU MACHUPICCHU HOTEL & SUITES",
+      "address": "VIA URB. LASORQUIDEAS M-24 LOTE 3 24"
+    },
+    {
+      "name": "Intiquilla",
+      "address": "VIA Urb. Las Orquideas A-7"
+    },
+    {
+      "name": "Intiwasi",
+      "address": "MLC. Riveras Del Rio Aguas Calientes 23"
+    },
+    {
+      "name": "INTI WASY",
+      "address": "Calle DEL MEDIO 134"
+    },
+    {
+      "name": "INTIWATANA BOUTIQUE",
+      "address": "Calle AFLIGIDOS 120"
+    },
+    {
+      "name": "INTI WAYRA",
+      "address": "Calle WAKANKI 402"
+    },
+    {
+      "name": "Intro Hostels",
+      "address": "CLLE Cuesta Santa Ana 515"
+    },
+    {
+      "name": "Inversiones Artischokche Aschock Sociedad Anonima Cerrada",
+      "address": "CLLE Atocsaycuchi 594"
+    },
+    {
+      "name": "Inversiones Inkas Land S.A.C.",
+      "address": "CLLE Chaska Tika 111 Urb. Las Orquideas 111"
+    },
+    {
+      "name": "INVERSIONES VALERIA & SEÑOR DEL NEVADO S.R.L.",
+      "address": "VIA URB. TTIO Z1-3 AV. JORGE CHAVEZ Z1-3"
+    },
+    {
+      "name": "Inversiones Wiñaywayna S.A.",
+      "address": "VIA San Blas - Siete Angelitos 640 644"
+    },
+    {
+      "name": "INYAWASI",
+      "address": "Calle CALLE, CORICALLE, LOS INKAS K7"
+    },
+    {
+      "name": "Jamanccay",
+      "address": "BL. Tacna 313"
+    },
+    {
+      "name": "Janqui",
+      "address": "PJ. Ccapac Yupanqui C-8 8"
+    },
+    {
+      "name": "Javier Alexis Paucar Quecano",
+      "address": "VIA Ppjj Ttiobamba I-10"
+    },
+    {
+      "name": "JHON",
+      "address": "JR. MAYTA CCAPAC 103 103"
+    },
+    {
+      "name": "JHON FRANCLIN HUILLCA FERNANDEZ",
+      "address": "Calle HEROES DEL CENEPA"
+    },
+    {
+      "name": "JOAQUIN",
+      "address": "AV. JORGE CHAVEZ Z2-12-URB. TTIO 12"
+    },
+    {
+      "name": "JOE INN",
+      "address": "JR. MAYTA CCAPAC"
+    },
+    {
+      "name": "Johan Y Jp",
+      "address": "VIA Urb.Centenario Banco De Credito E 4"
+    },
+    {
+      "name": "Jorgito",
+      "address": "VIA Ttio Mz. A-3 Lote 12"
+    },
+    {
+      "name": "Jose Manuel",
+      "address": "AV. La Cultura 201 1313"
+    },
+    {
+      "name": "J Puma",
+      "address": "LT. Urb. Tupac Amaru Mz A-1 Lote 2"
+    },
+    {
+      "name": "Juchuy Wasi",
+      "address": "CLLE Peru N° 506 506 B"
+    },
+    {
+      "name": "JULIA'S",
+      "address": "Calle APV. AGUA BUENA F 4 B"
+    },
+    {
+      "name": "Julio`S",
+      "address": "CLLE Manzanapata Nº 521 521"
+    },
+    {
+      "name": "JW Marriott El Convento Cusco",
+      "address": "Ruinas 432"
+    },
+    {
+      "name": "JW MARRIOTT HOTEL CUSCO",
+      "address": "Calle RUINAS 432 432"
+    },
+    {
+      "name": "Kallpa Inka",
+      "address": "CLLE Choquechaca 188"
+    },
+    {
+      "name": "Kantu",
+      "address": "CLLE Garcilaso 110"
+    },
+    {
+      "name": "KANTU HOSPEDAJE",
+      "address": "Calle HILARIO MENDIVIL a-3"
+    },
+    {
+      "name": "KANTU PROGRESO INN",
+      "address": "JR. QUISPICANCHIS B 6 A PROGRESO"
+    },
+    {
+      "name": "KAPAC INN",
+      "address": "AV. HUAYNA CAPAC 210"
+    },
+    {
+      "name": "KAPAC INN SAN BLAS",
+      "address": "Calle PUMA PACCHA 243"
+    },
+    {
+      "name": "KAPACÑAN",
+      "address": "Calle HUAYRACCALLE N° 15 15"
+    },
+    {
+      "name": "KAROMA",
+      "address": "JR. MAYTA CAPAC 801 CI. MACHUPICCHU PUEBLO ESQUINA MAYTA CAPAC CON HERMANOS AYAR"
+    },
+    {
+      "name": "KASAS DEL INKA MACHUPICCU",
+      "address": "Calle INCA YUPANQUI 104"
+    },
+    {
+      "name": "Kaypacha Lodge",
+      "address": "CLLE Calle Saphi N° 847 847"
+    },
+    {
+      "name": "Keros",
+      "address": "CLLE Obispo Mollinedo 289 289"
+    },
+    {
+      "name": "Keros",
+      "address": "AV. Hermanos Ayar 1303"
+    },
+    {
+      "name": "Keros Inn",
+      "address": "AV. Hermanos Ayar N° 1303 1303"
+    },
+    {
+      "name": "Khuyay Hostel",
+      "address": "BL. Urb. El Ovalo C-10"
+    },
+    {
+      "name": "Killa",
+      "address": "JR. Alianza B-4a"
+    },
+    {
+      "name": "Killa Chaska",
+      "address": "AV. Choquechaca 216"
+    },
+    {
+      "name": "Killahouse",
+      "address": "AV. Tullumayo 279 1"
+    },
+    {
+      "name": "KILLA HOUSE",
+      "address": "AV. PACHACUTEC 705"
+    },
+    {
+      "name": "Killa Inn",
+      "address": "BL. Asent. Humano Simon Herrera G-4"
+    },
+    {
+      "name": "Killa Inn",
+      "address": "AV. Imperio De Los Incas Nº 5"
+    },
+    {
+      "name": "Killa Inn Cusco",
+      "address": "CLLE Suecia 575"
+    },
+    {
+      "name": "KILLARI MACHUPICCHU",
+      "address": "Calle WIRACOCHA 102 WIRACOCHA"
+    },
+    {
+      "name": "Killa Wasi",
+      "address": "CLLE Tecsecocha 474"
+    },
+    {
+      "name": "Killipata",
+      "address": "CLLE Killichapata 238"
+    },
+    {
+      "name": "KIMSA HOTEL",
+      "address": "Calle CHOQUECHACA Nª 320 320"
+    },
+    {
+      "name": "Kokoa",
+      "address": "CLLE Tecsecocha Nº 490 490 B-1"
+    },
+    {
+      "name": "Kokopelli Hostel",
+      "address": "Calle San Andres 260"
+    },
+    {
+      "name": "Kokos House",
+      "address": "CLLE Quera 294 294"
+    },
+    {
+      "name": "Kori Gems Inn",
+      "address": "CLLE Huaynapata 358"
+    },
+    {
+      "name": "KORY AYLLU BK",
+      "address": "VIA APV. SOL NACIENTE EN AV. VELASCO ASTETE"
+    },
+    {
+      "name": "KOYLLUR INN",
+      "address": "Calle PUMAPACCHA 243"
+    },
+    {
+      "name": "Kuna Del Inka",
+      "address": "CLLE Calle Meloc N° 445 445"
+    },
+    {
+      "name": "KUNAN",
+      "address": "AV. TULLUMAYU 267"
+    },
+    {
+      "name": "Kuntur Pacha",
+      "address": "AV. Arcopata 357"
+    },
+    {
+      "name": "Kurumi",
+      "address": "CLLE Arco Iris 488 488"
+    },
+    {
+      "name": "Kusipakari",
+      "address": "CLLE Meson De La Estrella 120"
+    },
+    {
+      "name": "KUSKA",
+      "address": "Calle HUAYNAPATA 245"
+    },
+    {
+      "name": "KUSKA HOME BOUTIQUE",
+      "address": "Calle ATOQSAYCUCHI 670"
+    },
+    {
+      "name": "KUSKA HOME CUSCO",
+      "address": "PJ. LAS GARDENIAS E-12 MARISCAL GAMARRA"
+    },
+    {
+      "name": "Kutimuy Puriq",
+      "address": "AV. Huascar 230"
+    },
+    {
+      "name": "KUTTI WASI",
+      "address": "VIA CALLE KURKURPATA 230 SAN BLAS"
+    },
+    {
+      "name": "La Cabaña",
+      "address": "CLLE Perú 431"
+    },
+    {
+      "name": "La Cabaña",
+      "address": "AV. Pachacutec Mza 20 Lote3"
+    },
+    {
+      "name": "La Campiña",
+      "address": "PRLG Bolivar - 8"
+    },
+    {
+      "name": "La Casa Azul",
+      "address": "CLLE Aymuraypata Tican 105"
+    },
+    {
+      "name": "La Casa De Don Ignacio",
+      "address": "AV. Pardo 954 954"
+    },
+    {
+      "name": "La Casa De Fray Bartolome",
+      "address": "AV. Av. Tullumayo N°465 465"
+    },
+    {
+      "name": "LA CASA DE FRAY BARTOLOME",
+      "address": "AV. TULLUMAYO N° 465 465"
+    },
+    {
+      "name": "La Casa De Gloria",
+      "address": "AV. Residencial La Campiña- D - La Cultura (Prolong) 6"
+    },
+    {
+      "name": "La Casa Del Arriero",
+      "address": "CLLE Kurkupata 122"
+    },
+    {
+      "name": "La Casa Del Inca",
+      "address": "CLLE Resbalosa 410"
+    },
+    {
+      "name": "La Casa De Los Cerezos",
+      "address": "CLLE Suytuccatu 681"
+    },
+    {
+      "name": "La Casa De Mi Abuelo",
+      "address": "CLLE Nueva Alta Nº 785 785"
+    },
+    {
+      "name": "LA CASA DE SELENQUE",
+      "address": "Calle LORETO 115"
+    },
+    {
+      "name": "La Casa Escondida Chincanawasi",
+      "address": "Pumacurco 635"
+    },
+    {
+      "name": "La Casona de Awaqpinta",
+      "address": "Ahuacpinta 539"
+    },
+    {
+      "name": "LA CASONA REAL",
+      "address": "Calle PROCURADORES 354"
+    },
+    {
+      "name": "La Escala Guest House",
+      "address": "AV. Av. Pardo N° 847 847"
+    },
+    {
+      "name": "La Estancia De La Abuela",
+      "address": "LT. Urb. El Ovalo B-4"
+    },
+    {
+      "name": "La Hamaca",
+      "address": "CLLE Presbitero Andres Garcia 1-A 1"
+    },
+    {
+      "name": "LA JOYA IMPERIAL",
+      "address": "Calle MATARA 241"
+    },
+    {
+      "name": "La Nuit Hospedaje Turistico",
+      "address": "AV. Collasuyo F-1"
+    },
+    {
+      "name": "LA PACCHA",
+      "address": "AV. SOL 1436"
+    },
+    {
+      "name": "La Pequeña Casita",
+      "address": "AV. Hermanos Ayar 703"
+    },
+    {
+      "name": "La Posada De Huascar",
+      "address": "AV. Huascar 305"
+    },
+    {
+      "name": "La Posada Del Abuelo",
+      "address": "AV. Pardo 975"
+    },
+    {
+      "name": "La Posada Del Sol",
+      "address": "AV. Antonio Lorena 98"
+    },
+    {
+      "name": "La Posada del Viajero",
+      "address": "Santa Catalina Ancha 366"
+    },
+    {
+      "name": "LA RAMBLA",
+      "address": "Calle RECOLETA ANGOSTA N° 679"
+    },
+    {
+      "name": "LARAMI",
+      "address": "Calle ALFREDO YEPEZ MIRANDA MZA B1-A"
+    },
+    {
+      "name": "L´Arvergo Della Nonna",
+      "address": "CLLE Tecsecocha 155"
+    },
+    {
+      "name": "Las Orquideas",
+      "address": "CLLE Saphi 851"
+    },
+    {
+      "name": "LAS ROCAS",
+      "address": "AV. PACHACUTEQ 812"
+    },
+    {
+      "name": "Laura",
+      "address": "CLLE Tecsecocha 155 0155"
+    },
+    {
+      "name": "Leading Company Myjw S.A.C",
+      "address": "VIA Urb.Mariscal Gamarra E-12"
+    },
+    {
+      "name": "Lima",
+      "address": "CLLE Lima Mz. A Lt. 36 36"
+    },
+    {
+      "name": "Llipimpac",
+      "address": "CLLE Limacpampa Chico 400"
+    },
+    {
+      "name": "Llipimpac Guesthouse",
+      "address": "Plazoleta Limacpampa Chico 400"
+    },
+    {
+      "name": "Loki Hostel",
+      "address": "CLLE Cuesta Santa Ana N° 601 601"
+    },
+    {
+      "name": "Lorena",
+      "address": "AV. Antonio Lorena 100"
+    },
+    {
+      "name": "Loreto Boutique",
+      "address": "CLLE Loreto Nº 115 Interior 115"
+    },
+    {
+      "name": "Loreto Boutique",
+      "address": "CLLE Loreto N°115 115"
+    },
+    {
+      "name": "Los Andes De America",
+      "address": "Calle Garcilaso 150"
+    },
+    {
+      "name": "Los Andes Inn",
+      "address": "AV. Urb. Ttio C3-8"
+    },
+    {
+      "name": "LOS ANGELES",
+      "address": "AV. GRAU Nº 895 895"
+    },
+    {
+      "name": "Los Angeles",
+      "address": "LT. U. V. Villa Del Sol A - 8"
+    },
+    {
+      "name": "Los Angeles",
+      "address": "CLJ, Peru 411"
+    },
+    {
+      "name": "Los Angeles B&B",
+      "address": "CLLE Tecsecocha 474"
+    },
+    {
+      "name": "Los Apus Hotel & Mirador",
+      "address": "Atocsaycuchi 515"
+    },
+    {
+      "name": "Los Aticos B&B",
+      "address": "CLLE Quera N°253 253"
+    },
+    {
+      "name": "LOS CAMINANTES",
+      "address": "Calle IMPERIO DE LOS INCAS 140"
+    },
+    {
+      "name": "Los Chankas",
+      "address": "AV. Simon Herrera"
+    },
+    {
+      "name": "Los Chankas Ii",
+      "address": "CLLE Choquequirao Q-10 Apv. Surihuaylla Grande"
+    },
+    {
+      "name": "Los Incas",
+      "address": "AV. Los Incas 1032 1032"
+    },
+    {
+      "name": "Los Perales",
+      "address": "CLLE Quiscapata 559"
+    },
+    {
+      "name": "LOS PORTALES",
+      "address": "AV. EL SOL 602"
+    },
+    {
+      "name": "LOS PORTALES",
+      "address": "Calle MATARA 322"
+    },
+    {
+      "name": "LOS PORTALES DE TARMA",
+      "address": "AV. AV. EL SOL 602 602"
+    },
+    {
+      "name": "Los Retamales",
+      "address": "AV. Urb. Reyna De Belen C-19 C 19"
+    },
+    {
+      "name": "Los Sauces",
+      "address": "LT. Urb. Los Sauces B-2"
+    },
+    {
+      "name": "LP Los Portales Cusco",
+      "address": "Av. El Sol 602"
+    },
+    {
+      "name": "Luan La Casona",
+      "address": "CLLE Atoqsaycuchi 670"
+    },
+    {
+      "name": "LUCERITO",
+      "address": "AV. SOL 524"
+    },
+    {
+      "name": "Lucero",
+      "address": "CLJ, Prolg. Av. Cusco 145"
+    },
+    {
+      "name": "Luna Muna",
+      "address": "AV. Pachacutec N° 806 806"
+    },
+    {
+      "name": "LUZ GARDEN MACHUPICCHU",
+      "address": "Calle --- 109 AS. AYMURAYPA TIKAN"
+    },
+    {
+      "name": "Lyas House",
+      "address": "CLLE Ollanta Lt.5 M-6"
+    },
+    {
+      "name": "MACHU PICCHU",
+      "address": "Calle WIRACOCHA N°100 100"
+    },
+    {
+      "name": "Machupicchu",
+      "address": "AV. Imperio De Los Incas 520"
+    },
+    {
+      "name": "Machupicchu Dream",
+      "address": "CLLE Urb. Las Orquideas D-1"
+    },
+    {
+      "name": "Machupicchu Eco Inn",
+      "address": "CLLE Aymuraypa Tikan N°112 112"
+    },
+    {
+      "name": "Machupicchu Guest House",
+      "address": "Inka Yupanqui 104"
+    },
+    {
+      "name": "Machupicchu House B&B",
+      "address": "AV. Av. Daniel Paiva, Apv. Reina De Belen"
+    },
+    {
+      "name": "MACHUPICCHU INN",
+      "address": "ALM. LOS ARTESANOS 203"
+    },
+    {
+      "name": "MACHUPICCHU INN (EL MAPI)",
+      "address": "AV. PACHACUTEC 109"
+    },
+    {
+      "name": "MACHUPICCHU LODGING",
+      "address": "AV. AV. PACHACUTEC 602 602"
+    },
+    {
+      "name": "MACHUPICCHU PUEBLO HOTEL",
+      "address": "VIA LINEA FERREA VIA FERREA KM.110"
+    },
+    {
+      "name": "MACHU PICCHU SANCTUARY LODGE.",
+      "address": "CAR. HIRAM BIGHAM KM 7.5"
+    },
+    {
+      "name": "Machupichu",
+      "address": "CLLE Imperio De Los Incas 127"
+    },
+    {
+      "name": "MACHUPICHU LAND",
+      "address": "Calle WAKANKI 502"
+    },
+    {
+      "name": "Madre Tierra",
+      "address": "CLLE Atocsaycuchi 647"
+    },
+    {
+      "name": "MADRID",
+      "address": "Calle CHIMA 120"
+    },
+    {
+      "name": "Magaly",
+      "address": "CLLE Saphi 739-2"
+    },
+    {
+      "name": "Magia Verde",
+      "address": "AV. Pardo 651"
+    },
+    {
+      "name": "Mallmanya Inn",
+      "address": "AV. Av. Del Ejercito 1630"
+    },
+    {
+      "name": "Mallqui",
+      "address": "CLLE Nueva Alta N° 444 444"
+    },
+    {
+      "name": "Mamasara Hotel",
+      "address": "Saphy 875"
+    },
+    {
+      "name": "Mama Simona Aguas Calientes",
+      "address": "CLLE Aymuraypa Tikan 104 - Aguas Calientes 104"
+    },
+    {
+      "name": "Mamma Cusco Hostel",
+      "address": "CLLE Alabado 536"
+    },
+    {
+      "name": "Mamnecer Los Rosales",
+      "address": "CLLE Mariscal Gamarra 508"
+    },
+    {
+      "name": "Manco Ccapac",
+      "address": "CLLE Manco Capac Frente A Iglesia Virgen De Fatima) 605"
+    },
+    {
+      "name": "Manco I",
+      "address": "AV. Manco Ccapac 529"
+    },
+    {
+      "name": "Mansion De La Jeunesse",
+      "address": "PJ. Grace Altura Cdra 51 De Av El Sol S/N"
+    },
+    {
+      "name": "MANTAS",
+      "address": "AV. GRAU 895"
+    },
+    {
+      "name": "Manto Inka",
+      "address": "CLLE Maquez Nº 208 208"
+    },
+    {
+      "name": "MANTU BOUTIQUE",
+      "address": "Calle SINCHI ROCA 114"
+    },
+    {
+      "name": "MAPI GARDENS",
+      "address": "AV. QORI WAKANKI 210"
+    },
+    {
+      "name": "MAPILAND",
+      "address": "AV. HERMANOS AYAR 1003"
+    },
+    {
+      "name": "MARANI",
+      "address": "Calle CARMEN ALTO 194"
+    },
+    {
+      "name": "Marcanay",
+      "address": "PJ. San Jose U-2 2"
+    },
+    {
+      "name": "Marces",
+      "address": "JR. Abel Landeo Ñ-1a"
+    },
+    {
+      "name": "Marco Wasi",
+      "address": "PQ. Selva Alegre N° 103 Barrio Wiñaywayna 103"
+    },
+    {
+      "name": "Marco Wasi San Blas",
+      "address": "CLLE Calle Tandapata N°670 San Blas 670"
+    },
+    {
+      "name": "MARGARITA",
+      "address": "AV. EL SOL 480"
+    },
+    {
+      "name": "Margaritas House",
+      "address": "CLLE Chaska Tica"
+    },
+    {
+      "name": "Margaritas House Machypicchu E.I.R.L.",
+      "address": "CLLE Calle Chasca Tica 107 - Urb. Las Orquideas 107"
+    },
+    {
+      "name": "Maria Antoñeta Bocangel Rodriguez",
+      "address": "CLLE Inticcahuarina 617"
+    },
+    {
+      "name": "MARIOS",
+      "address": "VIA MZA. A LOTE. 7"
+    },
+    {
+      "name": "Marlon",
+      "address": "CLLE Nueva Baja 496"
+    },
+    {
+      "name": "MARLUC",
+      "address": "VIA URB. LAS ORQUIDESAS CALLE MZ. D LT. 11"
+    },
+    {
+      "name": "Marqueses",
+      "address": "CLLE Garcilaso 256"
+    },
+    {
+      "name": "Marrioss",
+      "address": "AV. Luis Vallejo Santoni I - 10"
+    },
+    {
+      "name": "Matara",
+      "address": "CLLE Matara 265"
+    },
+    {
+      "name": "MAYTAQ WASI",
+      "address": "Calle SANTA CATALINA ANCHA 342"
+    },
+    {
+      "name": "MELANY",
+      "address": "AV. HUAYRUROPATA 1228"
+    },
+    {
+      "name": "MERIDIAN",
+      "address": "PRLG LA CULTURA 1409"
+    },
+    {
+      "name": "MESON",
+      "address": "AV. TOMAS TUYRUTUPA 4-A"
+    },
+    {
+      "name": "Mestas",
+      "address": "VIA Urb. Bancopata Av. Sucre D-7b 7"
+    },
+    {
+      "name": "Midori",
+      "address": "CLLE Ataud 204 204"
+    },
+    {
+      "name": "Miguel Angel",
+      "address": "CLLE Peru 506 B-2"
+    },
+    {
+      "name": "MILAN",
+      "address": "AV. COSTANERA"
+    },
+    {
+      "name": "Milan",
+      "address": "CLLE Trinitarias Nº 237. 237"
+    },
+    {
+      "name": "Milhouse Hostel",
+      "address": "CLLE Quera N° 270 270"
+    },
+    {
+      "name": "Miracle Inn",
+      "address": "AV. Huascar 102"
+    },
+    {
+      "name": "Mirador",
+      "address": "CLLE Ahuacpinta 798 798"
+    },
+    {
+      "name": "Mirador De San Blas",
+      "address": "CLLE Chihuampata N° 515- San Blas 515"
+    },
+    {
+      "name": "MIRADOR LOS APUS",
+      "address": "Calle ATOQSAYCUCHI 515"
+    },
+    {
+      "name": "Miraflores",
+      "address": "AV. Costanera Aahh Simon Herrera A-3 3 A"
+    },
+    {
+      "name": "Miski Riqchariy",
+      "address": "AV. Tullumayo Frente Al Colegio La Salle 784"
+    },
+    {
+      "name": "Misky Puñoy",
+      "address": "CLLE Urb. Ttio S-1-1"
+    },
+    {
+      "name": "Misters Inkas",
+      "address": "AV. Manco Caqpac Nº 434 434"
+    },
+    {
+      "name": "Misters Inkas Inn Palace",
+      "address": "AV. Tullumayo Nº 548 548"
+    },
+    {
+      "name": "MISTICO SANBLAS",
+      "address": "Calle 7 ANGELITOS 640"
+    },
+    {
+      "name": "M M Rosa",
+      "address": "AV. Rolandy 153"
+    },
+    {
+      "name": "MONASTERIO",
+      "address": "Calle PALACIO 136"
+    },
+    {
+      "name": "Monasterio Del Inka",
+      "address": "PJ. Herrajes Con Inka Roca 116"
+    },
+    {
+      "name": "Monasterio Del Inka",
+      "address": "CLLE Calle Herrajes - Con Inca Roca N°112 116"
+    },
+    {
+      "name": "MONASTERIO SAN PEDRO",
+      "address": "Calle CCASCAPARO 116"
+    },
+    {
+      "name": "MONCADA",
+      "address": "AV. CUSCO B-2"
+    },
+    {
+      "name": "Monte Horeb",
+      "address": "CLLE San Juan De Dios Segundo Piso 260"
+    },
+    {
+      "name": "Montesinos",
+      "address": "CLLE Triunfo 370 2° PISO"
+    },
+    {
+      "name": "MORFEUS PALACE",
+      "address": "JR. MACHUPICCHU MZA. X-1 LOTE. 18"
+    },
+    {
+      "name": "MOSOQ INTI",
+      "address": "Calle INCA ROCA"
+    },
+    {
+      "name": "Mosoq Wasi Boutique",
+      "address": "CLLE Calle Quillipata, Psje. Pasñahuarcuna B-C 495"
+    },
+    {
+      "name": "Multiservicios Inka Hospedaje",
+      "address": "LT. Aa. Hh. Simon Herrera F. B-1 (Av. Costanera9"
+    },
+    {
+      "name": "Munay House",
+      "address": "CLLE Triunfo 374"
+    },
+    {
+      "name": "MUNAY INTI",
+      "address": "Calle QUESHUA 304"
+    },
+    {
+      "name": "Munay Wasi",
+      "address": "CLLE C. Huaynapata 253"
+    },
+    {
+      "name": "MUNAY WASI INN",
+      "address": "AV. TULLUMAYU 418"
+    },
+    {
+      "name": "MURU HOMELY HOTEL",
+      "address": "VIA URB LUCREPATA C11"
+    },
+    {
+      "name": "Muyurina",
+      "address": "CLLE Lloque Yupanqui 107 107"
+    },
+    {
+      "name": "Nanos",
+      "address": "CLLE Lloque Yupanqui 105 4"
+    },
+    {
+      "name": "Nao Victoria Hostel",
+      "address": "CLLE Procuradores 257 257"
+    },
+    {
+      "name": "Nativus",
+      "address": "AV. Imperio De Los Incas 136"
+    },
+    {
+      "name": "Natural",
+      "address": "CLLE Ahuacpinta N° 599"
+    },
+    {
+      "name": "Ñaupa",
+      "address": "CLLE Antisuyo S/N"
+    },
+    {
+      "name": "Net House",
+      "address": "CLLE Union 140"
+    },
+    {
+      "name": "NEWDAY",
+      "address": "AV. PACHACUTEC Nª 502 502"
+    },
+    {
+      "name": "NEW DAY CUSCO B&B",
+      "address": "Calle CHAPARRO 181"
+    },
+    {
+      "name": "Niño De Guzman",
+      "address": "AV. Huascar Nº 330 0"
+    },
+    {
+      "name": "NIÑOS",
+      "address": "Calle FIERRO 476"
+    },
+    {
+      "name": "NINOS II",
+      "address": "Calle MELOC 442"
+    },
+    {
+      "name": "NODO CUSCO GARCILASO",
+      "address": "Calle GARCILASO 150"
+    },
+    {
+      "name": "NODO CUSCO SANTA TERESA",
+      "address": "Calle SANTA TERESA 335"
+    },
+    {
+      "name": "NOVOTEL CUSCO",
+      "address": "Calle SAN AGUSTIN N° 239 239"
+    },
+    {
+      "name": "Nuevo Amanecer",
+      "address": "CLLE Peru 604"
+    },
+    {
+      "name": "Nuevo Amanecer",
+      "address": "AV. Los Incas N° 1311"
+    },
+    {
+      "name": "NUÑEZ DEL PRADO",
+      "address": "VIA APV PUEBLO LIBRE AYAHUAYCO d5"
+    },
+    {
+      "name": "Ñusta Wassi Inn",
+      "address": "AV. Antonio Lorena Nº 18 18"
+    },
+    {
+      "name": "Oasis Inn Cusco",
+      "address": "VIA Urb. Reyna De Belen C-22"
+    },
+    {
+      "name": "Oki Doki",
+      "address": "CLLE Nueva Alta N° 644 644"
+    },
+    {
+      "name": "Olimar",
+      "address": "CLLE Mariscal Castilla 100"
+    },
+    {
+      "name": "Ollantays",
+      "address": "CLLE Garcilaso 500"
+    },
+    {
+      "name": "Once",
+      "address": "CLLE Garcilaso 415"
+    },
+    {
+      "name": "ORO VERDE",
+      "address": "AV. IMPERIO DE LOS INCAS 634"
+    },
+    {
+      "name": "ORQUIDEA REAL",
+      "address": "Calle ALABADO 520"
+    },
+    {
+      "name": "Ovalo",
+      "address": "AV. Jose Antonio Sucre G-3 3"
+    },
+    {
+      "name": "Pablo´S House",
+      "address": "CLLE Mayta Capac N°105, Machupicchu 105"
+    },
+    {
+      "name": "Pachacutec",
+      "address": "AV. Infancia C-13 C-13 -"
+    },
+    {
+      "name": "PACHAKUTEQ",
+      "address": "AV. PACHACUTEC VIA DE EVITAMIENTO S/N"
+    },
+    {
+      "name": "Pachakuteq Inn",
+      "address": "VIA Urb. Bancopata 3"
+    },
+    {
+      "name": "Pachamama Hostel",
+      "address": "CLLE Calle Queshua N° 134 134"
+    },
+    {
+      "name": "PACIFICO",
+      "address": "AV. MANCO CAPAC 417"
+    },
+    {
+      "name": "PACIFIC PALACE",
+      "address": "AV. HUAYRUROPATA 901"
+    },
+    {
+      "name": "Paititi",
+      "address": "CLLE Nueva Baja 545"
+    },
+    {
+      "name": "Paititi Classic Hotel",
+      "address": "Wiracocha 100"
+    },
+    {
+      "name": "Paititi Ii",
+      "address": "CLLE Ceniza 364"
+    },
+    {
+      "name": "Pakcha Real",
+      "address": "CLLE Tandapata 300"
+    },
+    {
+      "name": "Palacio del Inka",
+      "address": "Plaza Santo Domingo 259"
+    },
+    {
+      "name": "PALACIO DEL INKA, A LUXURY COLLECTION HOTEL",
+      "address": "PZA. SANTO-DOMINGO 259"
+    },
+    {
+      "name": "PALACIO NAZARENAS",
+      "address": "PZA. PLAZOLETA NAZARENAS N° 223 223"
+    },
+    {
+      "name": "PANAKA",
+      "address": "Calle BELEN N° 347 347"
+    },
+    {
+      "name": "Panaka South",
+      "address": "CLLE Calle Sucre N° 528 528"
+    },
+    {
+      "name": "PANORAMA B&B",
+      "address": "AV. AV. HERMANOS AYAR N°305"
+    },
+    {
+      "name": "PARADIS SUITE CUSCO",
+      "address": "AV. LOS CIPRECES O17 URB. LA FLORIDA"
+    },
+    {
+      "name": "Paraiso Suith",
+      "address": "AV. Marcos Zapaca L-1 1"
+    },
+    {
+      "name": "Parceros S.A.C.",
+      "address": "PJ. Sapantiana 424 - Barrio San Cristobal 424"
+    },
+    {
+      "name": "Pariwana Cusco Hostel",
+      "address": "CLLE Calle Meson De La Estrella 136"
+    },
+    {
+      "name": "Pariwana Hostel Cusco",
+      "address": "CLLE Quera 270 270"
+    },
+    {
+      "name": "PARIWANA HOSTELS CUSCO",
+      "address": "Calle QERA 270 CI. CENTRO HISTORICO CASCO MONUMENTAL"
+    },
+    {
+      "name": "PASCANA",
+      "address": "Calle AHUACPINTA 539"
+    },
+    {
+      "name": "Pascualinos",
+      "address": "AV. Huayruropata N° 1808 1808"
+    },
+    {
+      "name": "Pa......Tastico",
+      "address": "CLLE Carmen Bajo 184"
+    },
+    {
+      "name": "Patty´S",
+      "address": "CLLE A.P.V. Las Palmeras A-33 33"
+    },
+    {
+      "name": "Pavitos",
+      "address": "CLLE Pavitos 163"
+    },
+    {
+      "name": "PAYACHA",
+      "address": "AV. IMPERIO DE LOS INCAS 110"
+    },
+    {
+      "name": "Peru Coca B&B",
+      "address": "AV. Pachacutec 804"
+    },
+    {
+      "name": "Perumanta S.C.R.L.",
+      "address": "AV. Pachacutec N° 804"
+    },
+    {
+      "name": "Peruvian Hostel",
+      "address": "CLLE Santa Catalina Ancha 380"
+    },
+    {
+      "name": "PERUVIAN INN",
+      "address": "AV. SIMON HERRERA FARFAN C-6 6 C"
+    },
+    {
+      "name": "PICOL HOSTAL",
+      "address": "Calle CALLE QUERA N° 253 - PJ. HURTADO ALVAREZ 253"
+    },
+    {
+      "name": "PICOS HOUSE",
+      "address": "VIA 1 DE JULIO PSJ. MONTE AZUCENA LT 3-MZ K"
+    },
+    {
+      "name": "Pirwa Backpacker B&B",
+      "address": "CLLE Suecia 300"
+    },
+    {
+      "name": "Pirwa Colonial",
+      "address": "PZA. San Francisco 360"
+    },
+    {
+      "name": "Pirwa Posada Corregidor",
+      "address": "AV. Garcilaso Nª 208 208"
+    },
+    {
+      "name": "Pisac Tinkuy Hospedaje",
+      "address": "CLLE Calle Recoleta Angosta N° 574 574"
+    },
+    {
+      "name": "Piso Cuatro",
+      "address": "CLLE Hospital Nº 725 Interior 725"
+    },
+    {
+      "name": "PLATEROS",
+      "address": "Calle PLATEROS 348"
+    },
+    {
+      "name": "Plaza",
+      "address": "AV. Hermanos Ayar 305"
+    },
+    {
+      "name": "Plaza Andina Machupicchu",
+      "address": "AV. Pachacutec Mza 20 Lote 9"
+    },
+    {
+      "name": "Plaza Andina Machupicchu",
+      "address": "AV. Pachacutec 817"
+    },
+    {
+      "name": "Plaza De Armas De Cusco",
+      "address": "CLLE Portal De Mantas 114"
+    },
+    {
+      "name": "POLO CORPORATIVO",
+      "address": "AV. INFANCIA C13"
+    },
+    {
+      "name": "POLO CORPORATIVO CONDOR",
+      "address": "AV. CUSCO C1"
+    },
+    {
+      "name": "POLO CORPORATIVO SANTA MONICA",
+      "address": "Calle RICARDO PALMA N3 URB. SANTA MONICA"
+    },
+    {
+      "name": "POLO CUSCO SUITES",
+      "address": "AV. ALAMEDA PACHACUTEQ 404"
+    },
+    {
+      "name": "Porvenir",
+      "address": "AV. Tullumayo 866"
+    },
+    {
+      "name": "POSADA AZUL",
+      "address": "Calle TECTE 325 101"
+    },
+    {
+      "name": "Posada De Atahuallpa",
+      "address": "JR. Atahuallpa 405"
+    },
+    {
+      "name": "Posada Del Don",
+      "address": "AV. Velasco Astete Mza E Lote 12"
+    },
+    {
+      "name": "POSADA INKA MANCO CAPAC",
+      "address": "AV. MANCO CAPAC N°617A-619 617"
+    },
+    {
+      "name": "POSADA INN",
+      "address": "PJ. CALLE QUERA N°253 - PJ. HURTADO ALVAREZ 253"
+    },
+    {
+      "name": "POSADA KASA INN",
+      "address": "VIA AV. MANCO CAPAC PEROLPUJIO NRO 002"
+    },
+    {
+      "name": "Posada San Blas",
+      "address": "Siete Angelitos 643"
+    },
+    {
+      "name": "POSADA SAQRA CUSCO",
+      "address": "Calle ALABADO 538"
+    },
+    {
+      "name": "Posada Villa Mayor",
+      "address": "PO. Portal Nuevo 246 246"
+    },
+    {
+      "name": "Premier Inn",
+      "address": "AV. Hermanos Ayar N° 1202-Machupicchu 1202"
+    },
+    {
+      "name": "Presidente",
+      "address": "AV. Imperio De Los Incas 516"
+    },
+    {
+      "name": "Principe Iii",
+      "address": "AV. Huascar N° 222 222"
+    },
+    {
+      "name": "PRISMA HOTEL DEL CUSCO",
+      "address": "Calle MATARA 394"
+    },
+    {
+      "name": "Procurador Del Cusco",
+      "address": "CLLE Ccoricalle 425"
+    },
+    {
+      "name": "PROYECTO PERU",
+      "address": "Calle FIERRO 584"
+    },
+    {
+      "name": "PUEBLO ANDINO",
+      "address": "VIA URB. CACHIMAYO C-2"
+    },
+    {
+      "name": "Puka Ventana",
+      "address": "VIA Pisata San Cristobal 190"
+    },
+    {
+      "name": "Pukllay Travel & Tours E.I.R.L.",
+      "address": "VIA A.P.V. Ccapac Yupanqui C-8"
+    },
+    {
+      "name": "Puma",
+      "address": "PJ. Tiobamba"
+    },
+    {
+      "name": "Puma",
+      "address": "VIA A.P.V. San Antonio B-8"
+    },
+    {
+      "name": "PUMACURCO",
+      "address": "Calle LADRILLOS 436"
+    },
+    {
+      "name": "PUMA HOTEL",
+      "address": "AV. GARCILASO 806"
+    },
+    {
+      "name": "Puma Kiru",
+      "address": "AV. Tullumayu 257"
+    },
+    {
+      "name": "Pumamarca Guesthouse",
+      "address": "CLLE Collacalle 322"
+    },
+    {
+      "name": "PUMAS CUSCO",
+      "address": "Calle ZAGUAN DEL CIELO c-1"
+    },
+    {
+      "name": "Puma´S Inn",
+      "address": "CLLE Marquez N°230 230"
+    },
+    {
+      "name": "Puma Wasi",
+      "address": "AV. Argentina U-4 4"
+    },
+    {
+      "name": "PUÑUNA WASI",
+      "address": "AV. ARCOPATA 408"
+    },
+    {
+      "name": "Puriwasi Hostels",
+      "address": "CLLE Cuichipunco 258"
+    },
+    {
+      "name": "Q'ARMENQ'A",
+      "address": "VIA CAL.PUENTE DEL ROSARIO NRO. 126"
+    },
+    {
+      "name": "Q'armenq'a",
+      "address": "Puente Rosario 128"
+    },
+    {
+      "name": "QCORPACHAY WASI-CHOCCO",
+      "address": "CAR. PUEBLO JOVEN CHOCCO-COMITE 1 LOTE D-6 6"
+    },
+    {
+      "name": "Qhaqya S.A.C",
+      "address": "AV. Hermanos Ayar 503"
+    },
+    {
+      "name": "Qoei Punku",
+      "address": "CLLE Calle Matara N° 117 117"
+    },
+    {
+      "name": "Q´OÑICHA WASI",
+      "address": "Calle BELLAVISTA A-4-3- APV. SICLLAPATA"
+    },
+    {
+      "name": "Q´Oñi Wasi",
+      "address": "CLLE Tigre 124"
+    },
+    {
+      "name": "QORIANQA",
+      "address": "VIA CALLE MATARA 261"
+    },
+    {
+      "name": "Qori Cantu",
+      "address": "AV. Puputi K-1 01"
+    },
+    {
+      "name": "Qori Chas´Ka",
+      "address": "LT. Aa. Simon Herrera Farfan H - 3"
+    },
+    {
+      "name": "Qori Chaska Checcollo",
+      "address": "CLLE Nueva Alta 458 458"
+    },
+    {
+      "name": "QORI KINTU",
+      "address": "Calle CARMEN BAJO 119"
+    },
+    {
+      "name": "QORI Q´ENTE INN",
+      "address": "AV. COSTANERA B3-18 URB. TTIO"
+    },
+    {
+      "name": "Qorpachay Wasi",
+      "address": "CLLE Santisimo B-4 4"
+    },
+    {
+      "name": "Qory Anka",
+      "address": "AV. Pachacutec N°120 120"
+    },
+    {
+      "name": "Qosqo",
+      "address": "CLLE Portal Mantas 115"
+    },
+    {
+      "name": "QOYA PALACE",
+      "address": "Calle CHUMPIWIÑAY N° 124 BA. LAS ORQUIDEAS"
+    },
+    {
+      "name": "QUECHUA",
+      "address": "Calle SAN PEDRO 128 CI. SAN PEDRO"
+    },
+    {
+      "name": "Quechua",
+      "address": "CLLE Quiscapata 670"
+    },
+    {
+      "name": "Quechua",
+      "address": "CLLE Chaparro 173 D"
+    },
+    {
+      "name": "QUECHUA HOSPEDAJE RECOLETA",
+      "address": "Calle PANTAQCALLE 388"
+    },
+    {
+      "name": "QUILLA HOUSE",
+      "address": "Calle URB. SANTA BEATRIZ I-3 3"
+    },
+    {
+      "name": "Quilla Sumaq",
+      "address": "CLLE Inca Roca S/N 0"
+    },
+    {
+      "name": "Quinoa Hostel Cusco",
+      "address": "AV. Infancia 508-B 508 B"
+    },
+    {
+      "name": "QUINTA SAN BLAS BY ANANAY",
+      "address": "Calle CARMEN ALTO 218"
+    },
+    {
+      "name": "Quinua Villa Boutique",
+      "address": "PJ. Santa Rosa A-8"
+    },
+    {
+      "name": "Quipu",
+      "address": "CLLE Fierro 495"
+    },
+    {
+      "name": "Quispe",
+      "address": "AV. Infancia 556 556"
+    },
+    {
+      "name": "RAICES MACHUPICCHU",
+      "address": "ALM. LOS ARTESANOS 201"
+    },
+    {
+      "name": "REFUGIO VIÑAK",
+      "address": "Calle ESE N° 343 URB. SAN CRISTOBAL 343"
+    },
+    {
+      "name": "Renatos House",
+      "address": "CLLE Collasuyo N° 301"
+    },
+    {
+      "name": "Resbalosa",
+      "address": "CLLE Resbalosa 494"
+    },
+    {
+      "name": "REY ANTARES MYSTIC",
+      "address": "Calle CCASCAPARO 172"
+    },
+    {
+      "name": "Rey David",
+      "address": "CLLE Granada 291"
+    },
+    {
+      "name": "R House",
+      "address": "VIA Urb. Tahuantinsuyo, Jiron Tupac Yupanqui N° 280 280"
+    },
+    {
+      "name": "RIO DORADO",
+      "address": "Calle WAKANKI N° 500 500"
+    },
+    {
+      "name": "Rivera",
+      "address": "VIA Reyna De Belen"
+    },
+    {
+      "name": "Roberto´ Hostel",
+      "address": "AV. Manco Capac N° 314 314"
+    },
+    {
+      "name": "ROJAS INN",
+      "address": "Calle TIGRE 129"
+    },
+    {
+      "name": "ROJAS PLAZA BOUTIQUE",
+      "address": "VIA CALLE SANTA TERESA 327"
+    },
+    {
+      "name": "Romano",
+      "address": "CLLE Inca 395a 395"
+    },
+    {
+      "name": "Romero",
+      "address": "VIA Asoc. Simon Herrera B-7 7"
+    },
+    {
+      "name": "Romylar",
+      "address": "CLLE Ollanta Mza I Lote 19 19"
+    },
+    {
+      "name": "Royal Frankenstein",
+      "address": "CLLE San Juan De Dios 1er Piso 260"
+    },
+    {
+      "name": "Royal Inka I",
+      "address": "Pza. Plaza Regocijo 299"
+    },
+    {
+      "name": "Royal Inka I by Xima",
+      "address": "Plaza Regocijo 299"
+    },
+    {
+      "name": "ROYAL INKA II",
+      "address": "Calle SANTA TERESA 335"
+    },
+    {
+      "name": "Royal Inka II by Xima",
+      "address": "Santa Teresa 335"
+    },
+    {
+      "name": "ROYAL INN",
+      "address": "AV. 28 DE JULIO M-2 - 1 URB. TTIO 1"
+    },
+    {
+      "name": "Royal Inti",
+      "address": "CLLE Santa Teresa 327"
+    },
+    {
+      "name": "Royal Inti Inn",
+      "address": "AV. Pachacutec 706"
+    },
+    {
+      "name": "ROYAL QOSQO PLAZA DE ARMAS",
+      "address": "Calle TECSECOCHA N° 2 2"
+    },
+    {
+      "name": "RUINAS",
+      "address": "Calle RUINAS 472"
+    },
+    {
+      "name": "RUMI LLAQTA",
+      "address": "LT. UB. LAS ORQUIDEAS 23 8"
+    },
+    {
+      "name": "RUMI PUNKU",
+      "address": "Calle CHOQUECHACA 339"
+    },
+    {
+      "name": "RUMIQOLQA",
+      "address": "AV. IMPERIO DE LOS INCAS 524"
+    },
+    {
+      "name": "Rumiq Wasin",
+      "address": "CLLE Francisco Bolognesi N° 411 411"
+    },
+    {
+      "name": "Rumi Wasi",
+      "address": "CLLE Suecia Nº 499 499"
+    },
+    {
+      "name": "Rumi Wasi",
+      "address": "CLLE Mariscal Castilla 412"
+    },
+    {
+      "name": "RUNA'S INN MACHUPICCHU",
+      "address": "AV. IMPERIUO DE LOS INCAS 132"
+    },
+    {
+      "name": "Rupawasi",
+      "address": "AV. Huanacauri Mz. 6, Lt. 26 180"
+    },
+    {
+      "name": "Rustik´As",
+      "address": "AV. Cusco-Alemania Federal L-8b 8"
+    },
+    {
+      "name": "Sacha",
+      "address": "CLLE Calle San Agustin N° 345 345"
+    },
+    {
+      "name": "SALONES DEL INCA",
+      "address": "AV. LOS INCAS 1316"
+    },
+    {
+      "name": "Samana Huasi",
+      "address": "VIA Urb. Reyna De Belen C1-A"
+    },
+    {
+      "name": "Samana Inn",
+      "address": "AV. El Estudiante S/N"
+    },
+    {
+      "name": "Samananchis",
+      "address": "AV. Pachacutec 816"
+    },
+    {
+      "name": "Samanapata",
+      "address": "CLLE C. Calle Carmen Alto 269"
+    },
+    {
+      "name": "Samanapata Confort",
+      "address": "CLLE Siete Angelitos 643"
+    },
+    {
+      "name": "Samana Vacation Rentals",
+      "address": "VIA Mateo Pumacahua 2 B-12"
+    },
+    {
+      "name": "Samana Wasi",
+      "address": "CLJ, A.V.R. El Eden De Santa Maria Reina A-10 10"
+    },
+    {
+      "name": "Samani",
+      "address": "CLLE Ladrillos 436 09"
+    },
+    {
+      "name": "Samary",
+      "address": "CLLE Bolognesi 508 508"
+    },
+    {
+      "name": "Samay",
+      "address": "AV. San Martin 206"
+    },
+    {
+      "name": "SAMAY WASI PERU YOUTH HOSTELS",
+      "address": "Calle ATOQSAYCUCHI 416"
+    },
+    {
+      "name": "Samay Wuasi Ii",
+      "address": "CLLE Siete Angelitos 675"
+    },
+    {
+      "name": "SAMBLEÑA",
+      "address": "Calle TANDAPATA 352 A"
+    },
+    {
+      "name": "Samichay Hostal",
+      "address": "LT. Urb. Covecrif A-2"
+    },
+    {
+      "name": "Sami House",
+      "address": "CLLE Calle Nueva Alta N° 570 570"
+    },
+    {
+      "name": "Samuel´S House",
+      "address": "VIA Urb. Las Orquideas Mz. B Lote-7"
+    },
+    {
+      "name": "SAN AGUSTIN INTERNACIONAL",
+      "address": "Calle MARURI 390"
+    },
+    {
+      "name": "SAN AGUSTIN PLAZA",
+      "address": "AV. AV. SOL 594"
+    },
+    {
+      "name": "San Antonio",
+      "address": "AV. Antonio Lorena Nº 3"
+    },
+    {
+      "name": "San Antonio Hospedaje",
+      "address": "AV. Av. Manco Capac N° 704 704"
+    },
+    {
+      "name": "San Blas Inn",
+      "address": "CLLE Tandapata 670"
+    },
+    {
+      "name": "San Cristobal",
+      "address": "CLLE Quiscapata 242"
+    },
+    {
+      "name": "Sandals Hospedaje",
+      "address": "AV. Manco Capac 317"
+    },
+    {
+      "name": "SAN FRANCISCO PARDO HOTEL",
+      "address": "AV. REGIONAL 998"
+    },
+    {
+      "name": "SAN FRANCISCO PLAZA HOTEL",
+      "address": "AV. TUPAC AMARU 6 S-6"
+    },
+    {
+      "name": "SAN FRANCISCO PLAZA HOTEL",
+      "address": "Calle CENIZA 147"
+    },
+    {
+      "name": "San Jacinto",
+      "address": "AV. Apv. Picol Mojompata B-1 B-1"
+    },
+    {
+      "name": "San Jose",
+      "address": "CLLE San Jose 401-A 401 A"
+    },
+    {
+      "name": "SAN JUAN MASIAS",
+      "address": "PJ. CALLE AHUACPINTA 600"
+    },
+    {
+      "name": "San Martin",
+      "address": "CLLE Trinitarias 232"
+    },
+    {
+      "name": "San Martin",
+      "address": "CLLE San Martin Nº 07 07"
+    },
+    {
+      "name": "San Pedro",
+      "address": "Calle Ccascaparo 116 116"
+    },
+    {
+      "name": "SAN PEDRO PLAZA BOUTIQUE",
+      "address": "Calle MANTAS 115"
+    },
+    {
+      "name": "SANTA CATALINA",
+      "address": "Calle SANTA CATALINA ANCHA N° 366 366"
+    },
+    {
+      "name": "SANTA MARIA",
+      "address": "Calle SANTA CATALINA ANGOSTA 158"
+    },
+    {
+      "name": "Santa Maria Lodge",
+      "address": "AV. Urbanizacion Santa Maria K-1-B"
+    },
+    {
+      "name": "Santa Monica",
+      "address": "JR. Julio C Tello C-7"
+    },
+    {
+      "name": "SANTA ROSA",
+      "address": "AV. DE LA CULTURA Nº 2261 2261"
+    },
+    {
+      "name": "SANTA ROSA DE LIMA",
+      "address": "Calle PANTIPATA 151"
+    },
+    {
+      "name": "Santo Domingo",
+      "address": "AV. El Sol 520-B"
+    },
+    {
+      "name": "SANTUARIO MACHUPICCHU",
+      "address": "AV. HERMANOS AYAR 105"
+    },
+    {
+      "name": "SARUMI WASI",
+      "address": "VIA PLAZOLETA SANTIAGO 533"
+    },
+    {
+      "name": "SASKA BOUTIQUE HOTEL",
+      "address": "AV. TULLUMAYO 239"
+    },
+    {
+      "name": "Sayac - Marca",
+      "address": "AV. Hermanos Ayar Mza. 6-A Lote. 10"
+    },
+    {
+      "name": "SAYACMARCA CLASSIC INN",
+      "address": "AV. HERMANOS AYAR nº10"
+    },
+    {
+      "name": "Selina",
+      "address": "CLLE Calle Saphy N° 601 601"
+    },
+    {
+      "name": "Selina",
+      "address": "CLLE Calle Garcilaso N° 150 150"
+    },
+    {
+      "name": "Señor De Qoyllor-Ritti",
+      "address": "AV. Ejercito L 17"
+    },
+    {
+      "name": "Señorio Real",
+      "address": "CLLE Arcopunco 631 A"
+    },
+    {
+      "name": "Servicios Turisticos T´Ika",
+      "address": "JR. Retiro L-4 A Urb. Tahuantinsuyo"
+    },
+    {
+      "name": "Seven Mapi",
+      "address": "CLLE Las Orquideas C-12 12"
+    },
+    {
+      "name": "Sevilla",
+      "address": "CLLE Almagro 435 435"
+    },
+    {
+      "name": "Sexy Llama Hospedaje",
+      "address": "CLLE Cuesta Santa Ana 684"
+    },
+    {
+      "name": "Shmar",
+      "address": "CLLE Los Profesionales 104"
+    },
+    {
+      "name": "SIETE VENTANAS",
+      "address": "Calle SIETE VENTANAS Nª 207 207"
+    },
+    {
+      "name": "Sinchi Roca",
+      "address": "AV. Pachacutec Mz. 22 Lote 2 22 2"
+    },
+    {
+      "name": "SINGAPUR",
+      "address": "Calle QUERA PASAJE HURTADO ALVAREZ 253 3"
+    },
+    {
+      "name": "Sipass",
+      "address": "CLLE Belen N° 494 Interior 3a 494"
+    },
+    {
+      "name": "SK HOSPEDAJE",
+      "address": "Calle TRIUNFO 149"
+    },
+    {
+      "name": "Sol",
+      "address": "Dato no Definido C-26"
+    },
+    {
+      "name": "Sol Andino",
+      "address": "AV. Del Ejercito 368"
+    },
+    {
+      "name": "Solar Team Cusco E.R.L.",
+      "address": "VIA Manco Capac 310"
+    },
+    {
+      "name": "Sol Da Terra S.A.C.",
+      "address": "PZA. Santo Domingo 263"
+    },
+    {
+      "name": "Sol Del Oriente",
+      "address": "AV. Tullumayo N° 872 872"
+    },
+    {
+      "name": "Sol De Los Andes Inn",
+      "address": "AV. Pachacutec N° 802 802"
+    },
+    {
+      "name": "Sol Innka Plaza",
+      "address": "CLLE Suecia 420 420"
+    },
+    {
+      "name": "Sol Inti Cancha",
+      "address": "AV. Huayna Ccapac 301"
+    },
+    {
+      "name": "SOL PLAZA INN",
+      "address": "Calle PLATEROS 358 2"
+    },
+    {
+      "name": "Sonesta Hotel Cusco",
+      "address": "AV. El Sol 954"
+    },
+    {
+      "name": "Sonnenthal",
+      "address": "JR. Piura 7 7"
+    },
+    {
+      "name": "SONQORI BOUTIQUE HOTEL",
+      "address": "Calle SAN AGUSTIN 236"
+    },
+    {
+      "name": "Sonqo Wasi",
+      "address": "CLLE San Martin 109 109"
+    },
+    {
+      "name": "SQ ESTANCIA DEL INCA",
+      "address": "Calle QUERA 251"
+    },
+    {
+      "name": "Stay Here",
+      "address": "AV. Av. Imperio De Los Incas N° 140 140"
+    },
+    {
+      "name": "Stromboly",
+      "address": "CLLE Manco Capac 315"
+    },
+    {
+      "name": "SUECIA II",
+      "address": "Calle TECSECOCHA 465"
+    },
+    {
+      "name": "Sueños",
+      "address": "VIA Urbanizacion Ttio A- 3 -01 01"
+    },
+    {
+      "name": "Sueños Del Inca",
+      "address": "CLLE Alabado 119"
+    },
+    {
+      "name": "SUMAC TIKA",
+      "address": "AV. URB. MARCAVALLE C-13 13"
+    },
+    {
+      "name": "Sumac Wasi",
+      "address": "CLLE Procuradores 366"
+    },
+    {
+      "name": "Su Majestad",
+      "address": "CLLE Huascar 307A"
+    },
+    {
+      "name": "Sumaq Illariy",
+      "address": "JR. Lima C-12 Urb. Barrio Profesional"
+    },
+    {
+      "name": "Sumaq Machupicchu",
+      "address": "AV. Hermanos Ayar"
+    },
+    {
+      "name": "Sumaq Puñuy",
+      "address": "CLLE Peru 615 615"
+    },
+    {
+      "name": "Sungate Hostels",
+      "address": "CLLE Procuradores 395"
+    },
+    {
+      "name": "Sunset Beach",
+      "address": "CLLE Urb. Los Nogales R-3-4"
+    },
+    {
+      "name": "Sunset House Cusco",
+      "address": "CLLE Tandapata 353-B 353 B"
+    },
+    {
+      "name": "Supertramp",
+      "address": "CLLE Calle Chaskatica 203 - Urb. Las Orquideas 203"
+    },
+    {
+      "name": "Surfuy",
+      "address": "CLLE Apv Qquehuepay - Cruz Verde S/Napv"
+    },
+    {
+      "name": "Susanna Inn",
+      "address": "AV. Av. Imperio De Los Incas 642 642"
+    },
+    {
+      "name": "SUYANA",
+      "address": "Calle LOS ANGELES 180"
+    },
+    {
+      "name": "TAMBO CUSCO INN",
+      "address": "Calle CARMEN QUICLLU 250"
+    },
+    {
+      "name": "Tambo Del Arriero",
+      "address": "CLLE Nueva Alta 484"
+    },
+    {
+      "name": "Tambo Inn Machupicchu",
+      "address": "CLLE Wakanky 300"
+    },
+    {
+      "name": "Tandapata Boutique",
+      "address": "CLLE Tarapaca 648"
+    },
+    {
+      "name": "Tarabamba",
+      "address": "CLLE Pavitos 527"
+    },
+    {
+      "name": "Tara Machupicchu S.A.C",
+      "address": "AV. Hermanos Ayar 1303. 1303"
+    },
+    {
+      "name": "TARIQ BOUTIQUE",
+      "address": "VIA CALLE TANDAPATA 172"
+    },
+    {
+      "name": "Taurus",
+      "address": "LT. Urb. Reyna De Belen Nro. C 15"
+    },
+    {
+      "name": "Taypikala Machupicchu",
+      "address": "AV. Pachacutec 808"
+    },
+    {
+      "name": "Tayta Machupicchu",
+      "address": "AV. Pachacutec 604"
+    },
+    {
+      "name": "Tayta Wasi Hostel",
+      "address": "AV. Del Ejercito N° 1148 1148"
+    },
+    {
+      "name": "TEATRO INKA B&B",
+      "address": "Calle TEATRO 173"
+    },
+    {
+      "name": "Tecte Guest House",
+      "address": "CLLE Tecte N° 388 388 A"
+    },
+    {
+      "name": "TERRA ANDINA",
+      "address": "Calle UNION 184"
+    },
+    {
+      "name": "TERRAZA DE LUNA",
+      "address": "Calle WIRACOCHA 204"
+    },
+    {
+      "name": "Terrazas Del Inka Eirl",
+      "address": "CLLE Wiracocha 18 4"
+    },
+    {
+      "name": "Terrys",
+      "address": "CLLE Rocopata 334 334"
+    },
+    {
+      "name": "The Blue House",
+      "address": "CLLE Quiscapata 291"
+    },
+    {
+      "name": "The Luxe Cusco Hostel",
+      "address": "CLLE Calle Suecia N° 348 348"
+    },
+    {
+      "name": "The Point",
+      "address": "CLLE Meson De La Estrella 172"
+    },
+    {
+      "name": "THE SLEEPY MOUSE",
+      "address": "AV. ALTA 410"
+    },
+    {
+      "name": "The Small Luxury Guest House",
+      "address": "PZA. Nazarenas 221 2DO PISO"
+    },
+    {
+      "name": "Tierra Andina Inn",
+      "address": "AV. Imperio De Los Incas 15"
+    },
+    {
+      "name": "Tierra Del Inka",
+      "address": "CLLE Carmen Alto- San Blas 227"
+    },
+    {
+      "name": "Tierra Del Inka",
+      "address": "CLLE Choquechaca Nº 379 379"
+    },
+    {
+      "name": "Tierra Viva Cusco Centro",
+      "address": "CLLE Cruz Verde Nº 390 390"
+    },
+    {
+      "name": "TIERRA VIVA CUSCO MACHUPICCHU",
+      "address": "AV. HERMANOS AYAR N° 401 401"
+    },
+    {
+      "name": "Tierra Viva Cusco San Blas",
+      "address": "CLLE Carmen Alto N° 194 194"
+    },
+    {
+      "name": "Tierra Viva Cusco Saphi",
+      "address": "CLLE Saphy 766"
+    },
+    {
+      "name": "TIKAL MACHUPICCHU INN",
+      "address": "Calle WIRACOCHA M-18"
+    },
+    {
+      "name": "Tika´S Hospedaje",
+      "address": "LT. Apv Reyna De Belen"
+    },
+    {
+      "name": "Tika Wasi I",
+      "address": "CLLE Tandapata 491"
+    },
+    {
+      "name": "TIO MARIO",
+      "address": "AV. GARCILASO 208"
+    },
+    {
+      "name": "Tokuyeros Boutique",
+      "address": "CLLE Tokuyeros 560"
+    },
+    {
+      "name": "TORRE DORADA",
+      "address": "Calle CIPRESES N 5"
+    },
+    {
+      "name": "Torre Dorada",
+      "address": "Los Cipreces N-5, Residencial Huancaro"
+    },
+    {
+      "name": "Torre Dorada Residencial",
+      "address": "CLLE Los Cipreses Mza N Lote 5"
+    },
+    {
+      "name": "Torrez",
+      "address": "CLLE Concebidayoc 149"
+    },
+    {
+      "name": "Tropical",
+      "address": "AV. Jorge Chavez B 1"
+    },
+    {
+      "name": "Tucan Hostel Cusco",
+      "address": "CLLE Calle Cuesta Santa Ana N° 528 528"
+    },
+    {
+      "name": "Tunque",
+      "address": "PJ. Chocco A-8 8"
+    },
+    {
+      "name": "Tunqui Hostel",
+      "address": "CLLE Calle Meloc N° 405 405"
+    },
+    {
+      "name": "Tupac Amaru",
+      "address": "CLLE Tupac Amaru 185"
+    },
+    {
+      "name": "Tupana Wasi",
+      "address": "CLLE Chihuampata 564"
+    },
+    {
+      "name": "Turisticas Mapi S.A.C.",
+      "address": "AV. Imperio De Los Incas 638"
+    },
+    {
+      "name": "TURI WASI HOUSE BOUTIQUE",
+      "address": "Calle SUECIA 310 310"
+    },
+    {
+      "name": "Ukukus Hostel",
+      "address": "CLLE Calle Hospital N° 842 Int. 4 842 4"
+    },
+    {
+      "name": "Umiña",
+      "address": "CLLE Siete Borreguitos B- 7 7"
+    },
+    {
+      "name": "Umiña Wasi",
+      "address": "AV. Collasuyo A-B-8 Urb. Manuel Prado 8"
+    },
+    {
+      "name": "Unaytambo",
+      "address": "PZA. Santo Domingo Frente A Coricancha Interior 279"
+    },
+    {
+      "name": "UNION REAL",
+      "address": "PRLG AV. DE LA CULTURA 2118"
+    },
+    {
+      "name": "Unumizu",
+      "address": "AV. Huayna Capac 210"
+    },
+    {
+      "name": "Urpi",
+      "address": "CLLE Sinchi Roca"
+    },
+    {
+      "name": "Urpicha",
+      "address": "ALM. Pachacutec Mza D Lote 6"
+    },
+    {
+      "name": "URPI GENEROSA",
+      "address": "Calle CAPILLAYOQ 567"
+    },
+    {
+      "name": "Valenzuela",
+      "address": "PJ. Pumacchupan 165"
+    },
+    {
+      "name": "Valle Sagrado",
+      "address": "AV. Simon C-6"
+    },
+    {
+      "name": "VALLE SUR",
+      "address": "PRLG AV. DE LA CULTURA 2516"
+    },
+    {
+      "name": "Valle Sur",
+      "address": "PRLG Av. De La Cultura 1906"
+    },
+    {
+      "name": "VELVET HOTEL",
+      "address": "AV. MANCO CAPAC 701-D"
+    },
+    {
+      "name": "VERAS INN",
+      "address": "Calle JOSE MARIA ARGUEDAS H26 MATEO PUMACAHUA"
+    },
+    {
+      "name": "VERSALLES",
+      "address": "VIA APV VERSALLES N-16 16"
+    },
+    {
+      "name": "Viajeros",
+      "address": "CLLE Sinchi Roca 109"
+    },
+    {
+      "name": "Viandina Machupicchu",
+      "address": "AV. Av Pachacutec 817 817"
+    },
+    {
+      "name": "Vido´S",
+      "address": "AV. Cusco S/N 1ª Paradero"
+    },
+    {
+      "name": "VILANDRE",
+      "address": "AV. EL SOL 910"
+    },
+    {
+      "name": "VILAS INSIGHT",
+      "address": "Calle WIRACOCHA 100"
+    },
+    {
+      "name": "Villa Canta Gallo",
+      "address": "CLLE Atoqsaykuchi 670"
+    },
+    {
+      "name": "VILLA IMPERIAL",
+      "address": "AV. HUASCAR 244 B"
+    },
+    {
+      "name": "VILLA SAN BLAS",
+      "address": "Calle CHIHUAMPATA- 621"
+    },
+    {
+      "name": "Violeta",
+      "address": "CLLE Manco Inca 213"
+    },
+    {
+      "name": "Vip House Hostel",
+      "address": "CLLE Meloc 422"
+    },
+    {
+      "name": "VIRGEN REYNA DE BELEN",
+      "address": "AV. REYNA DE BELEN COSTANERA C-2"
+    },
+    {
+      "name": "Vista Machupicchu Inn",
+      "address": "CLLE Calle Korihuakanki 507 Urb. Las Orquideas 507"
+    },
+    {
+      "name": "VISTA WAYNAPATA",
+      "address": "PJ. LLOQUE YUPANQUI 111"
+    },
+    {
+      "name": "Wachuma B & B",
+      "address": "VIA Alameda Los Artesanos 211"
+    },
+    {
+      "name": "Wakapunku Boutique",
+      "address": "CLLE Choquechaca 133"
+    },
+    {
+      "name": "Waman Hotel",
+      "address": "CLLE Wiracocha 895"
+    },
+    {
+      "name": "Waman Qorikancha",
+      "address": "CLLE Ahuacpinta 539 539"
+    },
+    {
+      "name": "Wanakawry",
+      "address": "AV. La Cultura B-12"
+    },
+    {
+      "name": "WARARI",
+      "address": "AV. TULLUMAYO 909"
+    },
+    {
+      "name": "Wara Wara",
+      "address": "AV. Don Bosco 190"
+    },
+    {
+      "name": "Wasichay",
+      "address": "LT. Apv Simon Herrera A-4 A - 4"
+    },
+    {
+      "name": "WAYNA INN",
+      "address": "Calle SAN MIGUEL 246"
+    },
+    {
+      "name": "Waynapata",
+      "address": "CLLE Lloque Yupanqui N° 11 11"
+    },
+    {
+      "name": "WAYQEY",
+      "address": "AV. TUPAC AMARU SAN BORJA k-16"
+    },
+    {
+      "name": "WAYRA INN",
+      "address": "Calle YAHUARHUACAC 204"
+    },
+    {
+      "name": "Wayta Inn",
+      "address": "AV. Av. Tomas Tuyrutupa 321 Urb. Los Perales 4to Paradero 321"
+    },
+    {
+      "name": "Wifala Thematic Boutique",
+      "address": "JR. Teteccacca 111 111"
+    },
+    {
+      "name": "Wild Rover",
+      "address": "CLLE Cuesta Santa Ana 782"
+    },
+    {
+      "name": "WIRACOCHA INN",
+      "address": "Calle WIRACOCHA N° 206 206"
+    },
+    {
+      "name": "Wuayna Wasi",
+      "address": "CLLE Patacalle 1269"
+    },
+    {
+      "name": "WYNDHAM CUSCO",
+      "address": "Calle SAN MARTIN DE PORRAS C-7 7"
+    },
+    {
+      "name": "Xima Cusco",
+      "address": "Av. El Sol 1010"
+    },
+    {
+      "name": "XIMA HOTELES CUSCO KENAMARI",
+      "address": "AV. PARDO 769-B"
+    },
+    {
+      "name": "XIMA HOTELS",
+      "address": "Av. sol 1436"
+    },
+    {
+      "name": "Xima Hotels",
+      "address": "Av. El Sol N° 1010 1010"
+    },
+    {
+      "name": "X.OARTHOUSE",
+      "address": "Calle CHOQUECHACA 350- A 350"
+    },
+    {
+      "name": "Yabar Boutique",
+      "address": "CLLE Loreto 125"
+    },
+    {
+      "name": "Yanantin Guest House",
+      "address": "CLLE Awacpinta 775"
+    },
+    {
+      "name": "YANAY COLLECTION",
+      "address": "AV. AV. PACHACUTEC N° 709 709"
+    },
+    {
+      "name": "Yawar Inka",
+      "address": "ALM. Pardo N° 718 718"
+    },
+    {
+      "name": "Yucra",
+      "address": "AV. Av. Huayruropata N° 1612 1612"
+    },
+    {
+      "name": "YURAC URPI",
+      "address": "AV. CONFRATERNIDAD Nº 426 B-1 426"
+    },
+    {
+      "name": "Yuris House Hostel Ii",
+      "address": "CLLE Pumapaccha N° 257-D 257"
+    },
+    {
+      "name": "Zambrano",
+      "address": "CLLE Chumpiwiñay"
+    },
+    {
+      "name": "Zavaleta",
+      "address": "AV. Pachacutec 521"
+    },
+    {
+      "name": "Zerra Residence",
+      "address": "AV. Micaela Bastidas 327 7MO PISO"
     }
   ]
 }
