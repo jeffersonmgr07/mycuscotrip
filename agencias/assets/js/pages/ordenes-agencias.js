@@ -33,7 +33,7 @@
     return String(window.MP_DEVICE_SESSION_ID || window.MP_DEVICE_SESSION_ID_PUBLIC || '').trim();
   }
 
-  function paymentButtonLabel(order){const m=paymentMethodFor(order);return m==='transfer'?'Coordinar transferencia':m==='paypal'?'Pagar con PayPal':'Pago online';}
+  function paymentButtonLabel(order){const m=paymentMethodFor(order);return m==='transfer'?'Coordinar transferencia':(currentLocale()==='en'?'Pay online':'Pagar online');}
 
   function money(amount, currency = 'PEN') {
     const n = Number(amount || 0);
@@ -73,12 +73,10 @@
     return (currentLocale() === 'en' ? 'Due: ' : 'Vence: ') + formatDateTime(order.fechaVencimientoPago || order.paymentDueAt);
   }
 
-  function isExpiredMoreThanTwoDays(order) {
+  function isExpiredMoreThanOneDay(order) {
     const status = normalizeStatus(order);
     if (status === 'pagado') return false;
-    const due = order.fechaVencimientoPago || order.paymentDueAt || '';
-    const dueTime = due ? new Date(due).getTime() : 0;
-    return dueTime && dueTime < Date.now() - (48 * 60 * 60 * 1000);
+    const dueTime=new Date(order.fechaVencimientoPago||order.paymentDueAt||'').getTime(),created=new Date(order.fechaOrden||order.createdAt||'').getTime();return Number.isFinite(dueTime)&&dueTime<=Date.now()&&Number.isFinite(created)&&Date.now()-created>=86400000;
   }
 
   function parseJsonSafe(value, fallback) {
@@ -171,7 +169,7 @@
 
   function renderOrders() {
     const filter = $('#statusFilter').value;
-    const visibleOrders = orders.filter((order) => !isExpiredMoreThanTwoDays(order));
+    const visibleOrders = orders.filter((order) => !isExpiredMoreThanOneDay(order));
     const filtered = visibleOrders.filter((order) => !filter || normalizeStatus(order) === filter || normalizeStatus(order).includes(filter));
     $('#ordersCount').textContent = filtered.length;
     const total = document.querySelector('.toolbar-total');
@@ -268,7 +266,7 @@
     const order = orders[index];
     if (!order) return;
     $('#orderDetailBody').innerHTML = orderDetailHTML(order);
-    $('#orderDetailModal').classList.add('show');
+    $('#orderDetailModal').classList.add('show');$('#orderDetailBody').scrollTop=0;
     $('[data-close-order-detail]')?.addEventListener('click', closeOrderDetail);
     $('#printOrderDetailButton')?.addEventListener('click', printOrderDetail);
     $('#payOrderWithPayPalButton')?.addEventListener('click', () => startPayPalPayment(order));
