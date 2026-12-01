@@ -400,6 +400,7 @@
             <label class="field"><span>${t('agency.lastName', 'Apellidos')}</span><input data-pax="lastName" /></label>
             <label class="field"><span>${t('agency.docType', 'Tipo de documento')}</span><select data-pax="docType"><option>DNI</option><option>Pasaporte</option><option>Carnet de extranjería</option><option>Otro</option></select></label>
             <label class="field"><span>${t('agency.docNumber', 'Número de documento')}</span><input data-pax="docNumber" /></label><label class="field"><span>${currentLocale()==='en'?'Nationality':'Nacionalidad'}</span><select data-pax="nationality" data-country-select>${findService($('#selectedServiceId').value)?.peruOnly?'<option value="Perú">Perú</option>':countryOptions()}</select></label>
+            <label class="field"><span>Idioma</span><select data-pax="language"><option value="">Opcional</option><option>Español</option><option>Inglés</option></select></label><label class="field"><span>Código de país</span><select data-pax="phoneCountry">${$('#leadPhoneCountry').innerHTML}</select></label><label class="field"><span>Celular (opcional)</span><input data-pax="phone" type="tel"></label>
           </div>
         </div>
       `);
@@ -455,7 +456,7 @@
       passengers
     };
     try{if(item.travelDate<dateMin(service))throw Error('Selecciona una fecha disponible.');MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,true,paymentCurrency());}catch(err){alert(err.message);return;}
-    const selected=[$('#leadDetails'),...$$('[data-passenger-extra]')].filter(c=>c?.querySelector('[data-save-passenger]:checked'));if(selected.length){try{for(const c of selected)await window.MCTPassengerBook.save(c._bookRead());}catch(e){alert('No se pudo guardar el pasajero: '+e.message);return;}}
+    const selected=[$('#leadDetails'),...$$('[data-passenger-extra]')].filter(c=>c?.querySelector('[data-save-passenger]:checked'));if(selected.length){const submit=form.querySelector('button[type=submit]');submit.disabled=true;try{for(const c of selected)await window.MCTPassengerBook.save(c._bookRead());}catch(e){alert('No se pudo guardar el pasajero: '+e.message);return;}finally{submit.disabled=false;}}
     state.pendingCode=null;
     state.cart.push(item);
     writeJSON(STORAGE.CART + ':' + state.session.agencyId, state.cart);
