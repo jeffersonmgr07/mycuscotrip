@@ -1,8 +1,7 @@
 {
-  "version": "3.0",
-  "description": "Catálogo público de experiencias reservables. Tarifas visibles con selector de moneda.",
+  "version": "12.0",
+  "description": "Tarifas B2B finales de referencia en PEN; tarifas internacionales calculadas por cotización vigente.",
   "currency": "PEN",
-  "exchangeRate": 3.38,
   "services": [
     {
       "id": "bienvenida-ancestral-cusco",
@@ -11,7 +10,7 @@
       "shortName": "Bienvenida Ancestral",
       "category": "Cusco",
       "currency": "PEN",
-      "pricePEN": 25,
+      "pricePEN": 20,
       "durationLabel": "2 h 30 min",
       "startLabel": "09:00 a 16:00",
       "frequency": "Salidas diarias cada hora",
@@ -89,9 +88,10 @@
           "id": "boleto-turistico-parcial-city",
           "name": "Boleto turístico parcial",
           "pricePEN": 70,
-          "note": "Circuito centros arqueológicos. Referencia extranjero; peruano S/ 40.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Partial tourist ticket",
-          "note_en": "Archaeological sites circuit. Foreigner reference rate; Peruvian S/ 40."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
         },
         {
           "id": "coricancha",
@@ -124,8 +124,6 @@
       "category": "Valle Sagrado",
       "currency": "PEN",
       "pricePEN": 40,
-      "priceAltPEN": 65,
-      "priceAltLabel": "con almuerzo",
       "durationLabel": "08:00 a 20:00",
       "startLabel": "08:00",
       "frequency": "Salida diaria",
@@ -141,7 +139,7 @@
         "Visitas según ruta",
         "Retorno a Cusco en full day"
       ],
-      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero.",
+      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "08:00"
       ],
@@ -150,15 +148,22 @@
           "id": "boleto-turistico-parcial-c2",
           "name": "Boleto turístico parcial circuito 2",
           "pricePEN": 70,
-          "note": "Referencia extranjero; peruano S/ 40.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Partial tourist ticket circuit 2",
-          "note_en": "Foreigner reference rate; Peruvian S/ 40."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
+        },
+        {
+          "id": "almuerzo-buffet",
+          "name": "Almuerzo buffet",
+          "name_en": "Buffet lunch",
+          "pricePEN": 20,
+          "kind": "service"
         }
       ],
       "name_en": "Sacred Valley Full Day",
       "shortName_en": "Sacred Valley",
       "category_en": "Sacred Valley",
-      "priceAltLabel_en": "with lunch",
       "durationLabel_en": "08:00 to 20:00",
       "startLabel_en": "08:00",
       "frequency_en": "Daily departure",
@@ -166,10 +171,9 @@
       "includes_en": [
         "Shared tourist transport",
         "Professional guide",
-        "Operational assistance",
-        "Option with buffet lunch"
+        "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners."
+      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "valle-sagrado-conexion-machu-picchu",
@@ -179,8 +183,6 @@
       "category": "Valle Sagrado",
       "currency": "PEN",
       "pricePEN": 40,
-      "priceAltPEN": 65,
-      "priceAltLabel": "con almuerzo",
       "durationLabel": "08:00 a 15:30",
       "startLabel": "08:00",
       "frequency": "Salida diaria",
@@ -195,7 +197,7 @@
         "Guía profesional",
         "Finalización en Ollantaytambo"
       ],
-      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero.",
+      "notIncluded": "No incluye boleto turístico parcial circuito 2: S/ 40 nacional o S/ 70 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "08:00"
       ],
@@ -204,15 +206,22 @@
           "id": "boleto-turistico-parcial-c2",
           "name": "Boleto turístico parcial circuito 2",
           "pricePEN": 70,
-          "note": "Referencia extranjero; peruano S/ 40.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Partial tourist ticket circuit 2",
-          "note_en": "Foreigner reference rate; Peruvian S/ 40."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
+        },
+        {
+          "id": "almuerzo-buffet",
+          "name": "Almuerzo buffet",
+          "name_en": "Buffet lunch",
+          "pricePEN": 20,
+          "kind": "service"
         }
       ],
       "name_en": "Sacred Valley Connection to Machu Picchu",
       "shortName_en": "Valley Connection",
       "category_en": "Sacred Valley",
-      "priceAltLabel_en": "with lunch",
       "durationLabel_en": "08:00 to 15:30",
       "startLabel_en": "08:00",
       "frequency_en": "Daily departure",
@@ -222,7 +231,7 @@
         "Professional guide",
         "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners."
+      "notIncluded_en": "Partial tourist ticket circuit 2 not included: S/ 40 for nationals or S/ 70 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "valle-sagrado-vip-full-day",
@@ -232,8 +241,6 @@
       "category": "Valle Sagrado",
       "currency": "PEN",
       "pricePEN": 40,
-      "priceAltPEN": 65,
-      "priceAltLabel": "con almuerzo",
       "durationLabel": "07:00 a 20:00",
       "startLabel": "07:00",
       "frequency": "Salida diaria",
@@ -249,7 +256,7 @@
         "Ruta Valle VIP completa",
         "Retorno a Cusco en full day"
       ],
-      "notIncluded": "No incluye boleto turístico parcial ni ingreso a Maras: S/ 15 nacional o S/ 20 extranjero.",
+      "notIncluded": "No incluye boleto turístico parcial ni ingreso a Maras: S/ 15 nacional o S/ 20 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "07:00"
       ],
@@ -258,9 +265,10 @@
           "id": "boleto-turistico-parcial-c2",
           "name": "Boleto turístico parcial circuito 2",
           "pricePEN": 70,
-          "note": "Referencia extranjero; peruano S/ 40.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Partial tourist ticket circuit 2",
-          "note_en": "Foreigner reference rate; Peruvian S/ 40."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
         },
         {
           "id": "maras",
@@ -268,13 +276,20 @@
           "pricePEN": 20,
           "note": "Referencia extranjero; peruano S/ 15.",
           "name_en": "Maras Salt Mines entrance",
-          "note_en": "Foreigner reference rate; Peruvian S/ 15."
+          "note_en": "Foreigner reference rate; Peruvian S/ 15.",
+          "peruvianPEN": 15
+        },
+        {
+          "id": "almuerzo-buffet",
+          "name": "Almuerzo buffet",
+          "name_en": "Buffet lunch",
+          "pricePEN": 20,
+          "kind": "service"
         }
       ],
       "name_en": "Sacred Valley VIP Full Day",
       "shortName_en": "VIP Valley",
       "category_en": "Sacred Valley",
-      "priceAltLabel_en": "with lunch",
       "durationLabel_en": "07:00 to 20:00",
       "startLabel_en": "07:00",
       "frequency_en": "Daily departure",
@@ -282,10 +297,9 @@
       "includes_en": [
         "Shared tourist transport",
         "Professional guide",
-        "Operational assistance",
-        "Option with buffet lunch"
+        "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket and Maras entrance not included: S/ 15 for nationals or S/ 20 for foreigners."
+      "notIncluded_en": "Partial tourist ticket and Maras entrance not included: S/ 15 for nationals or S/ 20 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "valle-sagrado-vip-conexion",
@@ -295,8 +309,6 @@
       "category": "Valle Sagrado",
       "currency": "PEN",
       "pricePEN": 40,
-      "priceAltPEN": 65,
-      "priceAltLabel": "con almuerzo",
       "durationLabel": "07:00 a 15:30",
       "startLabel": "07:00",
       "frequency": "Salida diaria",
@@ -311,7 +323,7 @@
         "Guía profesional",
         "Finalización en Ollantaytambo"
       ],
-      "notIncluded": "No incluye boleto turístico parcial ni ingreso a Maras: S/ 15 nacional o S/ 20 extranjero.",
+      "notIncluded": "No incluye boleto turístico parcial ni ingreso a Maras: S/ 15 nacional o S/ 20 extranjero. Almuerzo buffet opcional: S/ 20 por persona.",
       "schedules": [
         "07:00"
       ],
@@ -320,9 +332,10 @@
           "id": "boleto-turistico-parcial-c2",
           "name": "Boleto turístico parcial circuito 2",
           "pricePEN": 70,
-          "note": "Referencia extranjero; peruano S/ 40.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Partial tourist ticket circuit 2",
-          "note_en": "Foreigner reference rate; Peruvian S/ 40."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
         },
         {
           "id": "maras",
@@ -330,13 +343,20 @@
           "pricePEN": 20,
           "note": "Referencia extranjero; peruano S/ 15.",
           "name_en": "Maras Salt Mines entrance",
-          "note_en": "Foreigner reference rate; Peruvian S/ 15."
+          "note_en": "Foreigner reference rate; Peruvian S/ 15.",
+          "peruvianPEN": 15
+        },
+        {
+          "id": "almuerzo-buffet",
+          "name": "Almuerzo buffet",
+          "name_en": "Buffet lunch",
+          "pricePEN": 20,
+          "kind": "service"
         }
       ],
       "name_en": "Sacred Valley VIP Connection to Machu Picchu",
       "shortName_en": "VIP Valley Connection",
       "category_en": "Sacred Valley",
-      "priceAltLabel_en": "with lunch",
       "durationLabel_en": "07:00 to 15:30",
       "startLabel_en": "07:00",
       "frequency_en": "Daily departure",
@@ -346,7 +366,7 @@
         "Professional guide",
         "Operational assistance"
       ],
-      "notIncluded_en": "Partial tourist ticket and Maras entrance not included: S/ 15 for nationals or S/ 20 for foreigners."
+      "notIncluded_en": "Partial tourist ticket and Maras entrance not included: S/ 15 for nationals or S/ 20 for foreigners. Optional buffet lunch: PEN 20 per person."
     },
     {
       "id": "maras-moray",
@@ -381,15 +401,17 @@
           "pricePEN": 20,
           "note": "Referencia extranjero; peruano S/ 15.",
           "name_en": "Maras Salt Mines entrance",
-          "note_en": "Foreigner reference rate; Peruvian S/ 15."
+          "note_en": "Foreigner reference rate; Peruvian S/ 15.",
+          "peruvianPEN": 15
         },
         {
           "id": "moray-boleto",
           "name": "Boleto turístico para Moray",
           "pricePEN": 70,
-          "note": "Según boleto turístico aplicable.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "Tourist ticket for Moray",
-          "note_en": "According to applicable tourist ticket."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
         }
       ],
       "name_en": "Maras and Moray",
@@ -437,9 +459,10 @@
           "id": "valle-sur-ticket",
           "name": "Boleto turístico Valle Sur",
           "pricePEN": 70,
-          "note": "Consultar tarifa según nacionalidad.",
+          "note": "Peruanos S/ 40; otras nacionalidades S/ 70.",
           "name_en": "South Valley tourist ticket",
-          "note_en": "Check rate according to nationality."
+          "note_en": "Peruvian S/ 40; other nationalities S/ 70.",
+          "peruvianPEN": 40
         },
         {
           "id": "andahuaylillas-capilla",
@@ -495,7 +518,8 @@
           "pricePEN": 25,
           "note": "Referencia extranjero; peruano S/ 20.",
           "name_en": "Rainbow Mountain entrance",
-          "note_en": "Foreigner reference rate; Peruvian S/ 20."
+          "note_en": "Foreigner reference rate; Peruvian S/ 20.",
+          "peruvianPEN": 20
         }
       ],
       "name_en": "Rainbow Mountain",
@@ -569,7 +593,7 @@
       "shortName": "Siete Lagunas",
       "category": "Aventura",
       "currency": "PEN",
-      "pricePEN": 120,
+      "pricePEN": 125,
       "durationLabel": "04:00 a 18:00",
       "startLabel": "04:00",
       "frequency": "Salida diaria",
@@ -624,7 +648,7 @@
         "Recorrido por Circuito 2",
         "Asistencia en punto de encuentro"
       ],
-      "notIncluded": "No incluye entrada a Machu Picchu, tren ni bus Consettur.",
+      "notIncluded": "No incluye entrada a Machu Picchu, tren ni bus Consettur. Inglés: tarifa grupal hasta 6 y adicional por pasajero desde el séptimo.",
       "schedules": [
         "09:00",
         "10:00",
@@ -642,7 +666,13 @@
         "Professional Machu Picchu guide",
         "Operational coordination"
       ],
-      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included."
+      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included. English: group rate up to 6 plus an additional fee per traveler from the seventh.",
+      "pricingMode": "guide2",
+      "groupPEN": 195,
+      "groupCapacity": 6,
+      "extraPEN": 35,
+      "priceUnit": "por persona en español",
+      "priceUnit_en": "per person in Spanish"
     },
     {
       "id": "guiado-machu-picchu-privado",
@@ -651,7 +681,7 @@
       "shortName": "Guiado privado MP",
       "category": "Machu Picchu",
       "currency": "PEN",
-      "pricePEN": 170,
+      "pricePEN": 195,
       "priceUnit": "por grupo",
       "groupMax": 10,
       "durationLabel": "2 h 30 min aprox.",
@@ -662,7 +692,7 @@
         "../assets/data/tours-machu-picchu.json",
         "../assets/data/agencias-tours.json"
       ],
-      "description": "Servicio guiado privado para Circuito 1 o Circuito 3. Ideal para grupos pequeños que desean mayor flexibilidad dentro del horario confirmado.",
+      "description": "Servicio guiado privado para Circuito 1 o Circuito 3. Ideal para grupos pequeños que desean mayor flexibilidad dentro del horario confirmado. Guiado privado en español o inglés. Tarifa única por grupo de hasta 10 pasajeros.",
       "includes": [
         "Guía privado en Machu Picchu",
         "Circuito 1 o 3 según ticket",
@@ -679,13 +709,17 @@
       "durationLabel_en": "Approx. 2 h 30 min",
       "startLabel_en": "To be coordinated",
       "frequency_en": "Private service only",
-      "description_en": "Private guided service for Circuit 1 or Circuit 3. Ideal for small groups looking for greater flexibility within the confirmed schedule.",
+      "description_en": "Private guided service for Circuit 1 or Circuit 3. Ideal for small groups looking for greater flexibility within the confirmed schedule. Private Spanish or English guide. Flat group rate for up to 10 travelers.",
       "includes_en": [
         "Private guiding service",
         "Professional Machu Picchu guide",
         "Operational coordination"
       ],
-      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included."
+      "notIncluded_en": "Machu Picchu entrance, train and Consettur bus not included.",
+      "pricingMode": "private",
+      "groupPEN": 195,
+      "groupCapacity": 6,
+      "maxPax": 10
     },
     {
       "id": "machu-picchu-full-day-extranjero",
@@ -693,9 +727,8 @@
       "name": "Machu Picchu Full Day para extranjeros",
       "shortName": "Full Day Machu Picchu",
       "category": "Machu Picchu",
-      "currency": "USD",
-      "priceUSD": 230,
-      "pricePEN": 777.4,
+      "currency": "PEN",
+      "pricePEN": 795.8,
       "durationLabel": "Full Day",
       "startLabel": "Según tren confirmado",
       "frequency": "Salida diaria sujeta a tickets",
@@ -711,7 +744,7 @@
         "Ingreso a Machu Picchu",
         "Guía profesional en Machu Picchu"
       ],
-      "notIncluded": "No incluye alimentación ni servicios no mencionados.",
+      "notIncluded": "No incluye alimentación ni servicios no mencionados. Circuito 1, 2 o 3 según disponibilidad. Tren Inca Rail previsto 06:40 de ida y 20:20 de retorno el mismo día. Variaciones de tren pueden requerir un suplemento previamente acordado.",
       "schedules": [
         "Según tren confirmado"
       ],
@@ -729,7 +762,8 @@
         "Machu Picchu entrance ticket",
         "Guided tour in Machu Picchu"
       ],
-      "notIncluded_en": "Meals and services not mentioned are not included."
+      "notIncluded_en": "Meals and services not mentioned are not included. Circuit 1, 2 or 3 subject to availability. Planned Inca Rail outbound 06:40 and return 20:20 the same day. Train changes may require a separately agreed supplement.",
+      "minLeadDays": 4
     },
     {
       "id": "machu-picchu-overnight-extranjero",
@@ -737,9 +771,8 @@
       "name": "Machu Picchu Overnight para extranjeros",
       "shortName": "Machu Picchu Overnight",
       "category": "Machu Picchu",
-      "currency": "USD",
-      "priceUSD": 260,
-      "pricePEN": 878.8,
+      "currency": "PEN",
+      "pricePEN": 899,
       "durationLabel": "2 días / 1 noche",
       "startLabel": "Según tren confirmado",
       "frequency": "Salida diaria sujeta a tickets",
@@ -756,7 +789,7 @@
         "Desayuno del hotel",
         "Guía profesional en Machu Picchu"
       ],
-      "notIncluded": "Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento.",
+      "notIncluded": "Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento. Circuito 1, 2 o 3 según disponibilidad. Tren Inca Rail previsto 06:40 de ida y 20:20 de retorno al día siguiente. Variaciones de tren pueden requerir un suplemento previamente acordado.",
       "schedules": [
         "Según tren confirmado"
       ],
@@ -775,7 +808,9 @@
         "Hotel breakfast",
         "Guided tour in Machu Picchu"
       ],
-      "notIncluded_en": "Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement."
+      "notIncluded_en": "Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement. Circuit 1, 2 or 3 subject to availability. Planned Inca Rail outbound 06:40 and return 20:20 the next day. Train changes may require a separately agreed supplement.",
+      "minLeadDays": 4,
+      "minPax": 2
     },
     {
       "id": "machu-picchu-full-day-peruano",
@@ -799,7 +834,7 @@
         "Ingreso a Machu Picchu",
         "Guía profesional en Machu Picchu"
       ],
-      "notIncluded": "No incluye ticket de tren. Tren turístico o tren local se cotiza aparte.",
+      "notIncluded": "No incluye ticket de tren. Tren turístico o tren local se cotiza aparte. Tarifa exclusiva para turistas peruanos, considerando Circuito 2; otro circuito puede requerir cotización adicional previa.",
       "schedules": [
         "Según tren confirmado"
       ],
@@ -816,7 +851,9 @@
         "Machu Picchu entrance ticket",
         "Guided tour in Machu Picchu"
       ],
-      "notIncluded_en": "Train ticket not included. Tourist or local train is quoted separately."
+      "notIncluded_en": "Train ticket not included. Tourist or local train is quoted separately. Peruvian travelers only; based on Circuit 2. Other circuits may require a separate quote.",
+      "minLeadDays": 4,
+      "peruOnly": true
     },
     {
       "id": "machu-picchu-overnight-peruano",
@@ -841,7 +878,7 @@
         "Desayuno del hotel",
         "Guía profesional en Machu Picchu"
       ],
-      "notIncluded": "No incluye ticket de tren. Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento.",
+      "notIncluded": "No incluye ticket de tren. Tarifa calculada en base a habitación doble, mínimo 2 personas. Si viaja 1 persona, consultar suplemento. Tarifa exclusiva para turistas peruanos, considerando Circuito 2; otro circuito puede requerir cotización adicional previa.",
       "schedules": [
         "Según tren confirmado"
       ],
@@ -859,7 +896,10 @@
         "Hotel breakfast",
         "Guided tour in Machu Picchu"
       ],
-      "notIncluded_en": "Train ticket not included. Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement."
+      "notIncluded_en": "Train ticket not included. Rate based on double room, minimum 2 travelers. If traveling alone, please request supplement. Peruvian travelers only; based on Circuit 2. Other circuits may require a separate quote.",
+      "minLeadDays": 4,
+      "minPax": 2,
+      "peruOnly": true
     }
   ]
 }
