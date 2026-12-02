@@ -96,7 +96,7 @@
           </div>
         </section>
 
-        <div id="agencyFormLoader" class="mct-form-loader" hidden>
+        <section class="form-block"><label style="display:flex;align-items:flex-start;gap:10px"><input type="checkbox" id="acceptB2BTerms" required style="width:18px;height:18px;flex:none;margin-top:4px"><span>He leído y acepto los <a href="../pages/legales/terminos-agencias-b2b.html" target="_blank" rel="noopener">Términos y condiciones B2B</a> y la <a href="../pages/legales/politica-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Me comprometo a contar con una base legal válida para compartir y conservar los datos de mis pasajeros.</span></label></section><div id="agencyFormLoader" class="mct-form-loader" hidden>
           <span class="mct-form-loader__spinner" aria-hidden="true"></span>
           <span>Enviando registro...</span>
         </div>
@@ -119,7 +119,7 @@
   <script src="../assets/js/components/header.js"></script>
   <script src="../assets/js/components/footer.js"></script>
   <script src="./assets/js/pages/agencias-i18n.js?v=12.2"></script>
-  <script src="./assets/js/pages/registro-agencias.js?v=12.3" defer></script>
+  <script src="./assets/js/pages/registro-agencias.js?v=12.5.2" defer></script>
   <script>
     async function loadAgencyComponent(name, targetId) { const target = document.getElementById(targetId); if (!target) return; try { const res = await fetch(`../components/${name}.html`); target.innerHTML = await res.text(); if (name === 'header' && window.MyCuscoTripHeader) new window.MyCuscoTripHeader(); if (name === 'footer' && window.MyCuscoTripFooter) window.MyCuscoTripFooter.initFooterAccordions(); } catch(e) { console.warn(e); } }
     document.addEventListener('DOMContentLoaded', () => { loadAgencyComponent('header','header-container'); loadAgencyComponent('footer','footer-container'); });

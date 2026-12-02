@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../../" />
+  <title>Términos y condiciones B2B | My Cusco Trip</title>
+  <meta name="description" content="Condiciones detalladas para cotizaciones, reservas, pagos, cambios y prestación de servicios turísticos de My Cusco Trip." />
+  <link rel="canonical" href="https://mycuscotrip.com/pages/legales/terminos-agencias-b2b.html" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/css/main.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/header.css" />
+  <link rel="stylesheet" href="./assets/css/footer.css" />
+  <link rel="stylesheet" href="./assets/css/responsive.css" />
+  <link rel="stylesheet" href="./assets/css/static-page.css" />
+  <link rel="stylesheet" href="./assets/css/public-forms.css" />
+
+</head>
+<body class="static-page">
+  <div id="header-container"></div>
+  <a class="wa-float" href="https://wa.me/51900608980" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="./assets/img/logos/LogoWhatsapp.png" alt="WhatsApp" /></a>
+  <main>
+    <section class="static-hero"><div class="container"><span class="static-hero__eyebrow">Legales</span><h1>Términos y condiciones B2B</h1><p>Condiciones de acceso y uso del portal de agencias. Versión 02/12/2026.</p></div></section>
+    <section class="static-content"><div class="container static-layout"><div>
+<article class="static-card"><h2>1. Acceso y reservas</h2><p>El portal está destinado a agencias y agentes independientes. El usuario debe proporcionar datos veraces, proteger sus credenciales y revisar precios, disponibilidad, condiciones particulares y confirmaciones antes de comprometer servicios. El pago no sustituye la confirmación operativa. Se aplican también las condiciones generales de los servicios.</p><h2>2. Datos de pasajeros</h2><p>La agencia debe informar a los viajeros sobre el tratamiento y comunicación de sus datos a My Cusco Trip y proveedores necesarios, contar con una base jurídica válida y obtener y conservar evidencia del consentimiento cuando sea exigible. La compra de un servicio no autoriza por sí sola la conservación indefinida de datos para futuras reservas.</p><h2>3. Agenda privada</h2><p>Solo se guardarán datos necesarios para gestionar servicios futuros cuando exista autorización o base jurídica aplicable a esa finalidad. La agencia debe mantenerlos actualizados, limitar el acceso a personal autorizado y eliminar los datos cuando dejen de ser necesarios o proceda una solicitud del titular. Eliminar un contacto de la agenda no modifica las reservas existentes ni los registros que deban conservarse por obligación legal.</p><h2>4. Privacidad y derechos</h2><p>My Cusco Trip tratará los datos conforme a la normativa peruana aplicable y su política de privacidad. Las solicitudes de acceso, rectificación, cancelación u oposición y los incidentes de seguridad podrán comunicarse a agencias@mycuscotrip.com. No se autoriza el uso de la agenda para publicidad no consentida.</p><h2>5. Condiciones complementarias</h2><p>Consulta los <a href="pages/legales/terminos-condiciones.html">términos generales de servicios</a> y la <a href="pages/legales/politica-privacidad.html">política de privacidad</a>.</p></article></div></div></section></main>
+  <div id="footer-container"></div>
+  <script>
+    const IS_GITHUB_PAGES=window.location.hostname.includes("github.io");
+    const BASE_PATH=IS_GITHUB_PAGES?"/mycuscotrip/":"/";
+    async function loadComponent(name,targetId){try{const r=await fetch(`${BASE_PATH}components/${name}.html`,{cache:"no-store"});if(!r.ok)throw new Error(r.status);const target=document.getElementById(targetId);if(target)target.innerHTML=await r.text();}catch(e){console.error(`Error cargando ${name}:`,e);}}
+    async function initializePage(){await Promise.all([loadComponent("header","header-container"),loadComponent("footer","footer-container")]);window.initMyCuscoTripHeader?.();window.MyCuscoTripFooter?.initFooterAccordions?.();}
+    document.readyState==="loading"?document.addEventListener("DOMContentLoaded",initializePage):initializePage();
+  </script>
+  <script src="./assets/js/config/tracking-config.js"></script>
+  <script src="./assets/js/components/tracking.js"></script>
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/pages/static-page-i18n.js"></script>
+  <script src="./assets/js/components/header.js"></script>
+  <script src="./assets/js/components/footer.js"></script>
+  <script src="./assets/js/config/public-forms-config.js"></script>
+  <script src="./assets/js/components/public-forms.js"></script>
+
+</body>
+</html>

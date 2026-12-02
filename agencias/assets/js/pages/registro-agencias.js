@@ -324,6 +324,8 @@
       const agency = {
         id: `AG-${Date.now()}`,
         providerType: 'agency',
+        termsAccepted: $('#acceptB2BTerms').checked,
+        termsVersion: '2026-12-02',
         registrationType: type,
         status: 'Aprobado',
         password,
