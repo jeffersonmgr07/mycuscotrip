@@ -1,0 +1,10 @@
+/* Passenger book V12.5.1 */
+.agency-page #bookDialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(94vw,650px)!important;max-width:94vw!important;max-height:90vh;max-height:90dvh;box-sizing:border-box;border:1px solid #dce7df;border-radius:16px;padding:20px;background:#fff;color:#183b2a;overflow:auto;box-shadow:0 18px 70px #122c2455}
+#bookDialog::backdrop{background:#0a241db0}
+.agency-page #newPassenger{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#c4e96c!important;color:#073322!important;border:1.5px solid #fff!important;border-radius:10px;min-height:44px;font-weight:700}
+.ag-book-picker{display:grid;gap:6px;margin:12px 0;min-width:0}
+.agency-page input.ag-book-search,.agency-page #bookSearch{display:block;width:100%!important;min-height:46px!important;box-sizing:border-box;padding:11px 13px!important;border:1px solid #c9d9d0!important;border-radius:12px!important;background:#fff!important;color:#183b2a!important;font-family:inherit!important;font-size:16px!important;line-height:1.4!important}
+.ag-book-results{display:grid;gap:4px;max-height:220px;overflow:auto}
+.ag-book-results:empty{display:none}
+.ag-book-results button{width:100%;text-align:left;justify-content:flex-start;min-height:44px;border:1px solid #dce7df!important;background:#f3f8f4!important;color:#073322!important;border-radius:9px;font:inherit}
+@media(max-width:760px){#bookDialog .form-grid{grid-template-columns:1fr!important}}
