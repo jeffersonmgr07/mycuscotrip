@@ -8,24 +8,42 @@ function picker(root,read,fill){if(root.querySelector('[data-book-picker]'))retu
 function validBirth(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return false;const d=new Date(v+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===v&&v>='1900-01-01'&&v<=new Date().toISOString().slice(0,10);}function birthPicker(el){
  if(!el||el._mctBirth)return;
  const en=localStorage.getItem('site_lang')==='en',today=new Date(),maxYear=today.getFullYear(),maxMonth=today.getMonth();
- let year=maxYear,month=maxMonth;
+ let year=maxYear,month=maxMonth,mode='days',host=null;
  const wrap=document.createElement('div');wrap.className='ag-birth-wrap';
- const toggle=document.createElement('button');toggle.type='button';toggle.className='ag-birth-toggle';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',en?'Date of birth':'Fecha de nacimiento');
- const panel=document.createElement('div');panel.className='ag-birth-panel';panel.hidden=true;
+ const button=(label,cls)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;return b;};
+ const toggle=button('','ag-birth-toggle');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label',en?'Date of birth':'Fecha de nacimiento');
+ const panel=document.createElement('div');panel.className='ag-birth-panel';panel.hidden=true;panel.setAttribute('role','group');panel.setAttribute('aria-label',en?'Choose date of birth':'Elegir fecha de nacimiento');
  const nav=document.createElement('div');nav.className='ag-birth-nav';
- const ms=document.createElement('select'),ys=document.createElement('select');ms.dataset.agCustom='native';ys.dataset.agCustom='native';ms.setAttribute('aria-label',en?'Month':'Mes');ys.setAttribute('aria-label',en?'Year':'Año');
+ const ms=button('','ag-birth-choice'),ys=button('','ag-birth-choice');ms.setAttribute('aria-label',en?'Choose month':'Elegir mes');ys.setAttribute('aria-label',en?'Choose year':'Elegir año');
+ nav.append(ms,ys);
+ const grid=document.createElement('div');grid.className='ag-birth-days';
+ const choices=document.createElement('div');choices.className='ag-birth-choices';choices.hidden=true;
+ panel.append(nav,grid,choices);wrap.append(toggle);el.type='hidden';el.after(wrap);
  const months=Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(en?'en':'es',{month:'long'}).format(new Date(2020,i,1)));
- months.forEach((name,i)=>ms.add(new Option(name,i)));for(let y=maxYear;y>=1900;y--)ys.add(new Option(String(y),y));
- nav.append(ms,ys);const grid=document.createElement('div');grid.className='ag-birth-days';panel.append(nav,grid);wrap.append(toggle,panel);el.type='hidden';el.after(wrap);
  const format=v=>validBirth(v)?v.split('-').reverse().join('/'):(en?'Select date':'Seleccionar fecha');
- function close(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
+ function close(){panel.hidden=true;panel.remove();host=null;mode='days';toggle.setAttribute('aria-expanded','false');}
  function sync(){toggle.textContent=format(el.value);if(validBirth(el.value)){year=Number(el.value.slice(0,4));month=Number(el.value.slice(5,7))-1;}else{year=maxYear;month=maxMonth;}}
- function render(){if(year===maxYear&&month>maxMonth)month=maxMonth;ys.value=String(year);ms.value=String(month);Array.from(ms.options).forEach((o,i)=>o.disabled=year===maxYear&&i>maxMonth);grid.replaceChildren();for(const day of (en?['Mo','Tu','We','Th','Fr','Sa','Su']:['Lu','Ma','Mi','Ju','Vi','Sá','Do'])){const d=document.createElement('span');d.textContent=day;grid.append(d);}const offset=(new Date(year,month,1).getDay()+6)%7;for(let i=0;i<offset;i++)grid.append(document.createElement('span'));for(let day=1;day<=new Date(year,month+1,0).getDate();day++){const v=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),b=document.createElement('button');b.type='button';b.textContent=String(day);b.disabled=!validBirth(v);b.setAttribute('aria-pressed',String(el.value===v));b.onclick=()=>{setDate(v);el.dispatchEvent(new Event('change',{bubbles:true}));close();toggle.focus();};grid.append(b);}}
+ function position(){if(panel.hidden)return;const rect=toggle.getBoundingClientRect(),vv=window.visualViewport,x=vv?.offsetLeft||0,y=vv?.offsetTop||0,w=vv?.width||innerWidth,h=vv?.height||innerHeight;const bounds=host&&host!==document.body?host.getBoundingClientRect():{left:x,top:y,right:x+w,bottom:y+h};if(rect.bottom<Math.max(y,bounds.top)||rect.top>Math.min(y+h,bounds.bottom)){close();return;}const width=Math.min(330,w-16,Math.max(220,bounds.right-bounds.left-16)),left=Math.max(x+8,bounds.left+8),right=Math.min(x+w-8,bounds.right-8);panel.style.width=width+'px';panel.style.maxHeight=Math.max(100,h-16)+'px';const height=panel.offsetHeight;panel.style.left=Math.max(left,Math.min(rect.left,right-width))+'px';panel.style.top=Math.max(y+8,Math.min(rect.bottom+6+height>y+h-8?rect.top-height-6:rect.bottom+6,y+h-height-8))+'px';}
+ function render(){
+  if(year===maxYear&&month>maxMonth)month=maxMonth;
+  ms.textContent=months[month];ys.textContent=String(year);ms.setAttribute('aria-expanded',String(mode==='months'));ys.setAttribute('aria-expanded',String(mode==='years'));
+  grid.hidden=mode!=='days';choices.hidden=mode==='days';choices.replaceChildren();grid.replaceChildren();
+  if(mode!=='days'){
+   const entries=mode==='years'?Array.from({length:maxYear-1899},(_,i)=>[maxYear-i,String(maxYear-i)]):months.map((name,i)=>[i,name]);
+   const isYear=mode==='years';choices.classList.toggle('ag-birth-years',isYear);
+   for(const [value,label] of entries){const b=button(label,'ag-birth-option');b.disabled=!isYear&&year===maxYear&&value>maxMonth;b.setAttribute('aria-pressed',String(value===(isYear?year:month)));b.onclick=()=>{if(isYear)year=value;else month=value;mode=isYear?'months':'days';render();};choices.append(b);}
+   choices.scrollTop=0;if(isYear){const selected=choices.querySelector('[aria-pressed="true"]');if(selected)choices.scrollTop=Math.max(0,selected.offsetTop-choices.offsetTop-55);}
+  }else{
+   for(const day of (en?['Mo','Tu','We','Th','Fr','Sa','Su']:['Lu','Ma','Mi','Ju','Vi','Sá','Do'])){const d=document.createElement('span');d.textContent=day;grid.append(d);}
+   const offset=(new Date(year,month,1).getDay()+6)%7;for(let i=0;i<offset;i++)grid.append(document.createElement('span'));
+   for(let day=1;day<=new Date(year,month+1,0).getDate();day++){const v=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),b=button(String(day),'ag-birth-day');b.disabled=!validBirth(v);b.setAttribute('aria-pressed',String(el.value===v));b.onclick=()=>{setDate(v);el.dispatchEvent(new Event('change',{bubbles:true}));close();toggle.focus({preventScroll:true});};grid.append(b);}
+  }position();
+ }
  function setDate(v){el.value=validBirth(v)?v:'';sync();if(!panel.hidden)render();}
- toggle.onclick=()=>{if(!panel.hidden){close();return;}document.dispatchEvent(new Event('agency:close-birth'));sync();panel.hidden=false;toggle.setAttribute('aria-expanded','true');render();};
- ys.onchange=()=>{year=Number(ys.value);render();};ms.onchange=()=>{month=Number(ms.value);render();};
- const reset=()=>{setTimeout(()=>{sync();close();},0);},outside=e=>{if(!wrap.contains(e.target))close();},escape=e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();close();toggle.focus();}};
- el.form?.addEventListener('reset',reset);document.addEventListener('agency:close-birth',close);document.addEventListener('agency:close-controls',close);document.addEventListener('pointerdown',outside);wrap.addEventListener('keydown',escape);
- el._mctBirth={setDate,clear:()=>{setDate('');close();},destroy:()=>{el.form?.removeEventListener('reset',reset);document.removeEventListener('agency:close-birth',close);document.removeEventListener('agency:close-controls',close);document.removeEventListener('pointerdown',outside);wrap.remove();el.type='text';delete el._mctBirth;}};sync();
+ toggle.onclick=()=>{if(!panel.hidden){close();return;}document.dispatchEvent(new Event('agency:close-birth'));document.dispatchEvent(new Event('agency:close-controls'));sync();host=el.closest('dialog[open]')||document.body;host.append(panel);panel.hidden=false;mode='days';toggle.setAttribute('aria-expanded','true');render();};
+ ms.onclick=()=>{mode=mode==='months'?'days':'months';render();};ys.onclick=()=>{mode=mode==='years'?'days':'years';render();};
+ const reset=()=>{setTimeout(()=>{sync();close();},0);},outside=e=>{if(!wrap.contains(e.target)&&!panel.contains(e.target))close();},escape=e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();close();toggle.focus({preventScroll:true});}},scroll=e=>{if(!panel.hidden&&!panel.contains(e.target))position();};
+ const dialog=el.closest('dialog');dialog?.addEventListener('close',close);el.form?.addEventListener('reset',reset);document.addEventListener('agency:close-birth',close);document.addEventListener('agency:close-controls',close);document.addEventListener('pointerdown',outside);document.addEventListener('scroll',scroll,true);window.addEventListener('resize',position);window.visualViewport?.addEventListener('resize',position);wrap.addEventListener('keydown',escape);panel.addEventListener('keydown',escape);
+ el._mctBirth={setDate,clear:()=>{setDate('');close();},destroy:()=>{close();dialog?.removeEventListener('close',close);el.form?.removeEventListener('reset',reset);document.removeEventListener('agency:close-birth',close);document.removeEventListener('agency:close-controls',close);document.removeEventListener('pointerdown',outside);document.removeEventListener('scroll',scroll,true);window.removeEventListener('resize',position);window.visualViewport?.removeEventListener('resize',position);wrap.remove();el.type='text';delete el._mctBirth;}};sync();
 }
 window.MCTPassengerBook={api,list,save,picker,fields,validBirth,birthPicker};})();

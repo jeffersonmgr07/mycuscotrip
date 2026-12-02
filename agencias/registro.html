@@ -18,7 +18,7 @@
   <link href="./assets/css/agencias.css" rel="stylesheet" />
 <link rel="stylesheet" href="./assets/css/agency-redesign.css?v=12.3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"><script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/es.js" defer></script><script src="./assets/js/pages/agency-controls.js?v=12.3" defer></script>
-<link rel="stylesheet" href="./assets/css/passenger-book.css?v=12.5.4"></head>
+<link rel="stylesheet" href="./assets/css/passenger-book.css?v=12.5.6"></head>
 <body class="agency-page agency-register-page">
   <div id="header-container"></div>
   <main class="agency-main agency-main--narrow">
@@ -37,20 +37,20 @@
           <h2>Tipo de registro</h2>
           <p class="dialog-help">Elige si te registrarás como agente independiente o como empresa/agencia constituida.</p>
           <div class="registration-type-toggle" role="radiogroup" aria-label="Tipo de registro">
-            <label class="registration-type-card is-active" data-registration-card="natural">
-              <input type="radio" name="registrationType" value="natural" checked />
-              <strong>Persona natural</strong>
-              <small>Agente independiente o representante que opera con documento personal.</small>
-            </label>
-            <label class="registration-type-card" data-registration-card="company">
-              <input type="radio" name="registrationType" value="company" />
+            <label class="registration-type-card is-active" data-registration-card="company">
+              <input type="radio" name="registrationType" value="company" checked />
               <strong>Empresa</strong>
               <small>Agencia de viajes con razón social, identificación fiscal y nombre comercial.</small>
+            </label>
+            <label class="registration-type-card" data-registration-card="natural">
+              <input type="radio" name="registrationType" value="natural" />
+              <strong>Persona natural</strong>
+              <small>Agente independiente o representante que opera con documento personal.</small>
             </label>
           </div>
         </section>
 
-        <section class="form-block" id="companyBlock" hidden>
+        <section class="form-block" id="companyBlock">
           <h2>Datos fiscales de la empresa</h2>
           <div class="form-grid">
             <label class="field"><span>País fiscal de la empresa</span><select id="companyCountry"></select></label>
@@ -61,7 +61,7 @@
         </section>
 
         <section class="form-block" id="personBlock">
-          <h2 id="representativeTitle">Datos de la persona natural</h2>
+          <h2 id="representativeTitle">Datos del representante legal</h2>
           <div class="form-grid">
             <label class="field"><span>Nombres</span><input id="legalFirstName" required autocomplete="given-name" /></label>
             <label class="field"><span>Apellidos</span><input id="legalLastName" required autocomplete="family-name" /></label>
@@ -119,9 +119,9 @@
   <script src="../assets/js/components/header.js"></script>
   <script src="../assets/js/components/footer.js"></script>
   <script src="./assets/js/pages/agencias-i18n.js?v=12.2"></script>
-  <script src="./assets/js/pages/registro-agencias.js?v=12.5.2" defer></script>
+  <script src="./assets/js/pages/registro-agencias.js?v=12.5.6" defer></script>
   <script>
-    async function loadAgencyComponent(name, targetId) { const target = document.getElementById(targetId); if (!target) return; try { const res = await fetch(`../components/${name}.html`); target.innerHTML = await res.text(); if (name === 'header' && window.MyCuscoTripHeader) new window.MyCuscoTripHeader(); if (name === 'footer' && window.MyCuscoTripFooter) window.MyCuscoTripFooter.initFooterAccordions(); } catch(e) { console.warn(e); } }
+    async function loadAgencyComponent(name, targetId) { const target = document.getElementById(targetId); if (!target) return; try { const res = await fetch(`../components/${name}.html`); target.innerHTML = await res.text(); if (name === 'header') { if(window.MyCuscoTripHeader) new window.MyCuscoTripHeader(); const header=target.querySelector('.header'); if(header){const measure=()=>document.body.style.setProperty('--ag-register-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(header);window.addEventListener('resize',measure);} } if (name === 'footer' && window.MyCuscoTripFooter) window.MyCuscoTripFooter.initFooterAccordions(); } catch(e) { console.warn(e); } }
     document.addEventListener('DOMContentLoaded', () => { loadAgencyComponent('header','header-container'); loadAgencyComponent('footer','footer-container'); });
   </script>
 </body>

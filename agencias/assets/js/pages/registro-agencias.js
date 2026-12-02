@@ -97,7 +97,7 @@
 
   function onlyDigits(input) { if (input) input.value = input.value.replace(/\D+/g, ''); }
   function validateEmail(email, label) { return EMAIL_RE.test(email) ? '' : `${label} debe ser un correo válido, por ejemplo nombre@dominio.com.`; }
-  function currentRegistrationType() { return document.querySelector('input[name="registrationType"]:checked')?.value || 'natural'; }
+  function currentRegistrationType() { return document.querySelector('input[name="registrationType"]:checked')?.value || 'company'; }
 
   function ruleForTaxCountry(country) {
     return TAX_RULES[country] || DEFAULT_TAX_RULE;
