@@ -125,7 +125,7 @@
         try { data = JSON.parse(text); } catch (error) { throw new Error('Respuesta no válida del servidor.'); }
 
         if (data.ok) {
-          setResult(true, 'Correo verificado correctamente', data.message || 'Tu correo fue verificado correctamente.', 'Ya puedes ingresar al portal con tu correo y contraseña.');
+          setResult(true, 'Correo verificado correctamente', data.message || 'Tu correo fue verificado correctamente.', data.approved ? 'Ya puedes ingresar al portal con tu correo y contraseña.' : 'Contacta al equipo de agencias para consultar tu acceso.');
         } else {
           setResult(false, 'No se pudo verificar el correo', data.message || 'El enlace no existe o ya no está disponible.', 'Revisa si usaste el correo más reciente o solicita un nuevo registro.');
         }
