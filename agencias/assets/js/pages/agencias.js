@@ -318,7 +318,7 @@
   function cartQuote(item,strict=true){const service=findService(item.serviceId);if(!service||!canSeeService(service)||item.travelDate<dateMin(service))throw Error('Revisa disponibilidad y fecha del servicio. Quita y vuelve a agregar esta reserva.');if(item.priceVersion!==MCTB2BPrice.version)throw Error('Tarifa actualizada: quita y vuelve a agregar esta reserva.');return MCTB2BPrice.quote(service,item,isPeruvianAgency(),state.exchangeRate,strict,paymentCurrency());}
   function ticketLabel(ticket){const other=money(ticketPrice(ticket));return ticket.peruvianPEN!=null?money(displayQuote(MCTB2BPrice.unit(ticket.peruvianPEN,isPeruvianAgency(),state.exchangeRate,paymentCurrency()).total))+' Perú / '+other+' extranjero':other;}
   function fullTravelersRequired(){const s=findService($('#selectedServiceId').value);return !!s&&MCTB2BPrice.needsFull(s,$$('[data-entry-ticket]:checked').map(x=>x.dataset.entryTicket));}
-  function syncTravelerRequirements(){const s=findService($('#selectedServiceId').value);if(!s)return;const all=fullTravelersRequired(),d=$('#passengersDetails'),cards=$$('[data-passenger-extra]');d.hidden=cards.length===0;if(d.hidden)d.open=false;if(all){$('#leadDetails').open=true;if(cards.length)d.open=true;}d.querySelector('summary small').textContent=all?(currentLocale()==='en'?'Required':'Obligatorio'):(currentLocale()==='en'?'Optional':'Opcional');const keys=['firstName','lastName','docType','docNumber','nationality'];cards.forEach(c=>{keys.forEach(k=>{const el=$('[data-pax="'+k+'"]',c);if(el)el.required=all;});});const leadKeys=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadLanguage','leadPhone'];const leadValid=leadKeys.every(id=>String(document.getElementById(id)?.value||'').trim())&&($('#leadPhoneCountry').value+$('#leadPhone').value).replace(/\D/g,'').length>=7;const valid=!all||(leadValid&&cards.every(c=>keys.every(k=>String($('[data-pax="'+k+'"]',c)?.value||'').trim())));$('#reserveForm button[type="submit"]').disabled=!valid;const pickup=$('#pickupDetails');pickup.hidden=s.pricingMode==='general-ticket';}
+  function syncTravelerRequirements(){const s=findService($('#selectedServiceId').value);if(!s)return;const all=true,d=$('#passengersDetails'),cards=$$('[data-passenger-extra]');d.hidden=cards.length===0;if(d.hidden)d.open=false;if(all){$('#leadDetails').open=true;if(cards.length)d.open=true;}d.querySelector('summary small').textContent=all?(currentLocale()==='en'?'Required':'Obligatorio'):(currentLocale()==='en'?'Optional':'Opcional');const keys=['firstName','lastName','docType','docNumber','nationality','birthDate'];cards.forEach(c=>{keys.forEach(k=>{const el=$('[data-pax="'+k+'"]',c);if(el)el.required=all;});});const leadKeys=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadBirthDate','leadLanguage','leadPhone'];const leadValid=leadKeys.every(id=>String(document.getElementById(id)?.value||'').trim())&&($('#leadPhoneCountry').value+$('#leadPhone').value).replace(/\D/g,'').length>=7;const valid=!all||(leadValid&&cards.every(c=>keys.every(k=>String($('[data-pax="'+k+'"]',c)?.value||'').trim())));$('#reserveForm button[type="submit"]').disabled=!valid;const pickup=$('#pickupDetails');pickup.hidden=s.pricingMode==='general-ticket';}
   function openReserve(id) {
     const service = findService(id);
     if (!service||!canSeeService(service)) return;
@@ -380,9 +380,9 @@
 
   function attachPassengerBook(){
     const book=window.MCTPassengerBook;if(!book)return;
-    const lead=$('#leadDetails'),map={firstName:'leadFirstName',lastName:'leadLastName',docType:'leadDocType',docNumber:'leadDocNumber',nationality:'leadNationality',language:'leadLanguage',phoneCountry:'leadPhoneCountry',phone:'leadPhone'};
-    const wire=(root,lookup)=>{const read=()=>Object.fromEntries(book.fields.map(([k])=>[k,lookup(k)?.value||'']));book.picker(root,read,p=>{book.fields.forEach(([k])=>{const el=lookup(k);if(el&&p[k]&&(!el.options||Array.from(el.options).some(o=>o.value===p[k]))){el.value=p[k];el.dispatchEvent(new Event('agency:refresh'));}});syncTravelerRequirements();});};
-    if(lead)wire(lead,k=>document.getElementById(map[k]));
+    const lead=$('#leadDetails'),map={firstName:'leadFirstName',lastName:'leadLastName',docType:'leadDocType',docNumber:'leadDocNumber',nationality:'leadNationality',birthDate:'leadBirthDate',email:'leadEmail',language:'leadLanguage',phoneCountry:'leadPhoneCountry',phone:'leadPhone'};
+    const wire=(root,lookup)=>{const read=()=>Object.fromEntries(book.fields.map(([k])=>[k,lookup(k)?.value||'']));book.picker(root,read,p=>{book.fields.forEach(([k])=>{const el=lookup(k);if(el&&p[k]&&(!el.options||Array.from(el.options).some(o=>o.value===p[k]))){if(el._flatpickr)el._flatpickr.setDate(p[k],false);else el.value=p[k];el.dispatchEvent(new Event('agency:refresh'));}});syncTravelerRequirements();});};
+    book.birthPicker($('#leadBirthDate'));$('[data-pax="birthDate"]').forEach(book.birthPicker);if(lead)wire(lead,k=>document.getElementById(map[k]));
     $$('[data-passenger-extra]').forEach(c=>wire(c,k=>$('[data-pax="'+k+'"]',c)));
   }
 
@@ -400,7 +400,7 @@
             <label class="field"><span>${t('agency.lastName', 'Apellidos')}</span><input data-pax="lastName" /></label>
             <label class="field"><span>${t('agency.docType', 'Tipo de documento')}</span><select data-pax="docType"><option>DNI</option><option>Pasaporte</option><option>Carnet de extranjería</option><option>Otro</option></select></label>
             <label class="field"><span>${t('agency.docNumber', 'Número de documento')}</span><input data-pax="docNumber" /></label><label class="field"><span>${currentLocale()==='en'?'Nationality':'Nacionalidad'}</span><select data-pax="nationality" data-country-select>${findService($('#selectedServiceId').value)?.peruOnly?'<option value="Perú">Perú</option>':countryOptions()}</select></label>
-            <label class="field"><span>Idioma</span><select data-pax="language"><option value="">Opcional</option><option>Español</option><option>Inglés</option></select></label><label class="field"><span>Código de país</span><select data-pax="phoneCountry">${$('#leadPhoneCountry').innerHTML}</select></label><label class="field"><span>Celular (opcional)</span><input data-pax="phone" type="tel"></label>
+            <label class="field"><span>Fecha de nacimiento</span><input data-pax="birthDate" placeholder="dd/mm/aaaa"></label><label class="field"><span>Correo (opcional)</span><input data-pax="email" type="email"></label><label class="field"><span>Idioma</span><select data-pax="language"><option value="">Opcional</option><option>Español</option><option>Inglés</option></select></label><label class="field"><span>Código de país</span><select data-pax="phoneCountry">${$('#leadPhoneCountry').innerHTML}</select></label><label class="field"><span>Celular (opcional)</span><input data-pax="phone" type="tel"></label>
           </div>
         </div>
       `);
@@ -421,12 +421,12 @@
       lastName: $('[data-pax="lastName"]', card).value.trim(),
       docType: $('[data-pax="docType"]', card).value,
       docNumber: $('[data-pax="docNumber"]', card).value.trim(),
-      nationality: $('[data-pax="nationality"]', card)?.value.trim() || ''
+      nationality: $('[data-pax="nationality"]', card)?.value.trim() || '',birthDate:$('[data-pax="birthDate"]',card).value,email:$('[data-pax="email"]',card).value,language:$('[data-pax="language"]',card).value,phoneCountry:$('[data-pax="phoneCountry"]',card).value,phone:$('[data-pax="phone"]',card).value
     }));
 
-    const leadFields=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadLanguage','leadPhone'];
-    if(!leadFields.every(id=>document.getElementById(id).value.trim())||($('#leadPhoneCountry').value+$('#leadPhone').value).replace(/\D/g,'').length<7){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, WhatsApp e idioma.');return;}
-    if(passengers.some(p=>(p.firstName||p.lastName||p.docNumber)&&(!p.firstName||!p.lastName||!p.docType||!p.docNumber||!p.nationality))){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
+    const leadFields=['leadFirstName','leadLastName','leadDocType','leadDocNumber','leadNationality','leadBirthDate','leadLanguage','leadPhone'];
+    if(!leadFields.every(id=>document.getElementById(id).value.trim())||($('#leadPhoneCountry').value+$('#leadPhone').value).replace(/\D/g,'').length<7){$('#leadDetails').open=true;alert(currentLocale()==='en'?'Complete all lead traveler fields.':'Completa los datos obligatorios del titular: nombre, apellido, documento, nacionalidad, fecha de nacimiento, WhatsApp e idioma.');return;}
+    if(!MCTPassengerBook.validBirth($('#leadBirthDate').value)||passengers.some(p=>!p.firstName||!p.lastName||!p.docType||!p.docNumber||!p.nationality||!MCTPassengerBook.validBirth(p.birthDate))){alert(currentLocale()==='en'?'Complete each entered passenger.':'Completa los datos de cada pasajero ingresado.');return;}
     const item = {
       id: `item_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       serviceId: service.id,priceVersion:MCTB2BPrice.version,
@@ -444,7 +444,7 @@
         lastName: $('#leadLastName').value.trim(),
         docType: $('#leadDocType').value,
         docNumber: $('#leadDocNumber').value.trim(),
-        nationality: $('#leadNationality')?.value.trim() || '',
+        nationality: $('#leadNationality')?.value.trim() || '',birthDate:$('#leadBirthDate').value,email:$('#leadEmail').value,phoneCountry:$('#leadPhoneCountry').value,
         language: $('#leadLanguage')?.value || '',
         phone: `${$('#leadPhoneCountry')?.value || ''} ${$('#leadPhone').value.trim()}`.trim()
       },
