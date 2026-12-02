@@ -254,7 +254,7 @@
     }));
     $('#leadLanguage')?.addEventListener('change', syncLanguageNotice);
     $('#logoutButton')?.addEventListener('click', logout);
-    $('#reserveForm').addEventListener('submit', addToCart);
+    $('#reserveForm').addEventListener('submit', event=>{event.preventDefault();if(window.MCTBusy?.active())return;return window.MCTBusy?window.MCTBusy.run(()=>addToCart(event),'Guardando…','Saving…'):addToCart(event);});
     $('#clearCartButton').addEventListener('click', clearCart);
     $('#generateOrderButton').addEventListener('click', generateOrder);
     $$('[data-close-modal]').forEach((button) => button.addEventListener('click', closeModals));
@@ -587,8 +587,7 @@
 
         <div class="ag-order-services">${orderItemsRows(order)}</div>
         <div class="order-totals">
-          <div><span>${t('agency.subtotalLabel', 'Servicios + tickets de ingreso')}</span><strong>${money(order.items?.some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0')&&order.paymentMethod==='paypal'?order.total:order.subtotal,order.currency)}</strong></div>
-          ${order.fee>0&&!(order.paymentMethod==='paypal'&&order.items?.some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0'))?`<div><span>Cargo de pago online</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
+          ${order.fee>0&&!(order.paymentMethod==='paypal'&&order.items?.some(i=>i.pricing?.paypalIncluded===true||i.pricing?.version==='12.0'))?`<div><span>${currentLocale()==='en'?'Online payment fee':'Comisión por pago online'}</span><strong>${money(order.fee,order.currency)}</strong></div>`:''}
           <div class="grand"><span>${t('agency.totalLabel', 'Total a pagar')}</span><strong>${money(order.total,order.currency)}</strong></div>
         </div>
       </div>
