@@ -325,7 +325,7 @@
     if(!state.paymentConfig){alert('Las tarifas se están actualizando. Recarga la página después de actualizar el backend.');return;}
     $('#reserveTitle').textContent = `${t('agency.book', 'Reservar')} · ${service.name}`;
     closeModals();
-    $('#reserveForm').reset();
+    $('#reserveForm').reset();$('#leadBirthDate')._flatpickr?.clear(false);
     $('#entryTicketOptions').innerHTML='';
     $('#selectedServiceId').value = id;
     $('#leadDetails').open = true; $('#pickupDetails').open = false; $('#passengersDetails').open=false; $('#entryTicketsBox').open=false;
@@ -334,7 +334,7 @@
     $('#paxCount').value = Math.max(2,service.minPax||1);$('#paxCount').max=service.maxPax||50;$('#paxCount').min=service.minPax||1;
     renderScheduleOptions(service);
     renderEntryTickets(service);
-    $('#additionalPassengers').innerHTML = ''; renderAdditionalPassengers();
+    $('[data-pax="birthDate"]').forEach(x=>x._flatpickr?.destroy());$('#additionalPassengers').innerHTML = ''; renderAdditionalPassengers();
     hydrateCountrySelects($('#reserveModal'));if(service.peruOnly)$$('[data-country-select]',$('#reserveModal')).forEach(s=>{s.innerHTML='<option value="Perú">'+(currentLocale()==='en'?'Peru':'Perú')+'</option>';s.value='Perú';s.dispatchEvent(new Event('agency:refresh'));});
     syncTravelerRequirements();updateReserveSubtotal();
     $('#reserveModal').classList.add('show');
@@ -382,7 +382,7 @@
     const book=window.MCTPassengerBook;if(!book)return;
     const lead=$('#leadDetails'),map={firstName:'leadFirstName',lastName:'leadLastName',docType:'leadDocType',docNumber:'leadDocNumber',nationality:'leadNationality',birthDate:'leadBirthDate',email:'leadEmail',language:'leadLanguage',phoneCountry:'leadPhoneCountry',phone:'leadPhone'};
     const wire=(root,lookup)=>{const read=()=>Object.fromEntries(book.fields.map(([k])=>[k,lookup(k)?.value||'']));book.picker(root,read,p=>{book.fields.forEach(([k])=>{const el=lookup(k);if(el&&p[k]&&(!el.options||Array.from(el.options).some(o=>o.value===p[k]))){if(el._flatpickr)el._flatpickr.setDate(p[k],false);else el.value=p[k];el.dispatchEvent(new Event('agency:refresh'));}});syncTravelerRequirements();});};
-    book.birthPicker($('#leadBirthDate'));$('[data-pax="birthDate"]').forEach(book.birthPicker);if(lead)wire(lead,k=>document.getElementById(map[k]));
+    book.birthPicker($('#leadBirthDate'));$$('[data-pax="birthDate"]').forEach(book.birthPicker);if(lead)wire(lead,k=>document.getElementById(map[k]));
     $$('[data-passenger-extra]').forEach(c=>wire(c,k=>$('[data-pax="'+k+'"]',c)));
   }
 
@@ -390,7 +390,7 @@
     const pax = Math.max(1, Number($('#paxCount').value || 1));
     const box = $('#additionalPassengers');
     const prior = Array.from(box.querySelectorAll('[data-passenger-extra]')).map(c=>Object.fromEntries(Array.from(c.querySelectorAll('[data-pax]')).map(x=>[x.dataset.pax,x.value])));
-    box.innerHTML = '';
+    box.querySelectorAll('[data-pax="birthDate"]').forEach(x=>x._flatpickr?.destroy());box.innerHTML = '';
     for (let i = 2; i <= pax; i++) {
       box.insertAdjacentHTML('beforeend', `
         <div class="passenger-extra" data-passenger-extra>
