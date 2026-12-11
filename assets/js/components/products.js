@@ -87,13 +87,14 @@
     }
 
     async loadFeaturedData() {
-      const [toursCusco, toursMachuPicchu, packagesCusco] = await Promise.all([
+      const [toursCusco, toursMachuPicchu, packagesCusco, trekkingsCusco] = await Promise.all([
         this.fetchOptionalJson("assets/data/tours-cusco.json"),
         this.fetchOptionalJson("assets/data/tours-machu-picchu.json"),
-        this.fetchOptionalJson("assets/data/packages-cusco.json")
+        this.fetchOptionalJson("assets/data/packages-cusco.json"),
+        this.fetchOptionalJson("assets/data/trekkings-cusco.json")
       ]);
 
-      return { toursCusco, toursMachuPicchu, packagesCusco };
+      return { toursCusco, toursMachuPicchu, packagesCusco, trekkingsCusco };
     }
 
     normalizeCatalog(data) {
@@ -107,6 +108,7 @@
         items.push(this.normalizeTour(item, "tours-machu-picchu"));
       });
 
+      this.extractTours(data.trekkingsCusco).forEach(item => items.push(this.normalizeTour(item, "trekkings-cusco")));
       this.extractPackageCards(data.packagesCusco).forEach((item) => {
         items.push(this.normalizePackageCard(item, data.packagesCusco, "packages-cusco"));
       });
@@ -209,14 +211,10 @@
     }
 
     getFeaturedMachuPicchuItems(catalog) {
-      const published = catalog.filter((item) => String(item.status || "published").toLowerCase() !== "draft");
-      const desired = window.MCT_COMMERCIAL_CONFIG?.homeFeaturedIdentities || ["MAPI001", "MAPI003", "CUZ007", "CUZ006", "CUZ003FD", "pkg_cusco_4d3n"];
-      const byIdentity = new Map();
-      published.forEach((item) => {
-        const identity = window.MCT_getCommercialProductIdentity?.(item) || item.internalCode || item.id || item.slug;
-        if (identity && !byIdentity.has(identity)) byIdentity.set(identity, item);
-      });
-      return desired.map((identity) => byIdentity.get(identity)).filter(Boolean).slice(0, this.limit);
+      const locale = window.MyCuscoTripI18n?.getLocaleFromUrl?.() || "es";
+      const published = catalog.filter(item => String(item.status).toLowerCase() === "published");
+      const desired = locale === "es" && this.limit > 6 ? ["MAPI001","MAPI003","CUZ003CON","CUZ003VIP","CUZ007","CUZ006","CUZ002","CUZ004","TRK002","TRK003","CUZ005","CUZ001","CUZ008","CUZ009"] : (window.MCT_COMMERCIAL_CONFIG?.homeFeaturedIdentities || ["MAPI001","MAPI003","CUZ007","CUZ006","CUZ003FD","pkg_cusco_4d3n"]);
+      return this.uniqueBySlug(desired.map(code => published.find(item => item.internalCode === code || item.id === code || window.MCT_getCommercialProductIdentity?.(item) === code)).filter(Boolean)).slice(0,this.limit);
     }
 
     isMachuPicchuItem(item) {
