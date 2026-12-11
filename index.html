@@ -887,7 +887,7 @@
 
     async function loadComponent(componentName, targetId) {
       try {
-        const componentPath = `${BASE_PATH}components/${componentName}.html`;
+        const componentPath = `${BASE_PATH}components/${componentName === 'header' ? 'header-mct2' : componentName}.html`;
         console.log(`Cargando: ${componentPath}`);
 
         const response = await fetch(componentPath);
