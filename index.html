@@ -719,6 +719,7 @@
   ]
 }
   </script>
+<style>.hero .hero-commercial-copy h1{font-size:clamp(2rem,4.4vw,3.6rem)}.hero .mct-primary{background:#e90088;color:white}.mct-service-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto 0}.mct-service-links a{display:flex;align-items:center;gap:8px;color:white;border:1px solid #ffffff65;border-radius:12px;padding:12px 18px;text-decoration:none;background:#ffffff12;font-weight:700}.mct-service-links a:hover{background:#ffffff30}.featured-home-card{border-radius:16px;box-shadow:0 6px 20px #0a3a2610}.featured-home-card .product-card__footer{flex-wrap:wrap}.featured-home-card .product-card__cta{min-width:0}.ota-header p{white-space:normal!important}@media(max-width:640px){.mct-service-links{gap:6px}.mct-service-links a{padding:9px 10px;font-size:.85rem}.hero-commercial-actions{flex-direction:row;align-items:center}.hero-commercial-btn{width:auto;min-width:0}}</style>
 </head>
 <body>
 <div id="header-container"></div>
@@ -734,15 +735,12 @@
 <div class="container">
 <div class="hero-content">
 <div class="hero-text hero-commercial-copy">
-<h1>¿Planes para Machu Picchu? ¡Llegaste al lugar adecuado!</h1>
-<p>Organiza trenes, entradas, buses, guías y asistencia local para tus fechas de viaje.</p>
+<h1>Tu próximo viaje empieza en Cusco</h1>
+<p>Descubre Machu Picchu, elige tus experiencias y organiza todo tu viaje con expertos locales.</p>
 <div class="hero-tripadvisor-trust">★ <span>4.8</span> en Tripadvisor</div>
 </div>
-<div id="search-bar-container"></div>
-<div class="hero-search-hint">
-<i class="fa-solid fa-compass"></i>
-<span>Cuenta con la asesoría y orientación de expertos locales en Cusco y Machu Picchu.</span>
-</div>
+<div class="hero-commercial-actions"><a class="ota-main-btn hero-commercial-btn mct-primary" href="#machu-picchu"><i class="fa-solid fa-compass"></i> Explorar tours</a><a class="ota-ghost-btn hero-commercial-btn" href="#paquetes-cusco"><i class="fa-solid fa-suitcase-rolling"></i> Ver paquetes</a></div>
+<nav class="mct-service-links" aria-label="Servicios de viaje"><a href="./trenes/"><i class="fa-solid fa-train"></i> Trenes</a><a href="./hoteles/"><i class="fa-solid fa-hotel"></i> Hoteles</a><a href="./restaurantes/"><i class="fa-solid fa-utensils"></i> Restaurantes</a></nav>
 </div>
 </div>
 </section>
@@ -982,7 +980,7 @@
         }
       }
 
-      if (typeof MyCuscoTripSearchBar === 'function' && typeof flatpickr !== 'undefined') {
+      if (document.getElementById('search-bar-container') && typeof MyCuscoTripSearchBar === 'function' && typeof flatpickr !== 'undefined') {
         setTimeout(() => {
           try {
             window.mctSearchBarInstance = new MyCuscoTripSearchBar();
@@ -995,7 +993,7 @@
 
       if (typeof MyCuscoTripProducts === 'function') {
         try {
-          new MyCuscoTripProducts();
+          new MyCuscoTripProducts({limit: 24});
           console.log('Products JS inicializado');
         } catch (e) {
           console.error('Error en Products JS:', e);
@@ -1019,7 +1017,6 @@
 
       await Promise.all([
         loadComponent('header', 'header-container'),
-        loadComponent('search-bar', 'search-bar-container'),
         loadComponent('footer', 'footer-container')
       ]);
 
@@ -1042,7 +1039,7 @@
 <script src="./assets/js/i18n.js"></script>
 <script src="./assets/js/components/header.js"></script>
 <script src="./assets/js/components/search-bar.js?v=20261112-home-ux1"></script>
-<script src="./assets/js/components/products.js?v=20260506-index-ota-v2"></script>
+<script src="./assets/js/components/products.js?v=20261211-mct2"></script>
 <script src="./assets/js/core/api-client.js"></script>
 <script src="./assets/js/components/coupon-popup.js?v=20260804-83"></script>
 <script>
