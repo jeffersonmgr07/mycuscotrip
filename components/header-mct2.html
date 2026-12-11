@@ -1,0 +1,52 @@
+<header class="header">
+  <div class="container header-container">
+    <a class="logo" href="/" aria-label="My Cusco Trip">
+      <img src="/assets/img/logos/Logo1.png" alt="My Cusco Trip" />
+    </a>
+
+    <div class="header-actions">
+      <div class="lang-switcher" aria-label="Selector de idioma">
+        <button type="button" class="lang-switcher__toggle" aria-expanded="false">
+          <i class="fas fa-globe"></i>
+          <span>ES</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+
+        <div class="lang-switcher__menu" hidden>
+          <a href="/" data-lang="es">Español</a>
+          <a href="/en/" data-lang="en">English</a>
+          <a href="/pt/" data-lang="pt">Português</a>
+          <a href="/fr/" data-lang="fr">Français</a>
+          <a href="/de/" data-lang="de">Deutsch</a>
+          <a href="/it/" data-lang="it">Italiano</a>
+          <a href="/zh/" data-lang="zh">中文</a>
+          <a href="/ja/" data-lang="ja">日本語</a>
+        </div>
+      </div>
+
+      <div class="wa-header">
+        <a href="https://wa.me/51900608980" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <img src="/assets/img/logos/LogoWhatsapp.png" alt="WhatsApp" />
+        </a>
+      </div>
+    </div>
+
+    <button class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNavigation">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="nav" id="mainNavigation" aria-label="Menú principal">
+      <ul class="nav-menu">
+        <li class="nav-item nav-item--dropdown nav-item--packages" data-dropdown="packages"><a class="nav-dropdown-toggle" href="/paquetes-cusco.html" aria-haspopup="true" aria-expanded="false" aria-controls="packagesMctDropdown"><span>Paquetes</span><i class="fas fa-chevron-down" aria-hidden="true"></i></a><span class="nav-dropdown-bridge" aria-hidden="true"></span><ul id="packagesMctDropdown" class="nav-dropdown nav-dropdown--packages" aria-label="Paquetes"><li><a href="/paquetes-cusco.html" data-i18n="nav.cuscoMachuPicchuPackagesMenu">Todos los paquetes</a></li><li><a href="/quote-packages.html" data-i18n="nav.customTripDesign">Diseña tu viaje</a></li><li><a href="/explora-peru.html" data-i18n="nav.explorePeru">Circuitos por Perú</a></li></ul></li><li class="nav-item nav-item--dropdown nav-item--machu-picchu" data-dropdown="machu-picchu"><a class="nav-dropdown-toggle" href="/all-experiences.html" aria-haspopup="true" aria-expanded="false" aria-controls="machu-picchuMctDropdown"><span>Tours</span><i class="fas fa-chevron-down" aria-hidden="true"></i></a><span class="nav-dropdown-bridge" aria-hidden="true"></span><ul id="machu-picchuMctDropdown" class="nav-dropdown nav-dropdown--machu-picchu" aria-label="Tours"><li><a href="/all-experiences.html" >Todos los tours</a></li><li><a href="/machu-picchu-tours.html" data-i18n="nav.machuPicchu">Machu Picchu</a></li><li><a href="/cusco-tours.html" >Cusco y Valle Sagrado</a></li><li><a href="/trekking-cusco.html" data-i18n="nav.trekkingNature">Aventura y naturaleza</a></li><li><a href="/all-experiences.html?q=ancestral&amp;destino=cusco" data-i18n="nav.ancestralExperiences">Experiencias ancestrales</a></li><li><a href="/union-eterna-andes.html" data-i18n="nav.unionEterna">Unión Eterna en los Andes</a></li><li><a href="/astronomia-andina-cusco.html" data-i18n="nav.andeanAstronomy">Astronomía Andina</a></li></ul></li><li class="nav-item"><a href="/trenes/"  data-i18n="nav.trainsToMachuPicchu">Trenes</a></li><li class="nav-item"><a href="/hoteles/" data-no-localize="true" data-i18n="nav.recommendedHotels">Hoteles</a></li><li class="nav-item"><a href="/restaurantes/" data-no-localize="true" data-i18n="nav.restaurantsInCusco">Restaurantes</a></li><li class="nav-item nav-item--dropdown nav-item--guide" data-dropdown="guide"><a class="nav-dropdown-toggle" href="/organiza-tu-viaje.html" aria-haspopup="true" aria-expanded="false" aria-controls="guideMctDropdown"><span>Más</span><i class="fas fa-chevron-down" aria-hidden="true"></i></a><span class="nav-dropdown-bridge" aria-hidden="true"></span><ul id="guideMctDropdown" class="nav-dropdown nav-dropdown--guide" aria-label="Más"><li><a href="/organiza-tu-viaje.html" data-i18n="nav.organizeYourTripGuide">Organiza tu viaje</a></li><li><a href="/organiza-tu-viaje.html#traslados" data-i18n="nav.transfersTransport">Traslados y transporte</a></li><li><a href="/organiza-tu-viaje.html#informacion" data-i18n="nav.travelerInfo">Información para viajeros</a></li></ul></li>
+<li class="nav-item nav-item--dropdown nav-item--overflow" data-dropdown="overflow" aria-hidden="true">
+          <button class="nav-dropdown-toggle nav-more-toggle" type="button" aria-label="Más opciones del menú" aria-haspopup="true" aria-expanded="false" aria-controls="navOverflowDropdown">
+            <i class="fas fa-ellipsis" aria-hidden="true"></i>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <span class="nav-dropdown-bridge" aria-hidden="true"></span>
+          <ul id="navOverflowDropdown" class="nav-dropdown nav-dropdown--overflow" aria-label="Más opciones del menú"></ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
