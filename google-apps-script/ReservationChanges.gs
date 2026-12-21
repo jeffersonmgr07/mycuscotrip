@@ -3,7 +3,9 @@
  */
 const MCT_CHANGE_CODE = 'CUZ5469EC';
 const MCT_CHANGE_SHEET = 'Solicitudes_Reserva';
-const MCT_CHANGE_REQUEST_UNTIL = '2027-01-03'; // Oferta en línea, no plazo contractual.
+const MCT_CHANGE_START = '2027-01-04';
+const MCT_CHANGE_REQUEST_UNTIL = '2027-01-03'; // Excepción aprobada: aviso recibido el 18/12/2026.
+const MCT_CHANGE_NOTICE_DAYS = 15;
 const MCT_CHANGE_OPEN_UNTIL = '2028-01-04';
 const MCT_CHANGE_OPEN_VALUE = 'Fecha abierta hasta '+MCT_CHANGE_OPEN_UNTIL;
 const MCT_CHANGE_HEADERS = ['SolicitudID','FechaRegistro','CodigoReserva','Tipo','NuevaFecha','Estado','Moneda','Importe','Motivo','PayPalOrderID','PayPalCaptureID','FechaActualizacion','NotificacionEnviada'];
@@ -15,6 +17,13 @@ function mctChangeTerms_() {
   const fee = Math.round(paid * .05);
   const refund = paid - Math.round(train * .30) - bus - entry - tour - fee;
   return {paid:paid, entry:entry, bus:bus, trainPenalty:Math.round(train*.30), tour:tour, fee:fee, refund:refund, change:entry+1200+4800};
+}
+
+function mctChangeStandardDeadline_(start) {
+  const d=new Date(start+'T12:00:00Z');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||isNaN(d.getTime())||d.toISOString().slice(0,10)!==start)return '';
+  d.setUTCDate(d.getUTCDate()-MCT_CHANGE_NOTICE_DAYS);
+  return d.toISOString().slice(0,10);
 }
 
 function mctChangeToday_() {
@@ -53,7 +62,7 @@ function mctChangeDate_(s) {
   s = String(s || '').trim();
   const d = new Date(s+'T12:00:00Z');
   return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(d.getTime()) &&
-    d.toISOString().slice(0,10) === s && s > '2027-01-04' && s > mctChangeToday_() && s <= MCT_CHANGE_OPEN_UNTIL;
+    d.toISOString().slice(0,10) === s && s > MCT_CHANGE_START && s > mctChangeToday_() && s <= MCT_CHANGE_OPEN_UNTIL;
 }
 
 function mctChangeRows_() { return readRows_(MCT_CHANGE_SHEET, MCT_CHANGE_HEADERS); }
@@ -196,4 +205,4 @@ function mctChangeCapture_(p) {
 }
 
 /* Comprobación sin cobros ni escrituras, para verificar la publicación. */
-function mctChangeHealth_() {return {ok:true,version:'2026-12-21.2',requestUntil:MCT_CHANGE_REQUEST_UNTIL,openUntil:MCT_CHANGE_OPEN_UNTIL,acceptingRequests:mctChangeToday_()<=MCT_CHANGE_REQUEST_UNTIL,paypalLive:getProp_('PAYPAL_MODE','sandbox')==='live'};}
+function mctChangeHealth_() {return {ok:true,version:'2026-12-21.2',requestUntil:MCT_CHANGE_REQUEST_UNTIL,standardDeadline:mctChangeStandardDeadline_(MCT_CHANGE_START),openUntil:MCT_CHANGE_OPEN_UNTIL,acceptingRequests:mctChangeToday_()<=MCT_CHANGE_REQUEST_UNTIL,paypalLive:getProp_('PAYPAL_MODE','sandbox')==='live'};}
