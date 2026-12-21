@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
-const state={rows:[],notifications:0,paypalCalls:[],paid:false};
+const state={rows:[],notifications:0,paypalCalls:[],paid:false,today:'2026-12-21'};
 const date='2027-02-10', uuid='12345678-abcd-4123-abcd-123456789abc', token='PAYPALTESTORDER123', capture='CAPTURE_TEST';
 const context={
   console,Date,Math,
@@ -8,7 +8,7 @@ const context={
   normalizeText_:s=>String(s||'').toLowerCase(),normalizeCurrency_:s=>String(s).toUpperCase(),number_:(n,d)=>Number.isFinite(Number(n))?Number(n):d,
   findReservation_:()=>({row:{CodigoReserva:'CUZ5469EC',TitularApellido:'Prueba',TitularWhatsApp:'+5100001234',Estado:'Confirmada',EstadoPago:'Pagado',Moneda:'USD',MontoPagarAhora:946.90,SaldoPendiente:0}}),
   LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})},CacheService:{getScriptCache:()=>({get(){return 0},put(){}})},
-  Utilities:{getUuid:()=>uuid,formatDate:()=> '2026-12-21'},
+  Utilities:{getUuid:()=>uuid,formatDate:()=> state.today},
   SpreadsheetApp:{flush(){}},MailApp:{sendEmail(){state.notifications++}},
   getProp_:()=> 'live',getPayPalAccessToken_:()=> 'TEST_ONLY',getPayPalApprovalUrl_:o=>o.links?.[0]?.href,
   getSheet_:(_n,headers)=>({appendRow(v){state.rows.push({row:Object.fromEntries(headers.map((h,i)=>[h,v[i]]))})}}),
@@ -44,4 +44,21 @@ state.approved=true;
 const result=run('mctChangeCapture_',{requestId:uuid,orderId:token});assert.equal(result.status,'PAGO_CONFIRMADO_PENDIENTE_REVISION');assert.equal(result.amount,102.86);
 run('mctChangeCapture_',{requestId:uuid,orderId:token});assert.equal(state.paypalCalls.filter(x=>x[0].endsWith('/capture')).length,1);
 assert.equal(state.rows[0].row.PayPalCaptureID,capture);
+state.rows.length=0;state.paypalCalls.length=0;state.paid=false;state.approved=false;
+assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone'}));
+assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:'2028-01-05'}));
+assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:date,openDate:true}));
+assert.equal(run('mctChangeDate_','2028-01-04'),true);
+assert.equal(run('mctChangeHealth_',{}).acceptingRequests,true);
+const open=run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:'',openDate:true});
+assert.equal(open.status,'PENDIENTE_PAGO');
+assert.equal(state.rows[0].row.NuevaFecha,'Fecha abierta hasta 2028-01-04');
+assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:date}));
+run('mctChangeCreate_',{...auth,type:'postpone',openDate:true});
+assert.equal(state.rows.length,1);
+state.today='2027-01-03';
+assert.equal(run('mctChangeHealth_',{}).acceptingRequests,true);
+state.today='2027-01-04';
+assert.equal(run('mctChangeHealth_',{}).acceptingRequests,false);
+assert.throws(()=>run('mctChangeCreate_',{...auth,type:'refund',reason:'test'}));
 console.log('OK: importes, autorización, rechazo de fecha, solicitud duplicada, PayPal simulado, captura idempotente');
