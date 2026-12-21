@@ -361,6 +361,7 @@ function doGet(e) {
       blackFriday100Coupons: typeof prepararCampanaBlackFridayMCT === 'function',
       blackFridayPricingReady: typeof mctBfCheckoutPricing_ === 'function',
       blackFridayPaymentsEnabled: getProp_('MCT_BF26_ENABLE_PAYMENTS','true') === 'true' });
+    if (action === 'mctChangeHealth') return json_(mctChangeHealth_());
     if (action === 'couponHealth') return json_(couponHealth_(params));
     if (action === 'validateCoupon') return json_(validateCoupon_(params));
     if (action === 'lookupReservation') return json_(lookupReservation_(params));
@@ -375,6 +376,9 @@ function doPost(e) {
     const payload = parsePayload_(e);
     const action = String(payload.action || '').trim();
 
+    if (action === 'mctChangeHealth') return json_(mctChangeHealth_());
+    if (action === 'mctChangeCreate') return json_(mctChangeCreate_(payload.payload || payload));
+    if (action === 'mctChangeCapture') return json_(mctChangeCapture_(payload.payload || payload));
     if (action === 'createCouponLead') return json_(createCouponLead_(payload));
     if (action === 'mctBfStart') return json_(mctBfLeadStart_(payload));
     if (action === 'mctBfVerify') return json_(mctBfLeadVerify_(payload));
