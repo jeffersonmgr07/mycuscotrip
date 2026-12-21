@@ -2,15 +2,18 @@
 (function () {
   'use strict';
   const CODE = 'CUZ5469EC';
+  const OPEN_UNTIL = '2028-01-04';
+  const REQUEST_UNTIL = '2027-01-03';
   const TERMS = Object.freeze({ paid:94690, entry:4286, busChange:1200, trainChange:4800, trainPenalty:8400, busLoss:4800, excursions:11521, transaction:4735, postpone:10286, refund:60948 });
   const money = n => 'US$ ' + (n/100).toFixed(2);
   const normalize = v => String(v||'').trim().toUpperCase();
   const texts = {
-    es:{title:'Gestiona tu reserva',change:'Solicitar cambio o postergación',refund:'Solicitar anulación y devolución',changeTitle:'Postergar mi viaje',refundTitle:'Anular mi reserva',changeIntro:'Selecciona una nueva fecha de llegada. Los trenes y buses podrán reprogramarse según disponibilidad; se emitirán nuevas entradas a Machu Picchu.',refundIntro:'Revisa los cargos no reembolsables antes de enviar la solicitud. La anulación y la devolución se procesarán previa revisión de tu agente.',paid:'Total pagado',entry:'Entradas a Machu Picchu',busChange:'Cambio de boletos de bus',trainChange:'Cambio de boletos de tren',tours:'Excursiones y tours',free:'Sin penalidad',trainPenalty:'Trenes · 30%',busLoss:'Buses de Machu Picchu',tourPenalty:'Excursiones y tours · 20%',transaction:'Comisión por transacciones · 5%',deductions:'Total de deducciones',due:'Total a pagar por 2 pasajeros',receive:'Devolución estimada para 2 pasajeros',date:'Nueva fecha de llegada',dateHint:'La fecha debe ser posterior al 4 de enero de 2027 y está sujeta a disponibilidad. La solicitud no cambia automáticamente el itinerario.',reason:'Motivo de anulación',reasonPlaceholder:'Cuéntanos brevemente el motivo',phone:'Últimos 4 dígitos del WhatsApp registrado',accept:'He leído y acepto los cargos y condiciones de esta solicitud.',close:'Cerrar',submitChange:'Confirmar postergación y pagar con PayPal',submitRefund:'Confirmar solicitud de devolución',loading:'Procesando…',successRefund:'Solicitud de devolución recibida. Tu agente revisará la anulación y el importe. Tu reserva permanece vigente hasta la confirmación.',successChange:'Pago de postergación verificado. Tu agente revisará la disponibilidad y confirmará las nuevas fechas.',noAccess:'Para enviar la solicitud, vuelve a Mi Reserva e ingresa tu código y apellido.',back:'Ir a Mi Reserva',error:'No se pudo procesar la solicitud. Puedes volver a intentarlo o contactar a tu agente.',verify:'Verificando tu pago con PayPal…',cancelled:'No se ha confirmado ningún pago. Puedes volver a abrir el formulario para retomar tu solicitud.',ref:'Referencia',help:'Contactar a mi agente',fx:'Conversión de entradas: S/150.00 al tipo de cambio fijado de S/3.50 por US$1.',conditions:'La postergación conserva los servicios sujetos a disponibilidad. El pago cubre cargos de cambio, no implica que la nueva fecha esté confirmada.',deductionNote:'Los cargos corresponden a los servicios de ambos pasajeros. La devolución no se ejecuta automáticamente.',pending:'Tu solicitud está en revisión. No realices otro pago.',checking:'Comprobando la disponibilidad del servicio…',unavailable:'No se pudo conectar con el servicio de solicitudes. Cierra y vuelve a abrir el formulario o comunícate con tu agente.',paypalOff:'El pago en línea no está habilitado. Comunícate con tu agente para postergar tu viaje.'},
-    en:{title:'Manage your booking',change:'Request a date change',refund:'Request cancellation and refund',changeTitle:'Reschedule my trip',refundTitle:'Cancel my booking',changeIntro:'Choose a new arrival date. Trains and buses may be rescheduled subject to availability; new Machu Picchu admission tickets will be issued.',refundIntro:'Review the non-refundable charges before submitting. Your travel agent must review the request before cancellation or refund.',paid:'Total paid',entry:'Machu Picchu admission',busChange:'Bus ticket changes',trainChange:'Train ticket changes',tours:'Excursions and tours',free:'No charge',trainPenalty:'Trains · 30%',busLoss:'Machu Picchu buses',tourPenalty:'Excursions and tours · 20%',transaction:'Transaction charge · 5%',deductions:'Total deductions',due:'Total for 2 travelers',receive:'Estimated refund for 2 travelers',date:'New arrival date',dateHint:'Choose a date after January 4, 2027. Availability must be confirmed by your agent.',reason:'Reason for cancellation',reasonPlaceholder:'Briefly describe your reason',phone:'Last 4 digits of registered WhatsApp',accept:'I have read and accept the charges and conditions of this request.',close:'Close',submitChange:'Confirm date change and pay with PayPal',submitRefund:'Confirm refund request',loading:'Processing…',successRefund:'Refund request received. Your agent will review the cancellation and amount. The booking remains active until confirmed.',successChange:'Rescheduling payment verified. Your agent will review availability and confirm the new dates.',noAccess:'Please return to My Booking and enter your booking code and surname before submitting.',back:'Go to My Booking',error:'Unable to process the request. Try again or contact your agent.',verify:'Verifying your PayPal payment…',cancelled:'No payment has been confirmed. Reopen the form to continue your request.',ref:'Reference',help:'Contact my agent',fx:'Admission conversion: S/150.00 at the fixed rate of S/3.50 per US$1.',conditions:'Services are subject to availability. This payment covers change fees; new dates are not yet confirmed.',deductionNote:'Charges apply to both travelers. Refund is not issued automatically.',pending:'Your request is under review. Do not make another payment.',checking:'Checking service availability…',unavailable:'Unable to connect to the request service. Reopen the form or contact your travel agent.',paypalOff:'Online payment is unavailable. Contact your agent to reschedule.'}
+    es:{title:'Gestiona tu reserva',change:'Solicitar cambio o postergación',refund:'Solicitar anulación y devolución',changeTitle:'Postergar mi viaje',refundTitle:'Anular mi reserva',changeIntro:'Selecciona una nueva fecha de llegada o déjala abierta. Los trenes y buses podrán reprogramarse según disponibilidad; se emitirán nuevas entradas a Machu Picchu.',refundIntro:'Revisa los cargos no reembolsables antes de enviar la solicitud. La anulación y la devolución se procesarán previa revisión de tu agente.',paid:'Total pagado',entry:'Entradas a Machu Picchu',busChange:'Cambio de boletos de bus',trainChange:'Cambio de boletos de tren',tours:'Excursiones y tours',free:'Sin penalidad',trainPenalty:'Tickets de trenes · 30%',busLoss:'Buses de Machu Picchu',tourPenalty:'Excursiones y tours · 20%',transaction:'Comisión por transacciones · 5%',deductions:'Total de deducciones',due:'Total a pagar por 2 pasajeros',receive:'Devolución estimada para 2 pasajeros',date:'Nueva fecha de llegada',dateHint:'Todos los servicios quedan con fecha abierta por un año, hasta el 4 de enero de 2028, sujetos a disponibilidad. Las entradas a Machu Picchu se emitirán nuevamente.',openDate:'Dejar con fecha abierta',openOffline:'La opción de fecha abierta todavía no está disponible en línea. Si deseas elegirla, contacta con tu agente.',chooseDate:'Selecciona una fecha',dateRequired:'Selecciona una nueva fecha o marca la opción de fecha abierta.',calendarPrev:'Mes anterior',calendarNext:'Mes siguiente',calendarMonth:'Mes',calendarYear:'Año',validUntil:'Solicitud disponible hasta el',expired:'El plazo de gestión en línea ha finalizado. Comunícate con tu agente.',reason:'Motivo de anulación',reasonPlaceholder:'Cuéntanos brevemente el motivo',phone:'Últimos 4 dígitos del WhatsApp registrado',accept:'He leído y acepto los cargos y condiciones de esta solicitud.',close:'Cerrar',submitChange:'Confirmar postergación y pagar con PayPal',submitRefund:'Confirmar solicitud de devolución',loading:'Procesando…',successRefund:'Solicitud de devolución recibida. Tu agente revisará la anulación y el importe. Tu reserva permanece vigente hasta la confirmación.',successChange:'Pago de postergación verificado. Tu agente revisará la disponibilidad y confirmará las nuevas fechas.',noAccess:'Para enviar la solicitud, vuelve a Mi Reserva e ingresa tu código y apellido.',back:'Ir a Mi Reserva',error:'No se pudo procesar la solicitud. Puedes volver a intentarlo o contactar a tu agente.',verify:'Verificando tu pago con PayPal…',cancelled:'No se ha confirmado ningún pago. Puedes volver a abrir el formulario para retomar tu solicitud.',ref:'Referencia',help:'Contactar a mi agente',conditions:'La postergación conserva los servicios sujetos a disponibilidad. El pago cubre cargos de cambio, no implica que la nueva fecha esté confirmada.',deductionNote:'Los cargos corresponden a los servicios de ambos pasajeros. La devolución no se ejecuta automáticamente.',pending:'Tu solicitud está en revisión. No realices otro pago.',checking:'Comprobando la disponibilidad del servicio…',unavailable:'No se pudo conectar con el servicio de solicitudes. Cierra y vuelve a abrir el formulario o comunícate con tu agente.',paypalOff:'El pago en línea no está habilitado. Comunícate con tu agente para postergar tu viaje.'},
+    en:{title:'Manage your booking',change:'Request a date change',refund:'Request cancellation and refund',changeTitle:'Reschedule my trip',refundTitle:'Cancel my booking',changeIntro:'Choose a new arrival date or leave it open. Trains and buses may be rescheduled subject to availability; new Machu Picchu admission tickets will be issued.',refundIntro:'Review the non-refundable charges before submitting. Your travel agent must review the request before cancellation or refund.',paid:'Total paid',entry:'Machu Picchu admission',busChange:'Bus ticket changes',trainChange:'Train ticket changes',tours:'Excursions and tours',free:'No charge',trainPenalty:'Train tickets · 30%',busLoss:'Machu Picchu buses',tourPenalty:'Excursions and tours · 20%',transaction:'Transaction charge · 5%',deductions:'Total deductions',due:'Total for 2 travelers',receive:'Estimated refund for 2 travelers',date:'New arrival date',dateHint:'All services remain open for one year, until January 4, 2028, subject to availability. New Machu Picchu tickets will be issued.',openDate:'Leave date open',openOffline:'The open-date option is not yet available online. To request it, contact your travel agent.',chooseDate:'Select a date',dateRequired:'Select a new date or choose the open-date option.',calendarPrev:'Previous month',calendarNext:'Next month',calendarMonth:'Month',calendarYear:'Year',validUntil:'Request available until',expired:'The online request period has ended. Contact your travel agent.',reason:'Reason for cancellation',reasonPlaceholder:'Briefly describe your reason',phone:'Last 4 digits of registered WhatsApp',accept:'I have read and accept the charges and conditions of this request.',close:'Close',submitChange:'Confirm date change and pay with PayPal',submitRefund:'Confirm refund request',loading:'Processing…',successRefund:'Refund request received. Your agent will review the cancellation and amount. The booking remains active until confirmed.',successChange:'Rescheduling payment verified. Your agent will review availability and confirm the new dates.',noAccess:'Please return to My Booking and enter your booking code and surname before submitting.',back:'Go to My Booking',error:'Unable to process the request. Try again or contact your agent.',verify:'Verifying your PayPal payment…',cancelled:'No payment has been confirmed. Reopen the form to continue your request.',ref:'Reference',help:'Contact my agent',conditions:'Services are subject to availability. This payment covers change fees; new dates are not yet confirmed.',deductionNote:'Charges apply to both travelers. Refund is not issued automatically.',pending:'Your request is under review. Do not make another payment.',checking:'Checking service availability…',unavailable:'Unable to connect to the request service. Reopen the form or contact your travel agent.',paypalOff:'Online payment is unavailable. Contact your agent to reschedule.'}
   };
   const el=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-  function minDate(){const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'});let s=/^\d{4}-\d{2}-\d{2}$/.test(today)?today:'2027-01-04';let next=new Date((s>'2027-01-04'?s:'2027-01-04')+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);return next.toISOString().slice(0,10);}
+  function limaToday(){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day;}
+  function minDate(){const s=limaToday();let next=new Date((s>'2027-01-04'?s:'2027-01-04')+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);return next.toISOString().slice(0,10);}
   function access(){
     try{
       const a=JSON.parse(sessionStorage.getItem('mct_reservation_access_'+CODE)||'null');
@@ -43,6 +46,49 @@
     input.id=id;input.required=true;if(type!=='textarea')input.type=type;if(placeholder)input.placeholder=placeholder;
     wrap.append(l,input);form.append(wrap);return input;
   }
+  function formatDate(value,t) {
+    return new Intl.DateTimeFormat(t===texts.en?'en-US':'es-PE',{dateStyle:'long',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+  }
+  function makeCalendar(container,t) {
+    const locale=t===texts.en?'en-US':'es-PE', min=minDate(), max=OPEN_UNTIL;
+    let value='', anchor=new Date(min+'T12:00:00Z');
+    const wrap=el('div','mct-change-field'), label=el('label','',t.date);label.htmlFor='mct-change-date';
+    const fieldRow=el('div','mct-date-row'), trigger=el('button','mct-calendar-trigger',t.chooseDate);
+    trigger.type='button';trigger.id='mct-change-date';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','mct-change-calendar');
+    const openLabel=el('label','mct-date-open'), openBox=el('input');openBox.type='checkbox';openBox.disabled=true;openLabel.append(openBox,el('span','',t.openDate));fieldRow.append(trigger,openLabel);
+    const cal=el('section','mct-calendar');cal.id='mct-change-calendar';cal.hidden=true;cal.setAttribute('aria-label',t.date);
+    const nav=el('div','mct-calendar-nav'), prev=el('button','mct-calendar-arrow','‹'), next=el('button','mct-calendar-arrow','›');
+    prev.type=next.type='button';prev.setAttribute('aria-label',t.calendarPrev);next.setAttribute('aria-label',t.calendarNext);
+    const month=el('select','mct-calendar-select'), year=el('select','mct-calendar-select');month.setAttribute('aria-label',t.calendarMonth);year.setAttribute('aria-label',t.calendarYear);
+    for(let m=0;m<12;m++){const o=el('option','',new Intl.DateTimeFormat(locale,{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2027,m,1))));o.value=String(m);month.append(o);}
+    for(let y=Number(min.slice(0,4));y<=Number(max.slice(0,4));y++){const o=el('option','',String(y));o.value=String(y);year.append(o);}
+    nav.append(prev,month,year,next);
+    const week=el('div','mct-calendar-grid mct-calendar-week');for(let i=0;i<7;i++){week.append(el('span','',new Intl.DateTimeFormat(locale,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2027,0,4+i)))));}
+    const days=el('div','mct-calendar-grid');cal.append(nav,week,days);wrap.append(label,fieldRow,cal);container.append(wrap);
+    const dateKey=(y,m,d)=>new Date(Date.UTC(y,m,d,12)).toISOString().slice(0,10);
+    const monthKey=(y,m)=>dateKey(y,m,1).slice(0,7);
+    function toggle(show){cal.hidden=!show;trigger.setAttribute('aria-expanded',String(show));}
+    function render(){
+      const y=anchor.getUTCFullYear(), m=anchor.getUTCMonth(), first=dateKey(y,m,1), last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+      month.value=String(m);year.value=String(y);
+      for(const o of month.options){const k=monthKey(y,Number(o.value));o.disabled=k<min.slice(0,7)||k>max.slice(0,7);}
+      prev.disabled=first.slice(0,7)<=min.slice(0,7);next.disabled=first.slice(0,7)>=max.slice(0,7);
+      days.replaceChildren();const offset=(new Date(first+'T12:00:00Z').getUTCDay()+6)%7;
+      for(let i=0;i<offset;i++)days.append(el('span',''));
+      for(let d=1;d<=last;d++){
+        const iso=dateKey(y,m,d), b=el('button','mct-calendar-day'+(iso===value?' is-selected':''),String(d));
+        b.type='button';b.disabled=iso<min||iso>max;b.setAttribute('aria-label',formatDate(iso,t));b.setAttribute('aria-pressed',String(iso===value));
+        b.onclick=()=>{value=iso;trigger.textContent=formatDate(iso,t);toggle(false);trigger.focus();render();};days.append(b);
+      }
+    }
+    const move=(n)=>{anchor=new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+n,1,12));render();};
+    prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+    month.onchange=()=>{anchor=new Date(Date.UTC(Number(year.value),Number(month.value),1,12));render();};
+    year.onchange=()=>{let ym=String(year.value)+'-'+String(Number(month.value)+1).padStart(2,'0');ym=ym<min.slice(0,7)?min.slice(0,7):ym>max.slice(0,7)?max.slice(0,7):ym;anchor=new Date(ym+'-01T12:00:00Z');render();};
+    trigger.onclick=()=>{if(cal.hidden)render();toggle(cal.hidden);};
+    openBox.onchange=()=>{if(openBox.checked){value='';trigger.textContent=t.chooseDate;toggle(false);}trigger.disabled=openBox.checked;};
+    return {get value(){return value;},get open(){return openBox.checked;},enableOpen(){openBox.disabled=false;},focus(){trigger.focus();toggle(true);render();}};
+  }
   function openModal(type,t){
     document.getElementById('mct-change-dialog')?.remove();
     const refund=type==='refund', dialog=el('dialog','mct-change-dialog');dialog.id='mct-change-dialog';dialog.setAttribute('aria-labelledby','mct-change-title');
@@ -64,11 +110,12 @@
       row(summary,t.trainChange,money(TERMS.trainChange));row(summary,t.tours,t.free);
     }
     const total=el('div','mct-change-total');total.append(el('span','',refund?t.receive:t.due),el('strong','',money(refund?TERMS.refund:TERMS.postpone)));
-    summary.append(total,el('p','mct-change-fx',t.fx));body.append(summary);
+    summary.append(total);body.append(summary);
     let date=null,reason=null;
     if(refund){reason=makeField(body,t.reason,'textarea','mct-change-reason',t.reasonPlaceholder);reason.maxLength=500;reason.rows=3;}
-    else{date=makeField(body,t.date,'date','mct-change-date');date.min=minDate();body.append(el('p','mct-change-hint',t.dateHint));}
+    else{date=makeCalendar(body,t);body.append(el('p','mct-change-hint mct-change-open-hint',t.dateHint));}
     body.append(el('p','mct-change-hint',refund?t.deductionNote:t.conditions));
+    const deadline=el('p','mct-change-deadline',t.validUntil+' '+formatDate(REQUEST_UNTIL,t)+' · 23:59 (Perú)');body.append(deadline);
     const phone=makeField(body,t.phone,'text','mct-change-phone','0000');phone.inputMode='numeric';phone.pattern='[0-9]{4}';phone.maxLength=4;phone.autocomplete='off';
     phone.addEventListener('input',()=>{phone.value=phone.value.replace(/\D/g,'').slice(0,4);});
     const consent=el('label','mct-change-consent'), check=el('input');check.type='checkbox';check.required=true;consent.append(check,el('span','',t.accept));body.append(consent);
@@ -80,11 +127,12 @@
     dialog.addEventListener('cancel',e=>{if(processing)e.preventDefault();});
     form.addEventListener('submit',async e=>{
       e.preventDefault();if(submit.disabled||submit.hidden)return;
+      if(!refund && !date.value && !date.open){showStatus(status,t,t.dateRequired);date.focus();return;}
       const auth=access();
       if(!auth){showStatus(status,t,t.noAccess);const a=el('a','mct-change-help',t.back);a.href='./mi-reserva.html';status.append(a);return;}
       processing=true;submit.disabled=true;close.disabled=true;submit.textContent=t.loading;status.hidden=true;
       try{
-        const r=await action('mctChangeCreate',{code:CODE,identifier:auth.identifier,phoneLast4:phone.value,type,accepted:check.checked,arrivalDate:date?.value||'',reason:reason?.value||''});
+        const r=await action('mctChangeCreate',{code:CODE,identifier:auth.identifier,phoneLast4:phone.value,type,accepted:check.checked,arrivalDate:date?.value||'',openDate:date?.open===true,reason:reason?.value||''});
         if(r.approvalUrl){
           const u=new URL(r.approvalUrl);
           if(u.protocol!=='https:'||!['paypal.com','www.paypal.com'].includes(u.hostname))throw new Error(t.error);
@@ -102,9 +150,12 @@
     submit.disabled=true;status.hidden=false;status.textContent=t.checking;
     action('mctChangeHealth',{}).then(result=>{
       if(!dialog.open)return;
-      if(result.version!=='2026-12-21.1')throw new Error(t.unavailable);
+      if(!['2026-12-21.1','2026-12-21.2'].includes(result.version))throw new Error(t.unavailable);
+      if(result.requestUntil)deadline.textContent=t.validUntil+' '+formatDate(result.requestUntil,t)+' · 23:59 (Perú)';
+      if(result.acceptingRequests===false || (result.version==='2026-12-21.1' && limaToday() > REQUEST_UNTIL)){showStatus(status,t,t.expired);return;}
       if(!refund && result.paypalLive!==true){showStatus(status,t,t.paypalOff);return;}
       status.hidden=true;submit.disabled=false;
+      if(!refund){if(result.version==='2026-12-21.2')date.enableOpen();else {const note=el('p','mct-change-hint',t.openOffline);body.querySelector('.mct-change-open-hint').after(note);}}
     }).catch(()=>{if(dialog.open)showStatus(status,t,t.unavailable);});
 
   }
@@ -117,7 +168,8 @@
     [[t.change,'postpone'],[t.refund,'refund']].forEach(([label,type])=>{
       const b=el('button','mct-change-button'+(type==='refund'?' mct-change-refund':''),label);b.type='button';b.onclick=()=>openModal(type,t);buttons.append(b);
     });
-    panel.append(buttons);container.prepend(panel);return true;
+    let anchor=container.querySelector('#mct-change-anchor');if(!anchor){const services=container.querySelector('.row-secondary');if(!services)return false;anchor=el('div','mct-change-anchor');anchor.id='mct-change-anchor';services.after(anchor);}
+    panel.append(buttons);anchor.replaceChildren(panel);anchor.hidden=false;return true;
   }
   async function handleReturn(){
     const p=new URLSearchParams(location.search);
