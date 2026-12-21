@@ -49,6 +49,8 @@ assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone'}));
 assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:'2028-01-05'}));
 assert.throws(()=>run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:date,openDate:true}));
 assert.equal(run('mctChangeDate_','2028-01-04'),true);
+assert.equal(run('mctChangeHealth_',{}).standardDeadline,'2026-12-20');
+assert.equal(run('mctChangeStandardDeadline_','2027-03-10'),'2027-02-23');
 assert.equal(run('mctChangeHealth_',{}).acceptingRequests,true);
 const open=run('mctChangeCreate_',{...auth,type:'postpone',arrivalDate:'',openDate:true});
 assert.equal(open.status,'PENDIENTE_PAGO');
